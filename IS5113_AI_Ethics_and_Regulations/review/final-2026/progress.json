@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course": "IS5113",
-  "updated_at": "2026-12-01T12:05:57+08:00",
+  "updated_at": "2026-12-01T18:01:35+08:00",
   "framework_status": "ready_with_source_gaps",
   "units": [
     {
@@ -518,9 +518,22 @@
           "typo_intent_confirmed": false,
           "independent_first_attempt_correct": false,
           "long_term_retention_tested": false
+        },
+        {
+          "session_id": "2026-12-01-27-u04-calculus-follow-on-group",
+          "path": "sessions/2026-12-01-27-u04-calculus-follow-on-group.md",
+          "question_ids": [
+            "Q-U04-03",
+            "Q-U04-04",
+            "Q-U04-05"
+          ],
+          "result": "net_arithmetic_correct_mapping_issue_then_guided_follow_on_examples_correct",
+          "independent_retest": false,
+          "long_term_retention_tested": false,
+          "whole_unit_mastery_claimed": false
         }
       ],
-      "coverage_note": "行为功利主义范围与两方案合计已练：40/50首次正确，A选择不一致后收到B明确反馈，后原答B/最大规则正确。七维仅概览；Q03无原答，完整U04未认证。"
+      "coverage_note": "范围/净效用与强度广度已练；Q03计算及多数不充分结论正确，F/P误配经具体例后Q04/05识别方向正确、表达仍有教师精确化，m04待独立复测。七维只概览及部分应用；事前期望题仅引入，完整U04未认证。"
     },
     {
       "id": "U05",
@@ -1492,6 +1505,33 @@
       ],
       "maintenance_round_id": "20261201-120054-u04-02-net-utility",
       "outcome": "受影响者范围方向正确；两总数首次正确，选项先A后B，保留反馈与意图未明，非独立首次全对"
+    },
+    {
+      "id": "2026-12-01-27-u04-calculus-follow-on-group",
+      "date": "2026-12-01",
+      "type": "hedonic_calculus_follow_on_sequence_group",
+      "unit_ids": [
+        "U04"
+      ],
+      "path": "sessions/2026-12-01-27-u04-calculus-follow-on-group.md",
+      "status": "guided_fecundity_purity_examples_correct_open_retest",
+      "question_ids": [
+        "Q-U04-03",
+        "Q-U04-04",
+        "Q-U04-05"
+      ],
+      "source_ids": [
+        "N02"
+      ],
+      "teaching_review": "passed_for_group_scope",
+      "review_path": "evidence/calculus-follow-on-close-20261201-review.md",
+      "maintenance_round_ids": [
+        "20261201-174537-u04-03-calculus",
+        "20261201-175150-u04-04-fecundity",
+        "20261201-175711-u04-05-purity"
+      ],
+      "maintenance_round_id": "20261201-175711-u04-05-purity",
+      "outcome": "Q03数值/多数判断正确、维度误配保留；Q04/05提示后实例方向正确但不认证独立长期；m04开放"
     }
   ],
   "mistakes": [
@@ -1539,12 +1579,48 @@
       "correction_verification_scope": "core_distinction_in_this_short_retrieval_only",
       "wording_precision_independently_verified": false,
       "long_term_retention_verified": false
+    },
+    {
+      "id": "2026-12-01-m04-fecundity-purity",
+      "unit_id": "U04",
+      "question_id": "Q-U04-03",
+      "path": "mistakes/2026-12-01-m04-fecundity-purity.md",
+      "status": "open",
+      "type": "net_total_misassigned_to_fecundity_or_purity",
+      "original_answer": "总效益变化是1000x1-10x200=-1000。不能凭大多数人受益就判定值得采用，这里的duration是统一的，从Purity来看，总效益反而是负的，不能只看Fecundity。",
+      "raw_round_id": "20261201-174537-u04-03-calculus",
+      "arithmetic_and_majority_reason": "correct",
+      "fecundity_purity_mapping": "needs_correction",
+      "instruction_contribution": "short definitions given before question without concrete subsequent same/opposite feeling sequence",
+      "duration_precision": "common observation period does not prove equal individual feeling duration; reminder not wholesale error",
+      "correction_verified": false,
+      "retest_passed": false,
+      "long_term_retention_verified": false,
+      "teaching_review": "passed_for_group_scope",
+      "latest_observation": "Q04同向后续连锁提示后正确，Q05在已明对象/对照后选P且方向正确，教师精确相反收益为相反感受/痛苦；未证本人曾倒置纯度与风险，独立/间隔复测待核",
+      "guided_example_evidence": [
+        {
+          "question_id": "Q-U04-04",
+          "answer_verbatim": "这是Fecundity，因为初始让用户掌握基础技能后，促成用户能学会更高级技能，引出了更多收益。",
+          "result": "correct_after_examples"
+        },
+        {
+          "question_id": "Q-U04-05",
+          "answer_verbatim": "Purity。因为Purity强调的是相反的收益产生的概率。",
+          "result": "correct_focus_after_object_contrast_with_teacher_term_refinement"
+        }
+      ],
+      "immediate_correction_observed": true,
+      "independent_retest_passed": false,
+      "correction_verification_scope": "guided_examples_only_not_independent_correction_pass",
+      "session_id": "2026-12-01-27-u04-calculus-follow-on-group",
+      "review_path": "evidence/calculus-follow-on-close-20261201-review.md"
     }
   ],
   "next_step": {
     "type": "guided_practice_group_open",
     "unit_id": "U04",
-    "action": "建立判断标准 → U04 → 七维概览后的强度/广度题Q03待答（已讲后即时练习）；每人全年效用，不重复人数或乘月份。Q02历史A→明确反馈B→本人新答B完整保留，不能当独立首答全对。",
+    "action": "建立判断标准 → U04 → 按给定概率比较事前期望总效用，下一Q-U04-06待答；Q03–05合组已归档，m04提示后案例有进步但独立/长期仍待。最终只算两期望并比较，不要求从群体表求精确Purity。",
     "dependent_source_gaps": [
       "G01",
       "G02",
@@ -1556,18 +1632,40 @@
     "blocked_by_login_for_starting_learning": false,
     "source_gap_note": "11/26 Canvas已核；旧G01等历史缺口以exam-guide/preparation当前状态为准，不重复要求登录。",
     "workspace_route": "route.md",
-    "question_id": "Q-U04-03",
+    "question_id": "Q-U04-06",
     "question_origin": "self_authored_changed_collaboration_disclosure_hypothetical",
-    "question_text": "与不采用系统相比，某 AI 在一年内让1,000名用户每人受益1效用分，同时让10名用户每人损失200效用分。假设群体互不重叠且包含全部影响，分数同尺度、已是每人全年合计，不采用为0。总效用变化是多少？能否仅凭大多数人受益就判定值得采用？",
+    "question_text": "分别算出A、B的期望总效用。在这些题设下，按期望总效用比较应选哪个？",
     "question_status": "planned_next_response_no_answer",
     "current_location": {
       "trunk": "建立判断标准",
       "unit": "U04",
-      "point": "快乐计算的强度与广度"
+      "point": "事前期望与给定额外后期变化"
     },
     "actual_intro_source": "parent_completed_response_after_intake",
     "template_given": "当……时，为了……，我会……",
-    "raw_next_source": "new_humanity_intake_not_current_first_group_review"
+    "raw_next_source": "new_humanity_intake_not_current_first_group_review",
+    "table": [
+      {
+        "plan": "A",
+        "certain_initial": 12,
+        "later_loss_probability": 0.5,
+        "loss_if_occurs": -8,
+        "otherwise": 0
+      },
+      {
+        "plan": "B",
+        "certain_initial": 6,
+        "later_loss_probability": 0,
+        "loss_if_occurs": 0,
+        "otherwise": 0
+      }
+    ],
+    "assumptions": [
+      "效用分为自编非金钱/实测；已含所有相关者和全部影响、统一期间同尺度",
+      "初期效用确定，后期为额外变化，不是已包含初期的最终总额",
+      "A后期50%概率额外-8，另50%为0；B后期确定0",
+      "本题只按给定事前期望总效用最大化比较，不保证每次实际结果相同"
+    ]
   },
   "learning_started": true,
   "state_definitions": {
@@ -1699,26 +1797,51 @@
       }
     },
     "last_closed_learning_group": {
-      "id": "act-utility-entry-20261201",
+      "id": "calculus-fecundity-purity-20261201",
       "round_ids": [
-        "20261201-115018-u04-01-parties",
-        "20261201-115959-u04-02-choice-check",
-        "20261201-120054-u04-02-net-utility"
+        "20261201-174537-u04-03-calculus",
+        "20261201-175150-u04-04-fecundity",
+        "20261201-175711-u04-05-purity"
       ],
-      "session_id": "2026-12-01-26-u04-parties-and-net-utility",
+      "session_id": "2026-12-01-27-u04-calculus-follow-on-group",
       "formal_sessions_added": 1
     },
-    "archive_cutoff": "20261201-120054-u04-02-net-utility"
+    "archive_cutoff": "20261201-175711-u04-05-purity",
+    "latest_raw_observation": "20261201-175150-u04-04-fecundity"
   },
   "pending_interaction": {
     "date": "2026-12-01",
     "unit_id": "U04",
-    "question_id": "Q-U04-03",
-    "question_text": "与不采用系统相比，某 AI 在一年内让1,000名用户每人受益1效用分，同时让10名用户每人损失200效用分。假设群体互不重叠且包含全部影响，分数同尺度、已是每人全年合计，不采用为0。总效用变化是多少？能否仅凭大多数人受益就判定值得采用？",
+    "question_id": "Q-U04-06",
+    "question_text": "分别算出A、B的期望总效用。在这些题设下，按期望总效用比较应选哪个？",
+    "table": [
+      {
+        "plan": "A",
+        "certain_initial": 12,
+        "later_loss_probability": 0.5,
+        "loss_if_occurs": -8,
+        "otherwise": 0
+      },
+      {
+        "plan": "B",
+        "certain_initial": 6,
+        "later_loss_probability": 0,
+        "loss_if_occurs": 0,
+        "otherwise": 0
+      }
+    ],
+    "assumptions": [
+      "效用分为自编非金钱/实测；已含所有相关者和全部影响、统一期间同尺度",
+      "初期效用确定，后期为额外变化，不是已包含初期的最终总额",
+      "A后期50%概率额外-8，另50%为0；B后期确定0",
+      "本题只按给定事前期望总效用最大化比较，不保证每次实际结果相同"
+    ],
     "status": "planned_next_response_no_answer",
     "user_answer_verbatim": null,
+    "raw_event_path": "maintenance/inbox/20261201-175711-u04-05-purity.json",
+    "main_question_addendum_path": "evidence/q06-question-addendum-20261201.json",
     "mastery_claimed": false,
-    "raw_event_path": "maintenance/inbox/20261201-120054-u04-02-net-utility.json"
+    "m04_open": true
   },
   "learning_issues": [
     {

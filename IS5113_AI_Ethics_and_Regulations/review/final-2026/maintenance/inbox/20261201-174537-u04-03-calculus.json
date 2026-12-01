@@ -1,0 +1,44 @@
+{
+  "schema": "review-round-intake-v1",
+  "course": "IS5113",
+  "round_id": "20261201-174537-u04-03-calculus",
+  "previous_round_id": "20261201-120054-u04-02-net-utility",
+  "recorded_at": "2026-12-01T17:45:37+08:00",
+  "unit_ids": [
+    "U04"
+  ],
+  "events": [
+    {
+      "question_id": "Q-U04-03",
+      "question": "与不采用相比，一年内1000名用户每人受益1效用分，另10人每人损失200分。两组互斥、同尺度、每人全年合计且含全部影响，不采用为0。总效用变化多少？能否仅凭大多数人受益判值得采用？",
+      "answer": "总效益变化是1000x1-10x200=-1000。不能凭大多数人受益就判定值得采用，这里的duration是统一的，从Purity来看，总效益反而是负的，不能只看Fecundity。",
+      "hints_in_order": [
+        "已给七维短定义，题前尚未用具体后续链例区分丰产/纯粹；给年度分/人数与求净值要求。"
+      ],
+      "teaching_excerpt_or_durable_refs": [
+        "反馈：算式、-1000及不能按多数受益判断的结论正确；本题主要用广度人数及强度每人损益。",
+        "实际维度卡点：总净值为负不是Purity的定义，直接正收益也不是Fecundity。Fecundity考初期感受后是否产生同向的后续感受/后果，Purity考初期感受后出现相反感受的可能性；本题年度合计没给时序/连锁，不能仅据表识别两者。主教短定义缺具体时序例也记教学贡献。",
+        "时间精确化：统一的是观察/汇总期，不能由每人全年合计推出每人感受持续同样久；题中不再额外乘时间。此为提醒，不苛判其注意可比期间的方向全错。"
+      ],
+      "assessment": {
+        "arithmetic_and_majority_reason": "correct",
+        "fecundity_purity_mapping": "needs_correction",
+        "correction_verified": false,
+        "whole_unit_mastery_claimed": false
+      }
+    }
+  ],
+  "current_point": "建立判断标准→U04→强度/广度加总与丰产/纯粹的区分",
+  "next_step": {
+    "question_id": "Q-U04-04",
+    "status": "planned_next_response",
+    "action": "用正向后续与相反后续具体例补桥，再只问一条新情境的维度与理由，不计独立或长期纠正通过。",
+    "question": "某 AI 学习工具先让用户掌握基础技能，用户因此更容易学会高级技能，并获得更多学习成就感。这条后续描述主要帮助检查 Fecundity 还是 Purity？请说明理由。"
+  },
+  "source_refs": [
+    "N02 §2.7.3，前轮主读七维及两者常见误解，当前复用"
+  ],
+  "teaching_author_ids": [
+    "/root"
+  ]
+}

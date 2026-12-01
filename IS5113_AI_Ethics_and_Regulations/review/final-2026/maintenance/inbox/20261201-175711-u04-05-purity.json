@@ -1,0 +1,65 @@
+{
+  "schema": "review-round-intake-v1",
+  "course": "IS5113",
+  "round_id": "20261201-175711-u04-05-purity",
+  "previous_round_id": "20261201-175150-u04-04-fecundity",
+  "recorded_at": "2026-12-01T17:57:11+08:00",
+  "unit_ids": [
+    "U04"
+  ],
+  "events": [
+    {
+      "question_id": "Q-U04-05",
+      "question": "用户已经从 AI 服务获得短期便利，但随后可能因花费过多时间而后悔。在评价最初这次便利时，后续的后悔风险更直接对应 Certainty 还是 Purity？为什么？",
+      "answer": "Purity。因为Purity强调的是相反的收益产生的概率。",
+      "hints_in_order": [
+        "已固定评估对象为已有初期便利，并对照该体验是否发生与之后是否伴反向痛苦；非排他忽略后悔事件自身的确定性。"
+      ],
+      "teaching_excerpt_or_durable_refs": [
+        "反馈：选择及关联到后续反向风险的方向正确。“相反收益”教师精确化为相反感受/痛苦；Purity高指所评快乐较不伴随后续痛苦，其他相同时后续痛苦风险越高纯粹性越低。本人未明说正相关，不能苛判为已坚持方向颠倒。",
+        "七维资料可重叠，风险仅作为检查Purity线索，不把纯粹性当总净值，也不当单一总体选择标准。下一进入明确题设下的事前期望效用；这是决策模型教学补充，不宣所有功利主义只认预测值或每次结果必然。"
+      ],
+      "assessment": {
+        "result": "correct_purity_focus_with_term_and_direction_clarification",
+        "long_term_retention_tested": false,
+        "whole_unit_mastery_claimed": false
+      }
+    }
+  ],
+  "current_point": "建立判断标准→U04→纯粹性后续反向感受与方向",
+  "next_step": {
+    "question_id": "Q-U04-06",
+    "status": "planned_next_response",
+    "action": "按题设概率对后期额外变化加权，再加确定初期效用；所有相关者总效用、同范围可加、只两可行方案。",
+    "assumptions": [
+      "效用分为自编非金钱/实测；已含所有相关者和全部影响、统一期间同尺度",
+      "初期效用确定，后期为额外变化，不是已包含初期的最终总额",
+      "A后期50%概率额外-8，另50%为0；B后期确定0",
+      "本题只按给定事前期望总效用最大化比较，不保证每次实际结果相同"
+    ],
+    "table": [
+      {
+        "plan": "A",
+        "certain_initial": 12,
+        "later_loss_probability": 0.5,
+        "loss_if_occurs": -8,
+        "otherwise": 0
+      },
+      {
+        "plan": "B",
+        "certain_initial": 6,
+        "later_loss_probability": 0,
+        "loss_if_occurs": 0,
+        "otherwise": 0
+      }
+    ],
+    "question": "分别算出A、B的期望总效用。在这些题设下，按期望总效用比较应选哪个？能否只看哪项方案的Purity更高就决定？"
+  },
+  "source_refs": [
+    "N02 §2.7.3",
+    "N02 §2.7.4条件变式，主代理本轮读2966–3016；新题为自编效用分，非原公路例或教师概率"
+  ],
+  "teaching_author_ids": [
+    "/root"
+  ]
+}
