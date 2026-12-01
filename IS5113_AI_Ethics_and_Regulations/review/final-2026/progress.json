@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course": "IS5113",
-  "updated_at": "2026-12-01T18:01:35+08:00",
+  "updated_at": "2026-12-01T18:16:00+08:00",
   "framework_status": "ready_with_source_gaps",
   "units": [
     {
@@ -531,9 +531,45 @@
           "independent_retest": false,
           "long_term_retention_tested": false,
           "whole_unit_mastery_claimed": false
+        },
+        {
+          "session_id": "2026-12-01-28-u04-expected-realized-group",
+          "path": "sessions/2026-12-01-28-u04-expected-realized-group.md",
+          "question_id": "Q-U04-06",
+          "result": "correct_self_computed_using_taught_general_method_without_problem_answer_hint",
+          "independent_calculation_of_this_exercise": true,
+          "general_method_previously_taught": true,
+          "additional_problem_answer_hint": false,
+          "long_term_retention_tested": false,
+          "whole_unit_mastery_claimed": false
+        },
+        {
+          "session_id": "2026-12-01-28-u04-expected-realized-group",
+          "path": "sessions/2026-12-01-28-u04-expected-realized-group.md",
+          "question_id": "Q-U04-07",
+          "result": "correct_actual_vs_expected_timepoint_reason_with_known_risk_precision",
+          "responsibility_question_answered": false,
+          "long_term_retention_tested": false,
+          "whole_unit_mastery_claimed": false
         }
       ],
-      "coverage_note": "范围/净效用与强度广度已练；Q03计算及多数不充分结论正确，F/P误配经具体例后Q04/05识别方向正确、表达仍有教师精确化，m04待独立复测。七维只概览及部分应用；事前期望题仅引入，完整U04未认证。"
+      "coverage_note": "范围/总体净效用、部分七维及F/P提示后应用已练；m04独立复测仍待。Q06本人无本题答案提示自行运用已教方法算8/6选A；Q07实际4与事前8区分正确，已知50%风险精确归教师。道德运气与规则功利入口已短讲，规则Q08未答；完整U04/责任题/长期未认证。",
+      "raw_evidence": [
+        {
+          "round_id": "20261201-180435-u04-06-expectation",
+          "question_id": "Q-U04-06",
+          "source_path": "maintenance/inbox/20261201-180435-u04-06-expectation.json",
+          "answer_verbatim": "A: 12-4+0=8，B：6+0=6。应该选A。",
+          "result": "correct_self_computed_using_taught_method",
+          "independent_calculation_of_this_exercise": true,
+          "general_method_previously_taught": true,
+          "problem_result_previously_given": false,
+          "additional_problem_answer_hint": false,
+          "independent_closed_book_exam_or_longterm_claimed": false,
+          "whole_unit_mastery_claimed": false,
+          "formal_session_id": "2026-12-01-28-u04-expected-realized-group"
+        }
+      ]
     },
     {
       "id": "U05",
@@ -1532,6 +1568,31 @@
       ],
       "maintenance_round_id": "20261201-175711-u04-05-purity",
       "outcome": "Q03数值/多数判断正确、维度误配保留；Q04/05提示后实例方向正确但不认证独立长期；m04开放"
+    },
+    {
+      "id": "2026-12-01-28-u04-expected-realized-group",
+      "date": "2026-12-01",
+      "type": "expected_vs_realized_utility_and_rule_entry_group",
+      "unit_ids": [
+        "U04"
+      ],
+      "path": "sessions/2026-12-01-28-u04-expected-realized-group.md",
+      "status": "self_computed_expectation_and_timepoint_reason_correct",
+      "question_ids": [
+        "Q-U04-06",
+        "Q-U04-07"
+      ],
+      "source_ids": [
+        "N02"
+      ],
+      "teaching_review": "passed_for_group_scope",
+      "review_path": "evidence/expected-realized-close-20261201-review.md",
+      "maintenance_round_ids": [
+        "20261201-180435-u04-06-expectation",
+        "20261201-181238-u04-07-realized"
+      ],
+      "maintenance_round_id": "20261201-181238-u04-07-realized",
+      "outcome": "本人自行用已教方法算8/6选A，实际4/事前8区分正确；风险精确化及运气/规则短讲分清，非长期或全U04认证"
     }
   ],
   "mistakes": [
@@ -1620,7 +1681,7 @@
   "next_step": {
     "type": "guided_practice_group_open",
     "unit_id": "U04",
-    "action": "建立判断标准 → U04 → 按给定概率比较事前期望总效用，下一Q-U04-06待答；Q03–05合组已归档，m04提示后案例有进步但独立/长期仍待。最终只算两期望并比较，不要求从群体表求精确Purity。",
+    "action": "建立判断标准 → U04 → 规则功利主义与康德最终根据：Q06/Q07同组已归档，前者本人自行演算，后者时点区分正确。下一Q-U04-08待答，按论证根据辨认，不按人人/规则或短期长期关键词。责任题尚未本人作答，m04独立复测仍待。",
     "dependent_source_gaps": [
       "G01",
       "G02",
@@ -1632,40 +1693,18 @@
     "blocked_by_login_for_starting_learning": false,
     "source_gap_note": "11/26 Canvas已核；旧G01等历史缺口以exam-guide/preparation当前状态为准，不重复要求登录。",
     "workspace_route": "route.md",
-    "question_id": "Q-U04-06",
+    "question_id": "Q-U04-08",
     "question_origin": "self_authored_changed_collaboration_disclosure_hypothetical",
-    "question_text": "分别算出A、B的期望总效用。在这些题设下，按期望总效用比较应选哪个？",
+    "question_text": "有人主张：“AI供应商应如实披露重要测试结果，因为如果大家普遍遵守这项规则，就能增进信任、减少误导风险，带来更高的长期总体福祉。”这条论证更符合规则功利主义，还是康德式论证？判断依据是什么？",
     "question_status": "planned_next_response_no_answer",
     "current_location": {
       "trunk": "建立判断标准",
       "unit": "U04",
-      "point": "事前期望与给定额外后期变化"
+      "point": "规则的普遍遵守总福祉与康德根据"
     },
     "actual_intro_source": "parent_completed_response_after_intake",
     "template_given": "当……时，为了……，我会……",
-    "raw_next_source": "new_humanity_intake_not_current_first_group_review",
-    "table": [
-      {
-        "plan": "A",
-        "certain_initial": 12,
-        "later_loss_probability": 0.5,
-        "loss_if_occurs": -8,
-        "otherwise": 0
-      },
-      {
-        "plan": "B",
-        "certain_initial": 6,
-        "later_loss_probability": 0,
-        "loss_if_occurs": 0,
-        "otherwise": 0
-      }
-    ],
-    "assumptions": [
-      "效用分为自编非金钱/实测；已含所有相关者和全部影响、统一期间同尺度",
-      "初期效用确定，后期为额外变化，不是已包含初期的最终总额",
-      "A后期50%概率额外-8，另50%为0；B后期确定0",
-      "本题只按给定事前期望总效用最大化比较，不保证每次实际结果相同"
-    ]
+    "raw_next_source": "new_humanity_intake_not_current_first_group_review"
   },
   "learning_started": true,
   "state_definitions": {
@@ -1797,51 +1836,26 @@
       }
     },
     "last_closed_learning_group": {
-      "id": "calculus-fecundity-purity-20261201",
+      "id": "expectation-actual-moral-luck-20261201",
       "round_ids": [
-        "20261201-174537-u04-03-calculus",
-        "20261201-175150-u04-04-fecundity",
-        "20261201-175711-u04-05-purity"
+        "20261201-180435-u04-06-expectation",
+        "20261201-181238-u04-07-realized"
       ],
-      "session_id": "2026-12-01-27-u04-calculus-follow-on-group",
+      "session_id": "2026-12-01-28-u04-expected-realized-group",
       "formal_sessions_added": 1
     },
-    "archive_cutoff": "20261201-175711-u04-05-purity",
-    "latest_raw_observation": "20261201-175150-u04-04-fecundity"
+    "archive_cutoff": "20261201-181238-u04-07-realized",
+    "latest_raw_observation": "20261201-180435-u04-06-expectation"
   },
   "pending_interaction": {
     "date": "2026-12-01",
     "unit_id": "U04",
-    "question_id": "Q-U04-06",
-    "question_text": "分别算出A、B的期望总效用。在这些题设下，按期望总效用比较应选哪个？",
-    "table": [
-      {
-        "plan": "A",
-        "certain_initial": 12,
-        "later_loss_probability": 0.5,
-        "loss_if_occurs": -8,
-        "otherwise": 0
-      },
-      {
-        "plan": "B",
-        "certain_initial": 6,
-        "later_loss_probability": 0,
-        "loss_if_occurs": 0,
-        "otherwise": 0
-      }
-    ],
-    "assumptions": [
-      "效用分为自编非金钱/实测；已含所有相关者和全部影响、统一期间同尺度",
-      "初期效用确定，后期为额外变化，不是已包含初期的最终总额",
-      "A后期50%概率额外-8，另50%为0；B后期确定0",
-      "本题只按给定事前期望总效用最大化比较，不保证每次实际结果相同"
-    ],
+    "question_id": "Q-U04-08",
+    "question_text": "有人主张：“AI供应商应如实披露重要测试结果，因为如果大家普遍遵守这项规则，就能增进信任、减少误导风险，带来更高的长期总体福祉。”这条论证更符合规则功利主义，还是康德式论证？判断依据是什么？",
     "status": "planned_next_response_no_answer",
     "user_answer_verbatim": null,
-    "raw_event_path": "maintenance/inbox/20261201-175711-u04-05-purity.json",
-    "main_question_addendum_path": "evidence/q06-question-addendum-20261201.json",
-    "mastery_claimed": false,
-    "m04_open": true
+    "raw_event_path": "maintenance/inbox/20261201-181238-u04-07-realized.json",
+    "mastery_claimed": false
   },
   "learning_issues": [
     {
