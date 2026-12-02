@@ -5062,7 +5062,7 @@
       "local_sessions_verified": 51,
       "current_student_cards_verified": 8,
       "online": "known_scanner_stop_not_bypassed",
-      "terminal_metadata_git_pending": true,
+      "terminal_metadata_git_pending": false,
       "terminal_metadata_pending_paths": [
         "IS5113_AI_Ethics_and_Regulations/review/final-2026/progress.json",
         "IS5113_AI_Ethics_and_Regulations/review/final-2026/maintenance/receipts/20261203-015315-session-transfer-created.json",
@@ -5070,7 +5070,14 @@
         "IS5113_AI_Ethics_and_Regulations/review/final-2026/handoffs/20261203-session-transfer.md"
       ],
       "reason_terminal_flags_local_after_actual_release": "避免在仍持锁/仍写入时虚报结束；先写progress/控制回执/组状态，最后原子写handoff作为接管信号",
-      "next_action": "新唯一写者/总监督取锁核实际远端后仅把这四个终止元数据纳下一批；不要重做51轮教学归档或独审，线上另按既有停止恢复点处理"
+      "next_action": "新唯一写者/总监督取锁核实际远端后仅把这四个终止元数据纳下一批；不要重做51轮教学归档或独审，线上另按既有停止恢复点处理",
+      "terminal_metadata_followup": {
+        "state": "done",
+        "content_commit": "4e4d08dcd49151f53971d420526f8c352a964f5f",
+        "four_paths_included": true,
+        "new_writer": "/root/review_maintenance",
+        "old_terminal_snapshot_preserved": true
+      }
     },
     "old_root_control_cutoff": "20261203-015315-session-transfer-created",
     "open_learning_group": {
@@ -5088,7 +5095,9 @@
         "20261203-015918-u06-20-answer-pace-correction",
         "20261203-020227-u06-experiments-group-intro"
       ],
-      "root_thread_id_validator_unchanged": true
+      "root_thread_id_validator_unchanged": true,
+      "batch_status": "GitHub_and_local_done_online_known_blocker",
+      "publication_receipt": "maintenance/publication/is5113-u06-continuation-20261203.json"
     },
     "pacing_correction_20261203": {
       "source_round_id": "20261203-015918-u06-20-answer-pace-correction",

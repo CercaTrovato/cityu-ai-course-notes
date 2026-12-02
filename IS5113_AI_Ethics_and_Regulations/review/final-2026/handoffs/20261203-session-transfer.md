@@ -68,3 +68,6 @@ terminal_metadata_git_pending: true
 ## 最终接管信号
 - old_writer_finished=true；old_locks_released=true；结束时间2026-12-03T01:58:56+08:00。旧写者此后不再写课程文件或处理新会话队列。
 - 上述四路径最后终止标志只在本地，GitHub的上一快照仍可能显示old_writer_finished=false；以本地本文件及实际锁为当前接管依据，下一写者补精确同步。
+
+## 新写者精确同步跟进
+- 本批新写者已在取得本课/共享锁后将上述四个终止元数据纳入内容提交 `4e4d08dcd49151f53971d420526f8c352a964f5f` 并核远端；终止时的 pending 叙述保留为历史。新四原包已归档至53轮、8卡，GitHub与本地已回读，线上仍旧扫描停止。当前教学停点以新原包/route/progress为准。
