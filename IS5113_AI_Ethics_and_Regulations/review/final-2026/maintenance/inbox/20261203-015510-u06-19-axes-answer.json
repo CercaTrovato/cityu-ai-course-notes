@@ -1,0 +1,57 @@
+{
+  "schema": "review-round-intake-v1",
+  "course": "IS5113",
+  "round_id": "20261203-015510-u06-19-axes-answer",
+  "previous_round_id": "20261203-015337-u06-prospect-axes-continuation",
+  "recorded_at": "2026-12-03T01:55:10+08:00",
+  "unit_ids": [
+    "U06"
+  ],
+  "events": [
+    {
+      "question_id": "Q-U06-19-prospect-axes",
+      "question": "图上的点（100，57.5），两个数各在描述什么？用一句话试着读出来。",
+      "answer": "100 表示相对于参照点收益 100，57.5 表示这份收益对应的正向主观价值，不是实际金额。",
+      "hints_in_order": [
+        "题前已讲横轴、纵轴和损失侧更陡；作答中无追加提示。"
+      ],
+      "assessment": {
+        "result": "correct_immediate_graph_reading_after_instruction",
+        "independent_delayed_transfer_tested": false,
+        "whole_unit_mastery_claimed": false
+      }
+    },
+    {
+      "event_type": "next_teaching_and_question",
+      "teaching_excerpt_or_durable_refs": [
+        "对，两个坐标都读准了：100 是相对收益，57.5 是它对应的主观价值。\n接下来仍看同一条曲线：为什么收益侧越往右越平？\n从参照点0到收益+100：主观价值从0到57.5，增加57.5。\n从收益+100到收益+200：主观价值从57.5到105.9，增加48.4。\n两次都增加100的收益，第二次带来的额外满足更少。比如刚收到第一笔100元时很高兴，再收到100元仍会高兴，但新增的高兴程度可能较小。这叫边际敏感度递减（diminishing sensitivity）：离参照点越远，同样大小的额外变化带来的主观价值变化越小。这里先看收益侧，主观价值仍在上升，只是上升越来越慢；数字沿用补充教学模型。"
+      ],
+      "question_id": "Q-U06-20-gain-diminishing-sensitivity",
+      "question": "按这条曲线的形状，从收益+200再增加到+300，主观价值的增量会比48.4大还是小？为什么？不用计算函数。",
+      "answer": null,
+      "hints_in_order": [],
+      "question_status": "prepared_for_same_assistant_response_answer_pending"
+    }
+  ],
+  "current_point": "公平应用 → U06 → 认知偏差 → 前景理论：坐标即时读图正确；收益侧边际敏感度递减变式待答",
+  "next_step": "等待Q-U06-20真实原答；再按卡点反馈并连接损失侧敏感度递减，不把本轮坐标正确认证为全单元掌握。",
+  "source_refs": [
+    {
+      "path": "IS5113_AI_Ethics_and_Regulations/notes/M03-偏见与公平.md",
+      "section": "2.7.2",
+      "scope": "复用本地笔记与上一轮实际查看的图；未重读PPT，参数不当普适常数或已核考试计算要求。"
+    }
+  ],
+  "teaching_author_ids": [
+    "/root"
+  ],
+  "maintenance": {
+    "status": "pending_old_writer_finite_batch",
+    "old_writer_finished": false,
+    "course_lock_observed_owner": "/root/review_records",
+    "job": "finite-transfer-close-20261203-014605",
+    "new_writer_may_write": false,
+    "only_immutable_inbox_written": true,
+    "next_action": "短交接明确完成且实际锁释放后再建单一gpt-6.1-sol维护者处理新会话队列；本包未归档/独审/三端同步。"
+  }
+}

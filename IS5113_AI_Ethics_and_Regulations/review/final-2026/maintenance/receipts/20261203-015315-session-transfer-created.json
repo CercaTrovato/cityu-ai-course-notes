@@ -17,12 +17,53 @@
   },
   "teaching_review_not_applicable_reason": "纯会话创建与主线程汇报tool ack，无新教学判分",
   "formal_sessions_added": 0,
-  "current_status": "GitHub_and_local_done_online_known_blocker",
-  "old_writer_finished": false,
+  "current_status": "old_writer_finished_terminal_metadata_local_git_pending_online_blocked",
+  "old_writer_finished": true,
   "new_thread_id": "01a237e1-e180-74a2-865b-bf62fd040756",
   "supervisor_report_tool_ack": true,
   "supervisor_read_or_board_updated_not_claimed": true,
-  "next_step": "最后有限批：51轮，学科014605/纯控制015315；新主教学继续，旧写者完成后实际释放锁再写终止标志，后续队列不处理；线上旧阻塞交棒保留",
+  "next_step": "新唯一写者/总监督取锁核实际远端后仅把这四个终止元数据纳下一批；不要重做51轮教学归档或独审，线上另按既有停止恢复点处理",
   "publication_receipt": "maintenance/publication/is5113-finite-transfer-20261203.json",
-  "git_content_commit": "1ebed63a8516b191452417d7c5a3a56862717a14"
+  "git_content_commit": "1ebed63a8516b191452417d7c5a3a56862717a14",
+  "old_locks_released": true,
+  "finished_at": "2026-12-03T01:58:56+08:00",
+  "terminal_handoff": {
+    "old_writer_finished": true,
+    "old_writer": "/root/review_records",
+    "finished_at": "2026-12-03T01:58:56+08:00",
+    "finite_teaching_cutoff": "20261203-014605-u06-18-transfer-request",
+    "last_control_cutoff": "20261203-015315-session-transfer-created",
+    "old_locks_released": true,
+    "lock_observations_after_release": {
+      "course-IS5113": {
+        "state": "free",
+        "scope": "course-IS5113"
+      },
+      "shared-publish": {
+        "state": "held",
+        "scope": "shared-publish",
+        "owner": "/root/is5113_transfer_registration",
+        "job": "is5113-transfer-registration-20261203",
+        "token": "6709b3fce21c43f9a052f565ff89caaa",
+        "acquired_at": "2026-12-02T17:58:49.724307+00:00"
+      }
+    },
+    "new_writer_may_write": true,
+    "new_writer_must_acquire_actual_course_lock": true,
+    "no_further_new_thread_queue_processing_by_old_writer": true,
+    "GitHub_content_commit_verified": "1ebed63a8516b191452417d7c5a3a56862717a14",
+    "GitHub_closure_commit_verified": "51ab4432ae92de382f2d586d96c85e69c2c913c0",
+    "local_sessions_verified": 51,
+    "current_student_cards_verified": 8,
+    "online": "known_scanner_stop_not_bypassed",
+    "terminal_metadata_git_pending": true,
+    "terminal_metadata_pending_paths": [
+      "IS5113_AI_Ethics_and_Regulations/review/final-2026/progress.json",
+      "IS5113_AI_Ethics_and_Regulations/review/final-2026/maintenance/receipts/20261203-015315-session-transfer-created.json",
+      "IS5113_AI_Ethics_and_Regulations/review/final-2026/maintenance/groups/finite-transfer-20261203.json",
+      "IS5113_AI_Ethics_and_Regulations/review/final-2026/handoffs/20261203-session-transfer.md"
+    ],
+    "reason_terminal_flags_local_after_actual_release": "避免在仍持锁/仍写入时虚报结束；先写progress/控制回执/组状态，最后原子写handoff作为接管信号",
+    "next_action": "新唯一写者/总监督取锁核实际远端后仅把这四个终止元数据纳下一批；不要重做51轮教学归档或独审，线上另按既有停止恢复点处理"
+  }
 }

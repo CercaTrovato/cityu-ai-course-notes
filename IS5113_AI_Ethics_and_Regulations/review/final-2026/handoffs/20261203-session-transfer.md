@@ -1,11 +1,13 @@
 ---
 course: IS5113
 old_writer: /root/review_records
-old_writer_finished: false
-new_writer_may_write: false
-old_locks_released: false
+old_writer_finished: true
+new_writer_may_write: true
+old_locks_released: true
 finite_batch_cutoff: 20261203-015315-session-transfer-created
 new_thread_id: 01a237e1-e180-74a2-865b-bf62fd040756
+verified_closure_commit: 51ab4432ae92de382f2d586d96c85e69c2c913c0
+terminal_metadata_git_pending: true
 ---
 # IS5113 新会话短交接
 
@@ -15,10 +17,10 @@ new_thread_id: 01a237e1-e180-74a2-865b-bf62fd040756
 - 新模型要求gpt-6.1-sol、thinking=xhigh；不自动Superpowers，不付费模型，不迁移旧root_thread_id校验器。
 - 先读根/课程/review AGENTS、WORKSPACE-PROTOCOL、ASYNC，再读014605原包、route/progress；不全读旧长聊天/历史handover。
 - 以本文件最终old_writer_finished=true且旧令牌实际释放、新写者自行核锁并取锁为接管条件；此前新会话只教学/追加唯一inbox，不并改进度。
-- 旧写者只收014605及015315最后纯控制包这一有限批；后续新会话队列不由旧代理处理。旧维护身份不自动跨会话归属。
+- 旧写者已结束，仅收014605及015315最后纯控制包；之后未扫/未处理新会话队列。旧维护身份不自动跨会话归属，新写者自行取实际锁后唯一接管。
 
 ## 准确停点与已答
-- 当前正式51轮/8张学生卡；本批内容1ebed63a8516b191452417d7c5a3a56862717a14已GitHub/本地回读，最后回执收尾中。原包handoff里49轮同步段是旧快照，50轮2edd204b亦已承接。
+- 当前正式51轮/8张学生卡；内容1ebed63a8516b191452417d7c5a3a56862717a14与最终回执51ab4432ae92de382f2d586d96c85e69c2c913c0均已GitHub/本地回读。下列终止标志是释放锁后本地最终状态，尚未推送。
 - 当前U06 in_progress/mastery unknown；U01–U05有基础理论及有提示综合，未认证全部独立/长期；U07–U17未正式开讲。
 - Q17当前源014303（previous012448/reconciles旧013246）：A收益+200、B损失-200完全正确，非旧错提示后复测。
 - Q18-loss-asymmetry原答：“这个对照不能体现损失厌恶，损失厌恶除了比较金额，还需要比较同额下的主观感受强弱，目前是高兴和难受程度恰好一样，没办法体现损失厌恶。”
@@ -57,8 +59,12 @@ new_thread_id: 01a237e1-e180-74a2-865b-bf62fd040756
 - GitHub：本批51轮内容1ebed63a8516b191452417d7c5a3a56862717a14已核，最终回执见maintenance/publication/is5113-finite-transfer-20261203.json；原工作区HEAD/index保留且混他课改动，勿reset/pull覆盖或夹带。
 - 状态恢复：E:/app-data/codex/scratchpad/is5113-async-records-20261127/isolated-publisher-state.json；只复用已完成阶段，不重做旧审查。
 - 线上：仍既有文件名扫描停止，证据maintenance/publication/is5113-through-q11-20261127.json；不是工具policy拒绝，不绕过/改共享代码或白名单，不等其解除才交棒。
-- 锁序course-IS5113→shared-publish，忙标pending/释放本课，不凭时间/PID偷锁。旧写者当前持本课锁收本批，完成后会更新本文件终止标志并实际释放两锁。
+- 锁序course-IS5113→shared-publish；旧写者两令牌已实际释放，终止时本课锁空闲。新写者自己核实际锁，忙标pending，不偷锁、不等维护才教。
 - 原件只读；safe_write/CAS/库外英文ASCII scratch及独立隔离基线，不覆盖共享manifest；Remotely自动同步已有关闭确认，不重复问/不称观察手机。
-- 本次剩余：最终回执元数据提交/回读，实际释放锁后写终止标志；终止标志本身若未推送，精确列小范围待同步交新写者/总监督，不等线上旧扫描停止解除。
+- 本次剩余：仅释放锁后四个终止元数据尚未Git同步：progress.json、maintenance/receipts/20261203-015315-session-transfer-created.json、maintenance/groups/finite-transfer-20261203.json、本短handoff。新写者/总监督精确纳下批；不要重做51轮归档/独审。线上旧扫描停止仍未解除，三端不称全完成。
 
 - 最后控制来源：maintenance/inbox/20261203-015315-session-transfer-created.json；新会话创建/汇报有主线程tool ack，不代表总监督已读或看板已改。
+
+## 最终接管信号
+- old_writer_finished=true；old_locks_released=true；结束时间2026-12-03T01:58:56+08:00。旧写者此后不再写课程文件或处理新会话队列。
+- 上述四路径最后终止标志只在本地，GitHub的上一快照仍可能显示old_writer_finished=false；以本地本文件及实际锁为当前接管依据，下一写者补精确同步。
