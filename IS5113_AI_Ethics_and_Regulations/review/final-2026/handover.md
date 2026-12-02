@@ -1,5 +1,10 @@
 # IS5113 当前工作区接续 · 2026-11-27
 
+## 当前同步回执：38轮已GitHub/本地回读
+
+本次只新增总图回看材料，不加学习轮；正式38轮、6卡/m03及units/mastery不变。本图源截止140225时Q22未答，后续142203新原答已到另组接续，不把历史待答当当前停点。主作者/root、独立核者/root/review_records，原Mermaid未改；语义0必要修改，2可选增强，原课程分类/可用≠真等图注随图。实际看过Edge本地离线Mermaid及导出SVG图片，未冒Obsidian/手机/ChatGPT/线上显示通过。附录保留mmd和SVG，固定框架和既有learning-map未改，raw私有原件不在本批。 内容提交`9bc3075aa81d9de3bc7268634243707c5ba50041`；15白名单路径已核。逐包阶段回执均GitHub/local完成，线上仍既有文件名扫描误报停止，未绕过或改共享代码/白名单。原工作区HEAD/index保留；下文旧待答/待发布仅是历史阶段，不覆盖本节。证据maintenance/publication/is5113-theory-overview-map-20261202.json。
+
+
 ## 最新材料事件：已学理论总图附录，非新学习轮
 
 本人请求总图，作者/root，独立核者/root/review_records未参与图源撰写。冻结Mermaid未改，定向语义0必要修改、2可选增强；原图注保留，23节点/22展开连接只范围不是证明。实际看过本地Edge离线Mermaid与导出SVG图片，未核Obsidian/手机/ChatGPT内联/线上；侧栏实际不可用，Chrome并行配置错误未启动，未改安全设置或上传图源。附录appendices/theory-overview-20261202.md/.mmd/.svg，报告evidence/theory-overview-map-20261202-review.md。正式仍38轮，Q22无答，6卡/m03/units/mastery不变；不改固定framework/lock或已有learning-map，其他材料raw仅本地边界不动。本批Git/本地适用回读待串行，线上旧扫描阻塞保留。
