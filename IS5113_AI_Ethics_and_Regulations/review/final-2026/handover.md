@@ -1,5 +1,10 @@
 # IS5113 当前工作区接续 · 2026-11-27
 
+## 最新材料事件：已学理论总图附录，非新学习轮
+
+本人请求总图，作者/root，独立核者/root/review_records未参与图源撰写。冻结Mermaid未改，定向语义0必要修改、2可选增强；原图注保留，23节点/22展开连接只范围不是证明。实际看过本地Edge离线Mermaid与导出SVG图片，未核Obsidian/手机/ChatGPT内联/线上；侧栏实际不可用，Chrome并行配置错误未启动，未改安全设置或上传图源。附录appendices/theory-overview-20261202.md/.mmd/.svg，报告evidence/theory-overview-map-20261202-review.md。正式仍38轮，Q22无答，6卡/m03/units/mastery不变；不改固定framework/lock或已有learning-map，其他材料raw仅本地边界不动。本批Git/本地适用回读待串行，线上旧扫描阻塞保留。
+
+
 ## 当前同步回执：38轮已GitHub/本地回读
 
 Q16–21有限合组，p64规范条件正确、p65批评短讲与理论补充归属分清；m07范围错关联m05，Q19迁移失败、Q20给标签解释正确、Q21无标签FEO对但事实培训带入全史不覆盖。m05/m07仍开，6学生卡及m03事项按真实证据保留。p77/78本组才正式短讲，Q22标签已给仍无本批答案，非独立标签检验；p80/84整合与长期掌握未认证。 内容提交`531203f84b64815ad3a0e2dbbfd98f19bdc6bb79`；25白名单路径已核。逐包阶段回执均GitHub/local完成，线上仍既有文件名扫描误报停止，未绕过或改共享代码/白名单。原工作区HEAD/index保留；下文旧待答/待发布仅是历史阶段，不覆盖本节。证据maintenance/publication/is5113-contract-rights-scope-20261202.json。
