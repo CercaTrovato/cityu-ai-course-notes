@@ -18,7 +18,7 @@ new_thread_id: 01a237e1-e180-74a2-865b-bf62fd040756
 - 旧写者只收014605及015315最后纯控制包这一有限批；后续新会话队列不由旧代理处理。旧维护身份不自动跨会话归属。
 
 ## 准确停点与已答
-- 当前正式51轮，014605答案及015315纯控制已归档/轻量核验；本批GitHub/本地串行回读待完成，前基线50轮2edd204b。本包handoff里的49轮同步段是旧快照。
+- 当前正式51轮/8张学生卡；本批内容1ebed63a8516b191452417d7c5a3a56862717a14已GitHub/本地回读，最后回执收尾中。原包handoff里49轮同步段是旧快照，50轮2edd204b亦已承接。
 - 当前U06 in_progress/mastery unknown；U01–U05有基础理论及有提示综合，未认证全部独立/长期；U07–U17未正式开讲。
 - Q17当前源014303（previous012448/reconciles旧013246）：A收益+200、B损失-200完全正确，非旧错提示后复测。
 - Q18-loss-asymmetry原答：“这个对照不能体现损失厌恶，损失厌恶除了比较金额，还需要比较同额下的主观感受强弱，目前是高兴和难受程度恰好一样，没办法体现损失厌恶。”
@@ -53,12 +53,12 @@ new_thread_id: 01a237e1-e180-74a2-865b-bf62fd040756
 - references/received-20261202/reception.json已接收补充：第三方DOCX/经验图非当年mock/官答；raw仅本地隐私待核，不上传或加公开白名单。
 
 ## 三端、锁与接管恢复点
-- 本地：D:/上课资料/CityU；看板回读http://127.0.0.1:8766/api/assignments，IS5113-A02.review；前50轮/8卡已核；本批51轮已本地归档，当前串行回读待完成。
-- GitHub：前基线50轮回读2edd204b，本批51轮待回读；原工作树HEAD/index保留且有他课脏文件，勿reset/pull覆盖或夹带。既有隔离发布worktree为E:/app-data/codex/scratchpad/is5113-publish-20261128。
+- 本地：D:/上课资料/CityU；看板http://127.0.0.1:8766/api/assignments的IS5113-A02.review，51轮/8卡/当前hash及记录文档已回读。
+- GitHub：本批51轮内容1ebed63a8516b191452417d7c5a3a56862717a14已核，最终回执见maintenance/publication/is5113-finite-transfer-20261203.json；原工作区HEAD/index保留且混他课改动，勿reset/pull覆盖或夹带。
 - 状态恢复：E:/app-data/codex/scratchpad/is5113-async-records-20261127/isolated-publisher-state.json；只复用已完成阶段，不重做旧审查。
 - 线上：仍既有文件名扫描停止，证据maintenance/publication/is5113-through-q11-20261127.json；不是工具policy拒绝，不绕过/改共享代码或白名单，不等其解除才交棒。
 - 锁序course-IS5113→shared-publish，忙标pending/释放本课，不凭时间/PID偷锁。旧写者当前持本课锁收本批，完成后会更新本文件终止标志并实际释放两锁。
 - 原件只读；safe_write/CAS/库外英文ASCII scratch及独立隔离基线，不覆盖共享manifest；Remotely自动同步已有关闭确认，不重复问/不称观察手机。
-- 本次剩余：仅014605定向轻量抽检及015315控制归档、合组归档/本课检查、GitHub与本地回读、已知线上阻塞回执；最终结束标记若尚未推送需接管者/总监督精确同步，不能称全三端完成。
+- 本次剩余：最终回执元数据提交/回读，实际释放锁后写终止标志；终止标志本身若未推送，精确列小范围待同步交新写者/总监督，不等线上旧扫描停止解除。
 
 - 最后控制来源：maintenance/inbox/20261203-015315-session-transfer-created.json；新会话创建/汇报有主线程tool ack，不代表总监督已读或看板已改。
