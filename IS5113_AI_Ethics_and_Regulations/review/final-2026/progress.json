@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course": "IS5113",
-  "updated_at": "2026-12-02T10:09:00+08:00",
+  "updated_at": "2026-12-02T10:34:51+08:00",
   "framework_status": "ready_with_source_gaps",
   "units": [
     {
@@ -814,12 +814,31 @@
           "actual_law_claimed": false,
           "long_term_retention_tested": false,
           "whole_unit_mastery_claimed": false
+        },
+        {
+          "session_id": "2026-12-02-34-u05-opportunity-difference-correction",
+          "path": "sessions/2026-12-02-34-u05-opportunity-difference-correction.md",
+          "question_id": "Q-U05-06",
+          "result": "correct_training_obstacle_but_wrong_second_principle_condition_and_FEO_satisfaction_claim",
+          "mistake_id": "2026-12-02-m05-opportunity-difference",
+          "whole_answer_correct": false,
+          "whole_answer_wrong": false
+        },
+        {
+          "session_id": "2026-12-02-34-u05-opportunity-difference-correction",
+          "path": "sessions/2026-12-02-34-u05-opportunity-difference-correction.md",
+          "question_id": "Q-U05-07",
+          "result": "correct_immediate_structured_discrimination_after_correction",
+          "immediate_retest_passed": true,
+          "independent_unfamiliar_retest": false,
+          "long_term_retention_tested": false,
+          "whole_unit_mastery_claimed": false
         }
       ],
       "learning_status_basis": {
         "reason": "actual_session_records_exist_not_mastery",
         "first_session_id": "2026-11-27-01-map-orientation",
-        "latest_session_id": "2026-12-02-33-u05-veil-basic-liberties"
+        "latest_session_id": "2026-12-02-34-u05-opportunity-difference-correction"
       },
       "raw_evidence": [
         {
@@ -888,9 +907,35 @@
           "original_recruiter_word_preserved_interpreted_applicant_in_context": true,
           "not_utilitarian_sum_or_automatic_income_equality": true,
           "formal_session_id": "2026-12-02-33-u05-veil-basic-liberties"
+        },
+        {
+          "round_id": "20261202-102941-u05-06-opportunity",
+          "question_id": "Q-U05-06",
+          "source_path": "maintenance/inbox/20261202-102941-u05-06-opportunity.json",
+          "answer_verbatim": "按Rawls的第二原则，虽然满足了fair equality of opportunities，但是不满足difference principle。没有保障贫困家庭者获得适当平等的训练机会。",
+          "assessment_from_intake": {
+            "result": "correct_obstacle_identified_but_two_conditions_confused",
+            "misconception": "fair_equality_of_opportunity_vs_difference_principle",
+            "correction_given": true,
+            "correction_retested": false,
+            "long_term_retention_tested": false,
+            "whole_unit_mastery_claimed": false
+          },
+          "hints_in_order": [
+            "题前讲过公平机会不只开放报名，还包括必要教育训练；作答中无追加提示。"
+          ],
+          "no_new_mistake_added": false,
+          "whole_unit_mastery_claimed": false,
+          "long_term_retention_tested": false,
+          "substantive_training_obstacle_correct": true,
+          "condition_classification_needs_correction": true,
+          "not_whole_answer_correct": true,
+          "correction_given": true,
+          "correction_retested": false,
+          "formal_session_id": "2026-12-02-34-u05-opportunity-difference-correction"
         }
       ],
-      "coverage_note": "互惠/权利两轴Q01–03已练；Q04未知自身位置考虑多方及不利者、Q05平等基本自由用于投票思想实验均正确，解释后作答无追加提示。公平机会只是下一入口，Q06待答，差异原则/完整优先/德性后续；全U05与长期未认证。"
+      "coverage_note": "互惠/权利及无知幕/基本自由已有正确应用。Q06训练障碍实质正确、FEO/DP条件归类错误，m05新增；Q07纠错后结构辨析正确只即时范围，独立/间隔仍待。下一收入前景的差异原则制度比较未答，前置自由机会由题设保证，收入代理非效用；完整U05/长期未认证。"
     },
     {
       "id": "U06",
@@ -2120,6 +2165,32 @@
       ],
       "maintenance_round_id": "20261202-100616-u05-05-basic-liberties",
       "outcome": "Q04多位置理由与Q05相容平等基本自由正确，作答无追加提示，时间间隔不自动独立/长期测；下一公平机会未答"
+    },
+    {
+      "id": "2026-12-02-34-u05-opportunity-difference-correction",
+      "date": "2026-12-02",
+      "type": "Rawls_fair_opportunity_difference_condition_correction_group",
+      "unit_ids": [
+        "U05"
+      ],
+      "path": "sessions/2026-12-02-34-u05-opportunity-difference-correction.md",
+      "status": "correct_obstacle_wrong_classification_then_guided_immediate_discrimination_correct",
+      "question_ids": [
+        "Q-U05-06",
+        "Q-U05-07"
+      ],
+      "source_ids": [
+        "N02",
+        "N03"
+      ],
+      "teaching_review": "passed_for_group_scope",
+      "review_path": "evidence/opportunity-difference-close-20261202-review.md",
+      "maintenance_round_ids": [
+        "20261202-102941-u05-06-opportunity",
+        "20261202-103137-u05-07-two-conditions"
+      ],
+      "maintenance_round_id": "20261202-103137-u05-07-two-conditions",
+      "outcome": "Q06正确实质与归类错并存，Q07即时结构辨析正确，m05保留开放待独立/间隔复测；下一Q08收入比较未答"
     }
   ],
   "mistakes": [
@@ -2203,18 +2274,76 @@
       "correction_verification_scope": "guided_examples_only_not_independent_correction_pass",
       "session_id": "2026-12-01-27-u04-calculus-follow-on-group",
       "review_path": "evidence/calculus-follow-on-close-20261201-review.md"
+    },
+    {
+      "id": "2026-12-02-m05-opportunity-difference",
+      "unit_id": "U05",
+      "question_id": "Q-U05-06",
+      "path": "mistakes/2026-12-02-m05-opportunity-difference.md",
+      "status": "open",
+      "type": "fair_opportunity_vs_difference_principle_classification",
+      "substantive_obstacle_identification": "correct",
+      "condition_classification": "needs_correction",
+      "correction_given": true,
+      "correction_verified": true,
+      "retest_passed": false,
+      "long_term_retention_verified": false,
+      "teaching_review": "passed_for_group_scope",
+      "original_answer": "按Rawls的第二原则，虽然满足了fair equality of opportunities，但是不满足difference principle。没有保障贫困家庭者获得适当平等的训练机会。",
+      "raw_round_id": "20261202-102941-u05-06-opportunity",
+      "immediate_correction_observed": true,
+      "immediate_retest_passed": true,
+      "correction_verification_scope": "this_post_feedback_structured_discrimination_only",
+      "retest_passed_scope": "independent_or_spaced_test_not_yet_done",
+      "independent_retest_passed": false,
+      "latest_observation": "Q07紧接两条件纠错/对照，定义已给结构中归类A公平机会/B差异原则正确；无作答中追加提示，非独立陌生或长期复测",
+      "correction_answer_verbatim": "A对应fair equality of opportunities，B对应difference principle。",
+      "correction_question_id": "Q-U05-07",
+      "session_id": "2026-12-02-34-u05-opportunity-difference-correction",
+      "review_path": "evidence/opportunity-difference-close-20261202-review.md"
     }
   ],
   "next_step": {
     "unit_id": "U05",
-    "action": "建立判断标准 → U05 → Rawls公平机会平等入口，Q-U05-06待答。Q04/Q05无知幕与基本自由解释后即时应用正确，作答无追加提示，但不认证长期/全U05。下一区分形式报名与必要训练机会，非保证相同录用结果；差异原则/完整优先后续。",
-    "question_id": "Q-U05-06",
-    "question_text": "自编：一项通往高薪 AI 岗位的选拔允许所有人报名，使用与工作有关的技能测试。但学习能力和意愿相近的人中，富裕家庭者能够获得必要训练，贫困家庭者因费用而无法获得。机构说人人都能报名，因此已做到机会公平。按 Rawls，这个理由充分吗？还需要检查什么？",
+    "action": "建立判断标准 → U05 → 差异原则的简化制度比较Q-U05-08待答。m05已观察Q07纠错后即时结构辨析正确，但原Q06归类错/正确训练障碍全史保留，独立陌生与间隔复测未做。下一只按已给自由机会门槛、收入代理及全部A/B/C比较，不预填选择。",
+    "question_id": "Q-U05-08",
+    "question_text": "自编简化制度比较：A/B/C是全部可行候选，均满足基本自由和公平机会；三组人数相同，除表内长期收入前景外的相关条件均相同。在本题收入前景可代表要比较的经济处境。A三组40/40/40；B三组50/80/110；C三组45/100/180（同一收入单位）。按差异原则支持哪个方案？依据是什么？",
     "question_status": "planned_next_response_no_answer",
+    "income_table": [
+      {
+        "plan": "A",
+        "income_prospects": [
+          40,
+          40,
+          40
+        ]
+      },
+      {
+        "plan": "B",
+        "income_prospects": [
+          50,
+          80,
+          110
+        ]
+      },
+      {
+        "plan": "C",
+        "income_prospects": [
+          45,
+          100,
+          180
+        ]
+      }
+    ],
+    "assumptions": [
+      "A/B/C为全部可行候选，均满足基本自由与公平机会",
+      "三组人数相同，除长期收入前景外相关条件相同",
+      "收入为本题经济处境代理，不是效用，不泛化现实全部评价"
+    ],
     "current_location": {
       "trunk": "建立判断标准",
       "unit": "U05",
-      "point": "公平机会与教育训练条件"
+      "point": "满足前置原则后的最不利者收入前景比较"
     }
   },
   "learning_started": true,
@@ -2347,16 +2476,16 @@
       }
     },
     "last_closed_learning_group": {
-      "id": "rawls-veil-liberty-opportunity-20261202",
+      "id": "rawls-opportunity-difference-20261202",
       "round_ids": [
-        "20261202-005439-u05-04-veil",
-        "20261202-100616-u05-05-basic-liberties"
+        "20261202-102941-u05-06-opportunity",
+        "20261202-103137-u05-07-two-conditions"
       ],
-      "session_id": "2026-12-02-33-u05-veil-basic-liberties",
+      "session_id": "2026-12-02-34-u05-opportunity-difference-correction",
       "formal_sessions_added": 1
     },
-    "archive_cutoff": "20261202-100616-u05-05-basic-liberties",
-    "latest_raw_observation": "20261202-005439-u05-04-veil",
+    "archive_cutoff": "20261202-103137-u05-07-two-conditions",
+    "latest_raw_observation": "20261202-102941-u05-06-opportunity",
     "learning_status_maintenance": {
       "units_changed_from_not_started_to_in_progress": [
         "U04",
@@ -2382,12 +2511,44 @@
   "pending_interaction": {
     "date": "2026-12-02",
     "unit_id": "U05",
-    "question_id": "Q-U05-06",
-    "question_text": "自编：一项通往高薪 AI 岗位的选拔允许所有人报名，使用与工作有关的技能测试。但学习能力和意愿相近的人中，富裕家庭者能够获得必要训练，贫困家庭者因费用而无法获得。机构说人人都能报名，因此已做到机会公平。按 Rawls，这个理由充分吗？还需要检查什么？",
+    "question_id": "Q-U05-08",
+    "question_text": "自编简化制度比较：A/B/C是全部可行候选，均满足基本自由和公平机会；三组人数相同，除表内长期收入前景外的相关条件均相同。在本题收入前景可代表要比较的经济处境。A三组40/40/40；B三组50/80/110；C三组45/100/180（同一收入单位）。按差异原则支持哪个方案？依据是什么？",
+    "income_table": [
+      {
+        "plan": "A",
+        "income_prospects": [
+          40,
+          40,
+          40
+        ]
+      },
+      {
+        "plan": "B",
+        "income_prospects": [
+          50,
+          80,
+          110
+        ]
+      },
+      {
+        "plan": "C",
+        "income_prospects": [
+          45,
+          100,
+          180
+        ]
+      }
+    ],
+    "assumptions": [
+      "A/B/C为全部可行候选，均满足基本自由与公平机会",
+      "三组人数相同，除长期收入前景外相关条件相同",
+      "收入为本题经济处境代理，不是效用，不泛化现实全部评价"
+    ],
     "status": "planned_next_response_no_answer",
     "user_answer_verbatim": null,
-    "raw_event_path": "maintenance/inbox/20261202-100616-u05-05-basic-liberties.json",
-    "mastery_claimed": false
+    "raw_event_path": "maintenance/inbox/20261202-103137-u05-07-two-conditions.json",
+    "mastery_claimed": false,
+    "m05_open": true
   },
   "learning_issues": [
     {
