@@ -1,0 +1,59 @@
+{
+  "schema": "review-round-intake-v1",
+  "course": "IS5113",
+  "round_id": "20261203-015315-session-transfer-created",
+  "previous_round_id": "20261203-014605-u06-18-transfer-request",
+  "recorded_at": "2026-12-03T01:53:15.000+08:00",
+  "unit_ids": [
+    "U06"
+  ],
+  "events": [
+    {
+      "event_type": "session_transfer_created_and_reported",
+      "question": "按用户明确要求新建接续会话并在创建后汇报总监督",
+      "answer": null,
+      "assessment": {
+        "result": "not_assessed_control_record_no_new_learning_session"
+      },
+      "created_thread": {
+        "thread_id": "01a237e1-e180-74a2-865b-bf62fd040756",
+        "host_id": "local",
+        "title": "IS5113 期末复习续篇｜损失厌恶与公平",
+        "project_id": "27020c7f-ecee-4193-a472-3bbc0ddd0589",
+        "environment": "local",
+        "model_requested": "gpt-6.1-sol",
+        "thinking_requested": "xhigh",
+        "creation_tool_success": true,
+        "progress_snapshot_confirmed": "active/inProgress，已声明接U06曲线、不重问已答对照，正在读交接"
+      },
+      "supervisor_report": {
+        "thread_id": "01a21af6-53ae-7e32-a2c6-726195db7e9a",
+        "host_id": "local",
+        "verified_title": "推进期末复习",
+        "user_authorization_in": "20261203-014605-u06-18-transfer-request",
+        "status": "sent_tool_acknowledged_after_creation",
+        "supervisor_read_or_board_update_claimed": false,
+        "old_supervisor_not_messaged": true
+      }
+    }
+  ],
+  "current_point": "旧主结束前台授课，新会话已启动准确停点接续；旧维护仅有限收尾",
+  "next_step": {
+    "status": "new_thread_teaching_and_writer_handoff",
+    "action": "旧维护者只处理014605及本控制包等启动时已知有限移交批，写短handoff的新旧ID、actual pending stages及old_writer_finished/锁释放。到本旧root最后控制事件为止，不主动承接新会话更晚问答；新会话待确认旧写者已结束后唯一维护写者接管，不因未完成线上长期阻塞延误教学。",
+    "old_root_last_control_event_id": "20261203-015315-session-transfer-created"
+  },
+  "source_refs": [
+    {
+      "path": "IS5113_AI_Ethics_and_Regulations/review/final-2026/maintenance/inbox/20261203-014605-u06-18-transfer-request.json",
+      "section": "最新原答与详细接续包，已保存"
+    },
+    {
+      "path": "IS5113_AI_Ethics_and_Regulations/review/final-2026/handoffs/20261203-session-transfer.md",
+      "section": "后台短交接优先生成，原包已足够恢复，不要求等所有同步"
+    }
+  ],
+  "teaching_author_ids": [
+    "/root"
+  ]
+}

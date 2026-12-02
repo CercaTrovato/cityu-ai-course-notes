@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course": "IS5113",
-  "updated_at": "2026-12-03T01:47:44+08:00",
+  "updated_at": "2026-12-03T01:56:28+08:00",
   "framework_status": "ready_with_source_gaps",
   "units": [
     {
@@ -2165,16 +2165,27 @@
           "curve_shown_or_visual_checked": false,
           "function_parameters_taught": false,
           "whole_unit_mastery_claimed": false
+        },
+        {
+          "session_id": "2026-12-03-51-u06-loss-symmetry-and-session-transfer",
+          "path": "sessions/2026-12-03-51-u06-loss-symmetry-and-session-transfer.md",
+          "raw_round_id": "20261203-014605-u06-18-transfer-request",
+          "question_id": "Q-U06-18-loss-asymmetry",
+          "result": "correct_this_symmetric_subjective_contrast_does_not_show_loss_aversion",
+          "comparative_loss_greater_than_gain_direction_teacher_reiterated": true,
+          "learner_explicit_full_direction_not_claimed": true,
+          "long_term_retention_tested": false,
+          "whole_unit_mastery_claimed": false
         }
       ],
       "learning_status_basis": {
         "reason": "first_actual_substantive_intro_and_same_arrangement_opportunity_point_not_early_map_reference",
         "first_session_id": "2026-12-02-41-u05-provisional-close-u06-open",
-        "latest_session_id": "2026-12-03-50-u06-reference-current-source-reconciliation",
+        "latest_session_id": "2026-12-03-51-u06-loss-symmetry-and-session-transfer",
         "raw_round_id": "20261202-153731-u05-close-u06-open",
         "mastery_not_changed": true
       },
-      "coverage_note": "当前分支014303关联旧013246：Q17 A收益+200/B损失-200两项正确，非旧错提示后复测，不承接旧纠错/公式曝光。m10不计当前错题、旧1100/900 Q18不待答，历史原包保留且关系不推伪造或从未发生。新唯一Q-U06-18-loss-asymmetry本组未答；只比较此对照，不推个人永无loss aversion，曲线未示未视核/函数参数未教，mastery unknown。",
+      "coverage_note": "截至旧会话014605：Q17当前两项参照计算正确，Q18本次对称感受不体现损失厌恶判断正确；损失强于收益方向教师再明确。旧会话未正式展示/讲曲线或函数参数，已备1600×1000预览及图代理视觉报告，新会话先亲自看图再小步续学。该截止不覆盖新会话后续队列，mastery unknown。",
       "raw_evidence": [
         {
           "round_id": "20261202-200026-u06-01-access",
@@ -2607,6 +2618,25 @@
           ],
           "current_previous_round_id": "20261203-012448-u06-16-framing",
           "formal_session_id": "2026-12-03-50-u06-reference-current-source-reconciliation"
+        },
+        {
+          "round_id": "20261203-014605-u06-18-transfer-request",
+          "question_id": "Q-U06-18-loss-asymmetry",
+          "source_path": "maintenance/inbox/20261203-014605-u06-18-transfer-request.json",
+          "answer_verbatim": "这个对照不能体现损失厌恶，损失厌恶除了比较金额，还需要比较同额下的主观感受强弱，目前是高兴和难受程度恰好一样，没办法体现损失厌恶。",
+          "assessment_from_intake": {
+            "result": "correct_symmetry_does_not_demonstrate_loss_aversion",
+            "comparative_direction_reiterated_by_teacher": true,
+            "long_term_retention_tested": false,
+            "whole_unit_mastery_claimed": false
+          },
+          "hints_in_order": [
+            "题前讲损失厌恶需比较同额主观强弱并给定对称感受；作答中无追加提示。"
+          ],
+          "comparative_direction_teacher_reiterated_not_learner_explicit": true,
+          "whole_unit_mastery_claimed": false,
+          "long_term_retention_tested": false,
+          "formal_session_id": "2026-12-03-51-u06-loss-symmetry-and-session-transfer"
         }
       ]
     },
@@ -4315,6 +4345,33 @@
       ],
       "maintenance_reconciliation_extra_learning_rounds": 0,
       "outcome": "当前Q17正确/旧来源继承撤回，m10非当前学生错题；新唯一心理对照未答，不冒曲线掌握"
+    },
+    {
+      "id": "2026-12-03-51-u06-loss-symmetry-and-session-transfer",
+      "date": "2026-12-03",
+      "type": "loss_symmetry_application_and_user_requested_session_transfer",
+      "unit_ids": [
+        "U06"
+      ],
+      "path": "sessions/2026-12-03-51-u06-loss-symmetry-and-session-transfer.md",
+      "status": "current_Q18_correct_transfer_requested_no_further_old_question",
+      "question_ids": [
+        "Q-U06-18-loss-asymmetry"
+      ],
+      "source_ids": [
+        "N03"
+      ],
+      "teaching_review": "passed_for_group_scope",
+      "review_path": "evidence/finite-transfer-20261203-review.md",
+      "maintenance_round_ids": [
+        "20261203-014605-u06-18-transfer-request"
+      ],
+      "administrative_control_round_ids": [
+        "20261203-015315-session-transfer-created"
+      ],
+      "maintenance_round_id": "20261203-014605-u06-18-transfer-request",
+      "control_added_learning_sessions": 0,
+      "outcome": "对称对照判断正确/强弱方向教师补讲；旧会话教学结束，新会话从曲线读图继续，管理不额外计轮"
     }
   ],
   "mistakes": [
@@ -4610,15 +4667,14 @@
   ],
   "next_step": {
     "unit_id": "U06",
-    "action": "公平应用 → U06 → 同一参照、同一人的同额得失主观强弱，Q-U06-18-loss-asymmetry待本人作答。当前Q17两项正确，不是旧错修复；旧1100/900 Q18不承接，m10不计当前错题。",
-    "question_id": "Q-U06-18-loss-asymmetry",
-    "question_text": "自编：固定同一参照点，同一人比较多得200元与少得200元，并描述高兴和难受程度恰好一样强。这个对照体现损失厌恶吗？需要怎样的强弱关系才支持损失厌恶？",
-    "question_status": "planned_next_response_no_answer",
-    "origin": "self_authored_same_reference_same_person_subjective_symmetry_case",
+    "question_id": null,
+    "question_text": null,
+    "question_status": "old_thread_finished_teaching_use_new_thread_latest_intake",
+    "action": "旧会话截止014605：Q18-loss-asymmetry正确，不重复Q17/本题；新会话01a237e1-e180-74a2-865b-bf62fd040756已启动，先亲自view已有前景曲线预览，从横轴相对损益/纵轴主观价值继续。后续新会话以其最新inbox为准，本旧截止不回退新教学。",
     "current_location": {
       "trunk": "公平应用",
       "unit": "U06",
-      "point": "同额得失主观不对称"
+      "point": "新会话从前景曲线直观读图接续"
     }
   },
   "learning_started": true,
@@ -4751,16 +4807,19 @@
       }
     },
     "last_closed_learning_group": {
-      "id": "q17-current-branch-reconciliation-20261203",
+      "id": "finite-transfer-20261203",
       "round_ids": [
-        "20261203-014303-u06-17-current-answer"
+        "20261203-014605-u06-18-transfer-request"
       ],
-      "session_id": "2026-12-03-50-u06-reference-current-source-reconciliation",
+      "administrative_control_round_ids": [
+        "20261203-015315-session-transfer-created"
+      ],
+      "session_id": "2026-12-03-51-u06-loss-symmetry-and-session-transfer",
       "formal_sessions_added": 1,
-      "maintenance_reconciliation_extra_sessions": 0
+      "control_added_sessions": 0
     },
-    "archive_cutoff": "20261203-014303-u06-17-current-answer",
-    "latest_raw_observation": "20261203-014303-u06-17-current-answer",
+    "archive_cutoff": "20261203-014605-u06-18-transfer-request",
+    "latest_raw_observation": "20261203-014605-u06-18-transfer-request",
     "learning_status_maintenance": {
       "units_changed_from_not_started_to_in_progress": [
         "U04",
@@ -4808,7 +4867,7 @@
       }
     ],
     "latest_material_event": "20261202-142431-map-save-extension-decision",
-    "latest_raw_observation_kind": "formally_archived_current_branch",
+    "latest_raw_observation_kind": "last_known_old_teaching_group_archived",
     "last_theory_overview_material": {
       "id": "MAP-U02-U05-20261202",
       "appendix_path": "appendices/theory-overview-20261202.md",
@@ -4842,16 +4901,38 @@
       "legacy_error_artifacts_not_current_publication": true,
       "historical_relationship_not_claimed_fully_resolved": true,
       "new_unique_next_question_id": "Q-U06-18-loss-asymmetry"
-    }
+    },
+    "session_transfer": {
+      "requested_by_user": true,
+      "source_round_id": "20261203-014605-u06-18-transfer-request",
+      "old_writer": "/root/review_records",
+      "old_writer_finished": false,
+      "finite_batch_cutoff": "20261203-015315-session-transfer-created",
+      "new_writer_may_write": false,
+      "new_thread_id": "01a237e1-e180-74a2-865b-bf62fd040756",
+      "handoff_path": "handoffs/20261203-session-transfer.md",
+      "no_processing_new_thread_queue_after_cutoff": true,
+      "teaching_cutoff": "20261203-014605-u06-18-transfer-request",
+      "new_thread_title": "IS5113 期末复习续篇｜损失厌恶与公平",
+      "supervisor_report": "parent_tool_acknowledged",
+      "current_supervisor_id": "01a21af6-53ae-7e32-a2c6-726195db7e9a",
+      "control_source_round_id": "20261203-015315-session-transfer-created",
+      "terminal_marker_after_actual_lock_release": true
+    },
+    "old_root_control_cutoff": "20261203-015315-session-transfer-created"
   },
   "pending_interaction": {
     "date": "2026-12-03",
     "unit_id": "U06",
-    "question_id": "Q-U06-18-loss-asymmetry",
-    "question_text": "自编：固定同一参照点，同一人比较多得200元与少得200元，并描述高兴和难受程度恰好一样强。这个对照体现损失厌恶吗？需要怎样的强弱关系才支持损失厌恶？",
-    "status": "planned_next_response_no_answer",
+    "question_id": null,
+    "question_text": null,
+    "status": "old_thread_no_new_question_session_transfer",
     "user_answer_verbatim": null,
-    "raw_event_path": "maintenance/inbox/20261203-014303-u06-17-current-answer.json",
+    "latest_received_question_id": "Q-U06-18-loss-asymmetry",
+    "latest_received_answer_verbatim": "这个对照不能体现损失厌恶，损失厌恶除了比较金额，还需要比较同额下的主观感受强弱，目前是高兴和难受程度恰好一样，没办法体现损失厌恶。",
+    "latest_current_answer_correct": true,
+    "raw_event_path": "maintenance/inbox/20261203-014605-u06-18-transfer-request.json",
+    "current_scope_cutoff": "20261203-014605-u06-18-transfer-request",
     "mastery_claimed": false
   },
   "learning_issues": [
