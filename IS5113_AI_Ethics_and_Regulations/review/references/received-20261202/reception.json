@@ -2,8 +2,8 @@
   "schema_version": 1,
   "course": "IS5113",
   "received_on": "2026-12-02",
-  "updated_at": "2026-12-02T11:38:18+08:00",
-  "state": "local_received_limited_classification_done_sync_pending",
+  "updated_at": "2026-12-02T11:42:28+08:00",
+  "state": "local_limited_reception_GitHub_verified_online_pending",
   "received_files": [
     {
       "id": "DOCX-5113-20261202",
@@ -466,7 +466,7 @@
     "semantic_near_duplicate_check": false,
     "topic_overlap_with_current_notes_not_same_as_file_duplicate": true
   },
-  "next_action": "主教学需要具体条目时先核当前本课笔记；仅要用图/公式才定点视觉；真题年份/原出处和法律范围另定点核。先串行同步去身份化索引，不同步raw或私有提取。",
+  "next_action": "具体使用先按当前本课笔记定点核；共享维护者处理旧扫描误报/必要接收索引展示后再定向线上发布回读；原件持续仅本地",
   "updated_paths": [
     "references/received-20261202/reception.json",
     "final-2026/sources.json",
@@ -478,9 +478,9 @@
     "final-2026/preparation.md"
   ],
   "sync": {
-    "GitHub": "running",
-    "shared_local": "pending",
-    "online": "known_prior_scanner_stop",
+    "GitHub": "done",
+    "shared_local": "preserved_learning_view_and_local_indices_read_back",
+    "online": "known_prior_scanner_stop_no_new_attempt",
     "shared_publish_not_requested": false,
     "raw_files_excluded_from_sync": true,
     "shared_lock_held_for_metadata_transaction": true,
@@ -488,7 +488,23 @@
       "IS5113_AI_Ethics_and_Regulations/review/final-2026/preparation.md",
       "IS5113_AI_Ethics_and_Regulations/review/final-2026/sources.json",
       "IS5113_AI_Ethics_and_Regulations/review/references/received-20261202/reception.json"
-    ]
+    ],
+    "git_content_commit": "ff63216ce47ae5bc08fcdaeb42ab839edaad00cf",
+    "remote_head_at_content_verification": "ff63216ce47ae5bc08fcdaeb42ab839edaad00cf",
+    "metadata_files_verified": 3,
+    "local_visible_document_ids": [
+      "preparation.md"
+    ],
+    "reception_standalone_visibility_confirmed": false,
+    "local_learning_sessions": 36,
+    "local_progress_sha256": "f9c4cb4b528854f4b7fbbcd7200cf396fb5fdabeeafd848af240f17ba11569db",
+    "online_error_evidence": "final-2026/maintenance/publication/is5113-through-q11-20261127.json",
+    "online_exporter_or_whitelist_changed": false,
+    "raw_files_uploaded_staged_or_pushed": false,
+    "no_fresh_online_readback_claim": true,
+    "local_source_count": 48,
+    "local_sources_sha256": "782657c9f3ebf034b8581311e6dfcafebc4ba39f3f1757374e2b7a898dde12f8",
+    "standalone_reception_not_added_to_shared_document_whitelist": true
   },
   "private_metadata_excluded": true,
   "structure_metadata": {
@@ -506,5 +522,9 @@
   ],
   "raw_originals_git_tracked": false,
   "raw_originals_git_ignored": true,
-  "raw_or_private_extraction_uploaded": false
+  "raw_or_private_extraction_uploaded": false,
+  "pending_sync_endpoints": [
+    "online"
+  ],
+  "local_visibility_limit": "现有本地看板索引的实际可见ID如上；未扩共享白名单/代码，回执原子本地读回已核，不把未列入的独立接收文档说成看板已新增入口"
 }
