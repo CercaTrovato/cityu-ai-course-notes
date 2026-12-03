@@ -2,12 +2,12 @@
   "schema": "shared-review-teaching-protocol-publication-v1",
   "batch_id": "cityu-review-teaching-protocol-20261203",
   "writer": "/root/is5113_review_maintenance",
-  "at": "2026-12-03T13:32:56+08:00",
+  "at": "2026-12-03T13:34:52+08:00",
   "stages": {
     "independent_review": "done",
     "source_writeback": "done",
-    "GitHub": "running",
-    "shared_local": "pending",
+    "GitHub": "done",
+    "shared_local": "done",
     "online": "not_applicable"
   },
   "authorization": {
@@ -47,16 +47,31 @@
     }
   },
   "GitHub": {
-    "state": "pending",
+    "state": "done",
     "repository": "https://github.com/CercaTrovato/cityu-ai-course-notes",
     "branch": "main",
     "remote_base": "d7da9d5d50a46d35201c41636f56217380ec53ef",
     "transport": "reuse_clean_isolated_worktree_apply_only_task_patch",
     "publishing_worktree": "E:\\app-data\\codex\\scratchpad\\is5113-publish-20261128",
-    "task_only_delta_verified": true
+    "task_only_delta_verified": true,
+    "content_commit": "aa3c23a153b370bf7c0e9b354f4264d22ba2f66e",
+    "remote_head_verified": "aa3c23a153b370bf7c0e9b354f4264d22ba2f66e",
+    "files_verified": {
+      "AGENTS.md": "41123bb5afde254d7e82f3c122158b2218de86d2b56519882cd3edd7b16fb026",
+      "CLAUDE.md": "6b7a0e80583fe8a686bbd935f8a41128d255572fa865c4c7f03b3f70ca71ce4c",
+      "_meta/final-review-2026/WORKSPACE-PROTOCOL.md": "959530f232214d0bd33a07aac74914f3a5101d7c4e1ebcad25d295e4e312e75a",
+      "_meta/final-review-2026/README.md": "f8bfd10e1c69edda0963d7793b069990f06a0a7bf6e33b6b8b036bcb3f18d2ce",
+      "_meta/final-review-2026/TEACHING-PROTOCOL.md": "8cb3462b4d3733bd46743a1befc6e9cfed4c7b295afbfb6cb1c2b35c71369df0",
+      "_meta/final-review-2026/teaching-protocol-20261203-review.md": "a4f4de3abb717c887761195cc499dcafb6ad008f273fbcd54e4477b607669895",
+      "_meta/final-review-2026/teaching-protocol-20261203.json": "e6bc82520bb849b4afb1154d3f33cc1e8004f770a6260970017d9dd77eb6c28b"
+    },
+    "original_root_HEAD_retained": "a96d97699af22cadef33e46350d92c4f58615f6e",
+    "original_index_unchanged": true,
+    "normal_hooks_used": true,
+    "author": "CercaTrovato <cercatrovato@gmail.com>"
   },
   "shared_local": {
-    "state": "pending",
+    "state": "done",
     "before": {
       "AC6761": {
         "sessions": 1,
@@ -88,7 +103,43 @@
         "progress_sha256": "2cf0e14e1520cadf6563f4ba26f11aacded9cc99d97981323794b64e7d37af50",
         "issues": []
       }
-    }
+    },
+    "after": {
+      "AC6761": {
+        "sessions": 1,
+        "mistakes": 0,
+        "progress_sha256": "92fd87473e9d5b9b9bf0e82a33fbca39cc9dede2397c052efef418e43c72b106",
+        "issues": []
+      },
+      "EF5560": {
+        "sessions": 0,
+        "mistakes": 0,
+        "progress_sha256": "1d97707d15adda872b9e0b758643e9d81f2bc7918f87f8da3c300547c6918ce7",
+        "issues": []
+      },
+      "IS5113": {
+        "sessions": 53,
+        "mistakes": 8,
+        "progress_sha256": "f3e95cba7e13d24d69b1648405138657c1627895451e27821e6ed8f208645faf",
+        "issues": []
+      },
+      "IS5542": {
+        "sessions": 0,
+        "mistakes": 0,
+        "progress_sha256": "f8a17eb94646d2d3d2b80262067728c7b8324fe985abf7aa7a3568dbdb548aca",
+        "issues": []
+      },
+      "IS6400": {
+        "sessions": 0,
+        "mistakes": 0,
+        "progress_sha256": "2cf0e14e1520cadf6563f4ba26f11aacded9cc99d97981323794b64e7d37af50",
+        "issues": []
+      }
+    },
+    "at": "2026-12-03T13:33:55+08:00",
+    "url": "http://127.0.0.1:8766/api/assignments",
+    "five_course_counts_and_progress_hashes_unchanged": true,
+    "added_unsupported_metadata": false
   },
   "online": {
     "state": "not_applicable",
@@ -104,5 +155,7 @@
     "no_fresh_online_release_claimed": true
   },
   "learning_counts_changed": false,
-  "next_step": "生成仅含本批 delta 的补丁，核实际远端无冲突后提交推送；回读五课本地读数未变。"
+  "next_step": "规则已在 GitHub 保存，本地五课读数未变；后续会话从现有必读入口读取。规则无既定线上投影，不扩白名单；既有课程扫描停止由共享代码维护范围恢复。实际锁释放以工具回报为准。",
+  "current_status": "GitHub_and_local_verified_online_rule_projection_not_applicable_existing_course_blocker_retained",
+  "finite_batch_finished": true
 }
