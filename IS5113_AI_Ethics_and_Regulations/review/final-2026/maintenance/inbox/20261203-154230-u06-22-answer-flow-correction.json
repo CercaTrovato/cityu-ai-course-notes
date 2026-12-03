@@ -1,0 +1,48 @@
+{
+  "schema": "review-round-intake-v1",
+  "course": "IS5113",
+  "round_id": "20261203-154230-u06-22-answer-flow-correction",
+  "recorded_at": "2026-12-03T15:43:38+08:00",
+  "previous_round_id": "20261203-153105-u06-21-answer-ai-data-bias-intro",
+  "unit_ids": [
+    "U06"
+  ],
+  "source": "parent teaching dispatch containing actual user verbatim and immediate-feedback summary",
+  "user_full_message_verbatim": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。我建议你这样子，你出完这道题之后顺便也把下一步推进也准备好，然后等我答案或者接受我的疑问，每次我回答完都需要等你很久，这样子不妥。我觉得你需要思考一下这个流程，然后落进去规则里面改善。而且我不是说了你主代理只负责带我学，其他事项一律交给子代理吗？这个有落实吗？",
+  "question_id": "Q-U06-22-data-source-bias",
+  "events": [
+    {
+      "question": "自编：医院计划让诊断AI服务所有年龄段，训练资料几乎全为成年人、儿童资料很少，部署后儿童诊断表现较差。优先排查历史/代表性/测量中哪一种偏见？题设何事实支持？",
+      "answer": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。",
+      "hints_in_order": [
+        "题前已给历史/代表性/测量三入口定义与自编历史招聘示范",
+        "主教本轮即时指出：代表性=儿童在训练资料中不足；历史=旧制度/决定本身不公被继承。"
+      ],
+      "judgment": "训练覆盖与使用人群不匹配的事实依据正确；主要标签 Historical bias 混淆，应优先排查 Representation bias；不判整答全错，不证明唯一因果。",
+      "attempt_mode": "after_three_labels_definitions_and_historical_demonstration",
+      "independent_unseen_transfer": false,
+      "teaching_excerpt_or_durable_refs": [
+        {
+          "kind": "actual_immediate_feedback_summary_from_dispatch",
+          "text": "代表性=儿童在训练资料中不足；历史=旧制度/决定本身不公被继承。"
+        }
+      ]
+    }
+  ],
+  "next_question_id": "Q-U06-23-historical-vs-representation",
+  "next_question_text": "自编针对性变式：助学金训练数据完整覆盖本地与外地学生，但旧制度在相同经济困难程度、没有其他相关差异时总把外地学生排后，AI学习旧决定。现在优先排查历史/代表性哪一种，哪条条件改变了？",
+  "next_question_answer": null,
+  "next_question_exposure": "prepared_for_same_assistant_response_in_parent_dispatch; not independently claiming delivered/read",
+  "next_question_attempt_mode": "guided_condition_change_after_Q22_label_correction_not_blind_test",
+  "current_point": "公平应用→U06→数据层历史/代表性区别，Q23针对性变式待答",
+  "next_step": "先反馈Q23真实作答或优先处理疑问，再使用已备测量偏见一组；后台保存/审查/同步，主代理不等工具收尾。",
+  "mastery_changed": false,
+  "student_error_created": true,
+  "teaching_author_ids": [
+    "01a23a07-ca60-7eb1-ad42-5768764bdda5/root"
+  ],
+  "workflow_issue": "归档子代理已落实，但主代理仍每轮工具读写/查回执造成等待，不能称全部角色分工已执行。",
+  "workflow_user_request_verbatim": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。我建议你这样子，你出完这道题之后顺便也把下一步推进也准备好，然后等我答案或者接受我的疑问，每次我回答完都需要等你很久，这样子不妥。我觉得你需要思考一下这个流程，然后落进去规则里面改善。而且我不是说了你主代理只负责带我学，其他事项一律交给子代理吗？这个有落实吗？",
+  "shared_scope": "CityU five courses under prior explicit shared scope and current process correction",
+  "background_persistence_requested": true
+}

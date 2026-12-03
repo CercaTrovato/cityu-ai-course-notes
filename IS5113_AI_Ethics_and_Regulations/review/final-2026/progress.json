@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "course": "IS5113",
-  "updated_at": "2026-12-03T15:35:34+08:00",
+  "updated_at": "2026-12-03T15:50:17+08:00",
   "framework_status": "ready_with_source_gaps",
   "units": [
     {
@@ -2249,6 +2249,23 @@
           "all_five_bias_types_taught": false,
           "whole_unit_mastery_claimed": false,
           "long_term_retention_tested": false
+        },
+        {
+          "session_id": "2026-12-03-54-u06-data-bias-entry",
+          "path": "sessions/2026-12-03-54-u06-data-bias-entry.md",
+          "round_id": "20261203-154230-u06-22-answer-flow-correction",
+          "question_id": "Q-U06-22-data-source-bias",
+          "answer_verbatim": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。",
+          "result": "coverage_facts_correct_primary_historical_label_confused_representation_priority",
+          "hints_in_order": [
+            "题前已给历史/代表性/测量三入口定义与自编历史招聘示范",
+            "主教本轮即时指出：代表性=儿童在训练资料中不足；历史=旧制度/决定本身不公被继承。"
+          ],
+          "correction_after_answer": true,
+          "whole_answer_wrong": false,
+          "independent_unseen_transfer": false,
+          "whole_unit_mastery_claimed": false,
+          "long_term_retention_tested": false
         }
       ],
       "learning_status_basis": {
@@ -2759,6 +2776,20 @@
           ],
           "no_new_mistake_added": true,
           "formal_session_id": "2026-12-03-53-u06-experiments-group-entry",
+          "whole_unit_mastery_claimed": false,
+          "long_term_retention_tested": false
+        },
+        {
+          "round_id": "20261203-154230-u06-22-answer-flow-correction",
+          "question_id": "Q-U06-22-data-source-bias",
+          "source_path": "maintenance/inbox/20261203-154230-u06-22-answer-flow-correction.json",
+          "answer_verbatim": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。",
+          "assessment_from_intake": "训练覆盖与使用人群不匹配的事实依据正确；主要标签 Historical bias 混淆，应优先排查 Representation bias；不判整答全错，不证明唯一因果。",
+          "formal_session_id": "2026-12-03-54-u06-data-bias-entry",
+          "hints_in_order": [
+            "题前已给历史/代表性/测量三入口定义与自编历史招聘示范",
+            "主教本轮即时指出：代表性=儿童在训练资料中不足；历史=旧制度/决定本身不公被继承。"
+          ],
           "whole_unit_mastery_claimed": false,
           "long_term_retention_tested": false
         }
@@ -4563,9 +4594,10 @@
         "U06"
       ],
       "path": "sessions/2026-12-03-54-u06-data-bias-entry.md",
-      "status": "three_data_bias_entries_explanation_seen_Q22_answer_pending",
+      "status": "Q22_facts_correct_label_confused_Q23_guided_variant_pending",
       "question_ids": [
-        "Q-U06-22-data-source-bias"
+        "Q-U06-22-data-source-bias",
+        "Q-U06-23-historical-vs-representation"
       ],
       "source_ids": [
         "N03"
@@ -4573,10 +4605,15 @@
       "teaching_review": "passed_for_frozen_entry_scope",
       "review_path": "evidence/u06-data-bias-entry-20261203-review.md",
       "maintenance_round_ids": [
-        "20261203-153105-u06-21-answer-ai-data-bias-intro"
+        "20261203-153105-u06-21-answer-ai-data-bias-intro",
+        "20261203-154230-u06-22-answer-flow-correction"
       ],
       "maintenance_round_id": "20261203-153105-u06-21-answer-ai-data-bias-intro",
-      "outcome": "历史/代表性/测量数据入口已短讲并有自编历史示范，Q22待答，不认证整U06掌握。"
+      "outcome": "Q22覆盖事实正确、历史/代表性主要标签混淆，主教即时纠正；Q23有提示变式待答，未记复测通过。",
+      "supplemental_review_paths": [
+        "evidence/u06-Q22-flow-20261203-review.md"
+      ],
+      "latest_raw_round_id": "20261203-154230-u06-22-answer-flow-correction"
     }
   ],
   "mistakes": [
@@ -4868,18 +4905,39 @@
       "session_id": "2026-12-02-44-u06-entitlement-and-theory-basis",
       "review_path": "evidence/u06-entitlement-identification-20261202-review.md",
       "spaced_checks_pending": true
+    },
+    {
+      "id": "2026-12-03-m11-historical-representation-label",
+      "unit_id": "U06",
+      "question_id": "Q-U06-22-data-source-bias",
+      "path": "mistakes/2026-12-03-m11-historical-representation-label.md",
+      "status": "open",
+      "type": "historical_representation_label_confusion_with_correct_coverage_facts",
+      "original_answer": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。",
+      "raw_round_id": "20261203-154230-u06-22-answer-flow-correction",
+      "session_id": "2026-12-03-54-u06-data-bias-entry",
+      "factual_basis_correct": true,
+      "primary_label_correct": false,
+      "whole_answer_wrong": false,
+      "correction_given": true,
+      "correction_verified": false,
+      "retest_passed": false,
+      "independent_retest_passed": false,
+      "long_term_retention_verified": false,
+      "review_path": "evidence/u06-Q22-flow-20261203-review.md",
+      "teaching_review": "passed_for_Q22_judgment_scope"
     }
   ],
   "next_step": {
     "unit_id": "U06",
-    "question_id": "Q-U06-22-data-source-bias",
-    "question_text": "自编：医院计划让诊断AI服务所有年龄段，训练资料几乎全为成年人、儿童资料很少，部署后儿童诊断表现较差。优先排查历史/代表性/测量中哪一种偏见？题设何事实支持？",
+    "question_id": "Q-U06-23-historical-vs-representation",
+    "question_text": "自编针对性变式：助学金训练数据完整覆盖本地与外地学生，但旧制度在相同经济困难程度、没有其他相关差异时总把外地学生排后，AI学习旧决定。现在优先排查历史/代表性哪一种，哪条条件改变了？",
     "question_status": "answer_pending",
-    "action": "根据Q22本人原答反馈，再推进模型/评估等来源及必要分类关系；按考点组不逐词微测",
+    "action": "先反馈Q23真实作答或优先处理疑问，再使用已备测量偏见一组；后台保存/审查/同步，主代理不等工具收尾。",
     "current_location": {
       "trunk": "公平应用",
       "unit": "U06",
-      "point": "AI 数据偏见三入口已短讲，Q22 医疗场景优先排查与依据待答"
+      "point": "Q22标签纠正后Q23有提示改条件题待答；新会话先接该题或疑问"
     },
     "active_question": true
   },
@@ -5027,8 +5085,8 @@
       "administrative_control_counted_as_learning": false,
       "closure_round_id": "20261203-153105-u06-21-answer-ai-data-bias-intro"
     },
-    "archive_cutoff": "20261203-153105-u06-21-answer-ai-data-bias-intro",
-    "latest_raw_observation": "20261203-153105-u06-21-answer-ai-data-bias-intro",
+    "archive_cutoff": "20261203-154800-subscription-session-transfer-request",
+    "latest_raw_observation": "20261203-154800-subscription-session-transfer-request",
     "learning_status_maintenance": {
       "units_changed_from_not_started_to_in_progress": [
         "U04",
@@ -5076,7 +5134,7 @@
       }
     ],
     "latest_material_event": "20261203-115507-u06-resume-exam-relevance",
-    "latest_raw_observation_kind": "Q21_group_closed_new_data_bias_group_entry",
+    "latest_raw_observation_kind": "Q22_partial_label_error_Q23_pending_and_user_self_transfer",
     "last_theory_overview_material": {
       "id": "MAP-U02-U05-20261202",
       "appendix_path": "appendices/theory-overview-20261202.md",
@@ -5172,8 +5230,8 @@
     "old_root_control_cutoff": "20261203-015315-session-transfer-created",
     "open_learning_group": {
       "id": "u06-data-bias-entry-20261203",
-      "status": "Q22_answer_pending",
-      "latest_round_id": "20261203-153105-u06-21-answer-ai-data-bias-intro",
+      "status": "Q23_guided_variant_pending",
+      "latest_round_id": "20261203-154230-u06-22-answer-flow-correction",
       "session_id": "2026-12-03-54-u06-data-bias-entry",
       "not_a_permanent_background_service": true
     },
@@ -5207,23 +5265,31 @@
       "formal_sessions_added": 0,
       "student_answer_added": false,
       "Q21_remains_answer_pending": true
+    },
+    "current_transfer": {
+      "request_round_id": "20261203-154800-subscription-session-transfer-request",
+      "handoff_path": "handoffs/20261203-subscription-session-transfer.md",
+      "user_self_creates_new_chat": true,
+      "no_other_chat_mutation": true,
+      "initial_handoff_writer_was_running": true,
+      "write_authority": "use_actual_lock_and_final_handoff_terminal_marker"
     }
   },
   "pending_interaction": {
     "date": "2026-12-03",
     "unit_id": "U06",
-    "question_id": "Q-U06-22-data-source-bias",
-    "question_text": "自编：医院计划让诊断AI服务所有年龄段，训练资料几乎全为成年人、儿童资料很少，部署后儿童诊断表现较差。优先排查历史/代表性/测量中哪一种偏见？题设何事实支持？",
+    "question_id": "Q-U06-23-historical-vs-representation",
+    "question_text": "自编针对性变式：助学金训练数据完整覆盖本地与外地学生，但旧制度在相同经济困难程度、没有其他相关差异时总把外地学生排后，AI学习旧决定。现在优先排查历史/代表性哪一种，哪条条件改变了？",
     "status": "answer_pending",
     "user_answer_verbatim": null,
-    "raw_event_path": "maintenance/inbox/20261203-153105-u06-21-answer-ai-data-bias-intro.json",
-    "latest_received_question_id": "Q-U06-21-ultimatum-ai-bonus",
-    "latest_received_answer_verbatim": "这是最后通牒博弈，经理的推断不够充分。经理的假设是假定B只关心拿到多少钱，但是B也可能更在意的是公平。AI在决定按这个比例分奖金之前，我建议先查清楚90/10这个分配是否公平。",
+    "raw_event_path": "maintenance/inbox/20261203-154230-u06-22-answer-flow-correction.json",
+    "latest_received_question_id": "Q-U06-22-data-source-bias",
+    "latest_received_answer_verbatim": "首先需要优先排查历史偏见，AI的训练资料大部分来自于成年人，但是诊断对象是所有年龄段，儿童资料较少。",
     "mastery_claimed": false,
     "active_question": true,
-    "prior_question_supported_same_case_answer": true,
-    "current_support": "three data-source labels/definitions and self-authored historical-hiring demonstration given; no Q22 answer supplied",
-    "independent_unseen_transfer_claimed": false
+    "attempt_mode": "guided_condition_change_after_label_correction",
+    "next_question_exposure": "prepared_for_same_assistant_response_in_parent_dispatch; not independently claiming delivered/read",
+    "independent_blind_test": false
   },
   "learning_issues": [
     {

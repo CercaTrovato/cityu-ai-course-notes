@@ -1,0 +1,46 @@
+{
+  "schema": "review-role-ahead-flow-publication-v1",
+  "at": "2026-12-03T15:56:02+08:00",
+  "batch_id": "cityu-review-ahead-flow-transfer-20261203",
+  "writer": "/root/is5113_review_maintenance",
+  "stages": {
+    "independent_review": "done",
+    "source_writeback": "done",
+    "GitHub": "pending",
+    "shared_local": "pending",
+    "online": "not_applicable"
+  },
+  "rules_source": {
+    "at": "2026-12-03T15:55:34+08:00",
+    "state": "done",
+    "targets": {
+      "AGENTS.md": "f9f3012515bce8dc0892f58c2a1912a5710dd23317be51ecc8dd25c582e06e01",
+      "CLAUDE.md": "c296182b71b1e444c583994ea838ed8cdf4fc5c274181a1eccf08569f19cc6ce",
+      "_meta/final-review-2026/TEACHING-PROTOCOL.md": "19c336abbc607f042ad507228c99ce66033f7e00d11a1f7e224874658a59d861",
+      "_meta/final-review-2026/WORKSPACE-PROTOCOL.md": "51eff83b1f6e4391c295b7e44ea5fae1f30eeceb389ae37f98d3a49b8739e7f7",
+      "_meta/final-review-2026/ASYNC-MAINTENANCE.md": "b1dbe1b6862054b6d214514d82764147918812cc82746fa0bdc10974335eb212"
+    },
+    "independent_review": "_meta/final-review-2026/teaching-ahead-flow-20261203-review.md",
+    "source_review_sha256": "8f84b986413c9a6c6980b084db803004032e06b8b218afd513c28872d881a24c",
+    "directed_check_sha256": "1bb4d779924cc2b83dac346a4051df83cf4a6c37ef4224d73007429d6850ca31"
+  },
+  "rule_review_path": "_meta/final-review-2026/teaching-ahead-flow-20261203-review.md",
+  "user_feedback_source": "IS5113_AI_Ethics_and_Regulations/review/final-2026/maintenance/inbox/20261203-154230-u06-22-answer-flow-correction.json",
+  "actual_process_defect": "归档子代理已做，但主代理每答工具仍阻挡教学；新规则不把过去追认为已完全执行。",
+  "GitHub": {
+    "state": "pending",
+    "remote_base": "ac8e8a5e59b3417ee9f9b9fd3d8babc232ec88f5",
+    "repository": "https://github.com/CercaTrovato/cityu-ai-course-notes",
+    "branch": "main",
+    "transport": "clean isolated worktree; only task rule deltas plus explicit course files"
+  },
+  "online": {
+    "state": "not_applicable",
+    "rule_reason": "共同规则无既定线上投影，不改白名单/UI",
+    "course_state": "blocked",
+    "course_error": "既有 handover-shared.md 内容扫描停止",
+    "publish_attempted": false,
+    "bypass_attempted": false
+  },
+  "next_step": "精确本批提交、远端逐文件回读和本地Q23投影后收尾；实际释放锁后另写终止标记。"
+}
