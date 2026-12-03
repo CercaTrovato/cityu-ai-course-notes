@@ -1,0 +1,108 @@
+{
+  "schema": "shared-review-teaching-protocol-publication-v1",
+  "batch_id": "cityu-review-teaching-protocol-20261203",
+  "writer": "/root/is5113_review_maintenance",
+  "at": "2026-12-03T13:32:56+08:00",
+  "stages": {
+    "independent_review": "done",
+    "source_writeback": "done",
+    "GitHub": "running",
+    "shared_local": "pending",
+    "online": "not_applicable"
+  },
+  "authorization": {
+    "request_verbatim": "我觉得这个复习从概念，到逻辑拆解，到例题检测的过程需要固定成规则，你看看从学习角度来说如何固定这个规则。以及考虑到让我能跟上你的逻辑，完全理解知识，融会贯通，需要你从学习者的视角来思考。",
+    "scope_answer_verbatim": "CityU 五门课复习统一使用",
+    "source_sha256": "b5a391243e9c8eed5cb4532353295489fe44e70a76285d47662e7791712a5b1c",
+    "cross_thread_messages_authorized": false
+  },
+  "scope": "only five task deltas plus durable independent review and this receipt",
+  "core_source_sha256": {
+    "AGENTS.md": "185435e49d22da33517dd6c33e1477c11089475ed2ec80e732aba039ca34d6d7",
+    "CLAUDE.md": "82bca7b5bc1e1976f5ab1fc39eb3b2c98bafe111e288df7da69887c3b915fb71",
+    "_meta/final-review-2026/WORKSPACE-PROTOCOL.md": "959530f232214d0bd33a07aac74914f3a5101d7c4e1ebcad25d295e4e312e75a",
+    "_meta/final-review-2026/README.md": "f8bfd10e1c69edda0963d7793b069990f06a0a7bf6e33b6b8b036bcb3f18d2ce",
+    "_meta/final-review-2026/TEACHING-PROTOCOL.md": "8cb3462b4d3733bd46743a1befc6e9cfed4c7b295afbfb6cb1c2b35c71369df0"
+  },
+  "review": {
+    "durable_path": "_meta/final-review-2026/teaching-protocol-20261203-review.md",
+    "original_report_sha256": "4aab8670036c412fd3774016042fbd9cd1c1f1ba0f79783320bf08a9e976f67b",
+    "original_reader_binding_sha256": "ffd720db03726f83fde4f8b1efce3bbe6e862c92686c8aa0cec0f873be39c74d",
+    "directed_check": {
+      "independent_report": "E:\\app-data\\codex\\scratchpad\\cityu-review-learning-rules-20261203\\reader-review.md",
+      "reviewed_sha256": "01082d4312cf403d5574528596426bbd9e6c87ca82030d9eacde18409139768d",
+      "final_sha256": "8cb3462b4d3733bd46743a1befc6e9cfed4c7b295afbfb6cb1c2b35c71369df0",
+      "change": "only reviewer suggested sentence inserted",
+      "directed_readback": "exact added sentence verified; all other text identical",
+      "addition": "定义中的例子只帮助认识对象与关键条件；教师示范须显露怎样选知识、连接事实与标准并组织理由，本人检测则用未直接给过答案的题，不能因讲过同一场景就视为已示范案例论证。",
+      "further_full_review_required": false
+    }
+  },
+  "root_preexisting_changes": {
+    "AGENTS.md": "six additions/six removals before this task excluded",
+    "CLAUDE.md": "six additions/six removals before this task excluded",
+    "preexisting_diff_sha256": {
+      "AGENTS.md.preexisting.diff": "d45572deb815eb68eef1ef9b1bfbf4d7351ae289f7d09573e7fed1b4c5b331c6",
+      "CLAUDE.md.preexisting.diff": "d3a49c84cc8ca9e7654d8688788502f0c2a8b04c6f209eb5e81ce85c7e89860e"
+    }
+  },
+  "GitHub": {
+    "state": "pending",
+    "repository": "https://github.com/CercaTrovato/cityu-ai-course-notes",
+    "branch": "main",
+    "remote_base": "d7da9d5d50a46d35201c41636f56217380ec53ef",
+    "transport": "reuse_clean_isolated_worktree_apply_only_task_patch",
+    "publishing_worktree": "E:\\app-data\\codex\\scratchpad\\is5113-publish-20261128",
+    "task_only_delta_verified": true
+  },
+  "shared_local": {
+    "state": "pending",
+    "before": {
+      "AC6761": {
+        "sessions": 1,
+        "mistakes": 0,
+        "progress_sha256": "92fd87473e9d5b9b9bf0e82a33fbca39cc9dede2397c052efef418e43c72b106",
+        "issues": []
+      },
+      "EF5560": {
+        "sessions": 0,
+        "mistakes": 0,
+        "progress_sha256": "1d97707d15adda872b9e0b758643e9d81f2bc7918f87f8da3c300547c6918ce7",
+        "issues": []
+      },
+      "IS5113": {
+        "sessions": 53,
+        "mistakes": 8,
+        "progress_sha256": "f3e95cba7e13d24d69b1648405138657c1627895451e27821e6ed8f208645faf",
+        "issues": []
+      },
+      "IS5542": {
+        "sessions": 0,
+        "mistakes": 0,
+        "progress_sha256": "f8a17eb94646d2d3d2b80262067728c7b8324fe985abf7aa7a3568dbdb548aca",
+        "issues": []
+      },
+      "IS6400": {
+        "sessions": 0,
+        "mistakes": 0,
+        "progress_sha256": "2cf0e14e1520cadf6563f4ba26f11aacded9cc99d97981323794b64e7d37af50",
+        "issues": []
+      }
+    }
+  },
+  "online": {
+    "state": "not_applicable",
+    "reason": "共同教学规则不在既定课程学习资料投影/附件模型，本任务不扩大白名单、不改 UI/代码来展示规则。",
+    "existing_course_publication_blocker": {
+      "state": "blocked",
+      "error": "发现疑似凭据，停止导出：handover-shared.md",
+      "evidence": "IS5113_AI_Ethics_and_Regulations/review/final-2026/maintenance/publication/is5113-through-q11-20261127.json"
+    },
+    "current_batch_publish_attempted": false,
+    "scanner_or_whitelist_changed": false,
+    "bypass_attempted": false,
+    "no_fresh_online_release_claimed": true
+  },
+  "learning_counts_changed": false,
+  "next_step": "生成仅含本批 delta 的补丁，核实际远端无冲突后提交推送；回读五课本地读数未变。"
+}
