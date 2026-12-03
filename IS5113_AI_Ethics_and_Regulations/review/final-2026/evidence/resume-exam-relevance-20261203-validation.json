@@ -27,5 +27,25 @@
   "formal_sessions_added": 0,
   "Q21_answer_pending": true,
   "U07_U17_current_status_not_started": true,
-  "initial_snapshot_reporting_error": "integrity_check.snapshot saved isolated manifest but failed printing cross-drive relpath; no vault mutation; task used same info/files logic with isolated manifest and verified successfully"
+  "initial_snapshot_reporting_error": "integrity_check.snapshot saved isolated manifest but failed printing cross-drive relpath; no vault mutation; task used same info/files logic with isolated manifest and verified successfully",
+  "directed_recheck": {
+    "at": "2026-12-03T12:02:51+08:00",
+    "reason": "维护时把 next_step 对象写成字符串，发布后但本地成功回读前发现；恢复原对象，仅更新 action/current_location。",
+    "next_step_object_preserved": true,
+    "question_id_preserved": true,
+    "course_workspace": {
+      "courses": [
+        {
+          "course": "IS5113",
+          "units": 17,
+          "subunits": 0,
+          "sessions": 53,
+          "mistakes": 8,
+          "errors": []
+        }
+      ],
+      "errors": [],
+      "scope": "只核结构/引用/固定框架；不认证教学、学习掌握或三端同步"
+    }
+  }
 }
