@@ -1,3 +1,4 @@
+%%{init: {"theme":"base","htmlLabels":false,"themeVariables":{"fontFamily":"Microsoft YaHei, sans-serif","fontSize":"18px","lineColor":"#778696"},"flowchart":{"htmlLabels":false,"curve":"basis","nodeSpacing":32,"rankSpacing":80,"wrappingWidth":300}}}%%
 flowchart LR
     E["伦理判断<br/>凭什么说一个行动应该做？"]
     E --> R["相对主义<br/>最终标准随个人或文化而定"]
@@ -29,11 +30,67 @@ flowchart LR
     V --> VM["中道：依情境恰当地行动<br/>勇气介于怯懦与鲁莽之间<br/>不是取平均，也不是越大胆越好"]
     V --> VL["德性清单与治理边界<br/>勇气、节制、正义、明智等<br/>儒家五常：仁义礼智信<br/>品格要求仍需接上职责与程序"]
 
-    classDef root fill:#e8eef8,stroke:#5276a5,color:#17283c;
+    classDef originalRoot fill:#e8eef8,stroke:#5276a5,color:#17283c;
     classDef rejected fill:#fff2e3,stroke:#b9874d,color:#4b3215;
     classDef kept fill:#e7f3ef,stroke:#568c7c,color:#193a31;
     classDef detail fill:#f6f7f9,stroke:#a6aeb8,color:#28323e;
-    class E,R,O root;
+    class E,R,O originalRoot;
     class SR,CR,DC,EE rejected;
     class K,U,SC,V kept;
     class K1,K2,AU,RU,M,B,J,RT,RAW,VC,VM,VL detail;
+
+
+    %% 2026-12-06: only actually taught knowledge is appended below.
+    AI_BASIS["已学起点：AI 与伦理判断<br/>任务表现与心灵证据分开<br/>事实、目标、手段与评价标准分开<br/>合法、伦理与业务收益分别给理由"]
+    E -.-> AI_BASIS
+
+    K -...-> AI_APP
+    U -...-> AI_APP
+    SC -...-> AI_APP
+    V -...-> AI_APP
+    AI_APP["后续已学：AI 伦理应用<br/>虚线表示可选的评价联系<br/>不是新理论，也非要求每题套全部理论"]
+
+    AI_APP --> AI_FAIR["公平与偏见｜已讲<br/>先定位来源与发生机制<br/>结果、程序、互动公平不能混用"]
+    AI_FAIR --> AI_BIAS["已练来源入口（可以重叠）<br/>历史不公／人群代表不足／测量失真<br/>聚合忽略相关差异／评估失配<br/>决定改变数据可形成反馈回路"]
+    AI_FAIR --> AI_METRIC["已讲度量｜现阶段备用<br/>人口均等与机会均等看不同分母<br/>校准看概率与实际频率<br/>单项达标不证明整体公平"]
+    AI_FAIR --> AI_PERSON["个体与反事实公平｜已讲<br/>实际相似的人：任务相关条件与待遇<br/>同一个人的假设世界：须说明因果条件"]
+
+    AI_APP --> AI_PRIV["隐私与安全｜已讲<br/>用途是否适当与保护是否到位分开<br/>原始资料及敏感推断都要追查"]
+    AI_PRIV --> AI_FLOW["追数据流与用途<br/>谁的资料→谁处理→为何→交给谁<br/>核具体说明、选择及适用依据<br/>原勾选不自动覆盖新增处理"]
+    AI_PRIV --> AI_NECESSITY["核必要性与实际影响<br/>字段、精度、保存期限与访问范围<br/>比较有效且较少侵入的办法<br/>来源公开、识别准确不替代用途理由"]
+    AI_PRIV -.-> AI_GDPR["GDPR：两点已短讲，Q62 未答<br/>个人数据准确不等于模型总准确率<br/>控制者须能证明前六项原则落实<br/>整组名称与权利条件仍待补齐"]
+
+    AI_APP --> AI_TRANS["透明、解释与信任｜已讲<br/>先问为了让谁能做什么<br/>再选相关、真实、可核的信息"]
+    AI_TRANS --> AI_AUDIENCE["按受众提供理由与记录<br/>本人：个案因素、个人资料、纠错入口<br/>使用与审查者：用途限制、输入与版本<br/>公开源码不自动回答具体疑问"]
+    AI_TRANS --> AI_TRUST["检验解释的实际作用<br/>易懂不等于忠实于真实决定<br/>更多信息不保证更多合理信任<br/>看理解、识错及适当采纳／质疑"]
+
+    AI_APP --> AI_ACCOUNT["责任、问责与法律责任｜已讲<br/>任务／解释交代／法律后果分开<br/>实际控制与因果作用须据事实查"]
+    AI_ACCOUNT --> AI_CHAIN["让证据、权限与纠错接起来<br/>谁提供记录，谁有能力和权力复核<br/>谁更正决定并通知受影响者<br/>外包／自主／最后点击不结束调查"]
+    AI_ACCOUNT --> AI_REMEDY["修好系统还要处理人的影响<br/>查此前受影响决定，安排重审和更正<br/>限定验证范围，由有权者批准恢复<br/>有效人工判断不只是签名或点确认"]
+
+    AI_APP --> AI_TRUTH["幻觉与内容真实性｜已讲<br/>专业外观和自信语气不构成证据<br/>内容错误与欺骗意图分别判断"]
+    AI_TRUTH --> AI_EVIDENCE["把主张与证据逐项对应<br/>文献存在不等于支持该结论<br/>核原文对象、条件与结果<br/>未知意图不直接判为故意造假"]
+    AI_TRUTH --> AI_MEDIA["合成内容与传播｜已讲<br/>身份、制作方式、事实主张分开核<br/>标签／水印／检测不单独证明真假<br/>独立可信渠道确认，未核不当事实放大"]
+
+    AI_APP --> AI_SECURITY["AI 安全机制｜已讲，细分备用<br/>威胁作用在哪一步，措施就针对入口<br/>没有泄露不代表判断与执行未受攻击"]
+    AI_SECURITY --> AI_ENTRY["训练／使用时的入口<br/>投毒：恶意污染的资料或标签被学入<br/>对抗输入：特制输入诱使误判<br/>查来源、标签、版本或相应输入表现"]
+    AI_SECURITY --> AI_OUTPUT["从响应中获取什么<br/>提取：复制近似预测功能<br/>反演：推测不应披露的特征<br/>成员推断：判断候选记录是否训练过"]
+    AI_SECURITY --> AI_INSTRUCTION["资料不能升格为有效指令<br/>提示注入可能操纵当前任务<br/>有工具不等于有执行授权<br/>业务校验、权限边界和越权测试要实效"]
+
+    AI_APP -.-> AI_WRITING["已练的案例组织方法<br/>事实→相关标准→机制与利益相关者<br/>给有条件结论、负责人、动作及验证<br/>不是固定评分模板；独立英文输出待测"]
+
+    AI_APP --> AI_EXT["其他已讲延伸应用｜当前备用<br/>参考资料未单列相应独立专题<br/>保留已学知识，不据此自动追加练习"]
+    AI_EXT --> AI_IP["知识产权｜已讲备用<br/>想法／表达、版权／专利分清<br/>资格、归属、许可与例外分别查<br/>DABUS／Google Books 保留法域与条件"]
+    AI_EXT --> AI_WORK["工作转型｜已讲备用<br/>任务替代不等整个岗位必然消失<br/>增强是否让人有实质能力与选择<br/>支持前移，核培训可及与真实转岗"]
+    AI_EXT --> AI_CARE["照护陪伴｜已讲备用<br/>安慰与真实理解／情感不是同一判断<br/>尊重可理解说明、本人偏好与尊严<br/>保留必要真人联系，另核录音用途"]
+    AI_EXT --> AI_CONTROL["自主风险与目标控制｜已讲备用<br/>总伤害和风险分配都须说明理由<br/>代理高分不等真实目标已实现<br/>检验实际纠正、限制和安全停止能力"]
+
+    classDef applicationRoot fill:#e8eef8,stroke:#5276a5,color:#17283c;
+    classDef applicationTopic fill:#e7f3ef,stroke:#568c7c,color:#193a31;
+    classDef applicationDetail fill:#f6f7f9,stroke:#a6aeb8,color:#28323e;
+    classDef pendingApplication fill:#eef3f8,stroke:#8093a8,color:#263749;
+    class AI_BASIS,AI_APP applicationRoot;
+    class AI_FAIR,AI_PRIV,AI_TRANS,AI_ACCOUNT,AI_TRUTH,AI_SECURITY applicationTopic;
+    class AI_BIAS,AI_METRIC,AI_PERSON,AI_FLOW,AI_NECESSITY,AI_AUDIENCE,AI_TRUST,AI_CHAIN,AI_REMEDY,AI_EVIDENCE,AI_MEDIA,AI_ENTRY,AI_OUTPUT,AI_INSTRUCTION,AI_WRITING,AI_EXT,AI_IP,AI_WORK,AI_CARE,AI_CONTROL applicationDetail;
+    class AI_GDPR pendingApplication;
+    linkStyle default fill:none,stroke:#748897,stroke-width:1.4px;

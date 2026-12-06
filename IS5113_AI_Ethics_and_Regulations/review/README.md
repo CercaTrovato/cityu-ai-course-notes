@@ -6,6 +6,17 @@ updated: 2026-11-26
 
 # IS5113 · 复习资料
 
+
+## 最新考试资料与知识总图（2026-12-06）
+
+- [老师课堂说明：题型、配分和作答要求](final-2026/exam-guide.md)
+- [考试参考资料与已学内容对照](final-2026/exam-materials-alignment-20261205.md)
+- [知识总图与分支说明](final-2026/appendices/theory-overview-20261202.md)
+- [知识总图 SVG 预览](final-2026/appendices/theory-overview-20261202.drawio.svg) · [draw.io 可编辑文件](final-2026/appendices/theory-overview-20261202.drawio)
+
+知识总图按正常知识点展示；资料对照区分老师课堂说明、参考资料和复习归纳。第三方原始 Word 与私人截图不在本次发布范围。
+
+
 ## 学习与后台维护并行
 
 每轮先保存真实问答交接，主会话随即继续教学；本课维护子代理负责归档、自检、适用独审和三端同步。后台未完成时，按最新交接停点继续，不被旧进度文件拉回；规则见[异步收尾规范](../../_meta/final-review-2026/ASYNC-MAINTENANCE.md)。
