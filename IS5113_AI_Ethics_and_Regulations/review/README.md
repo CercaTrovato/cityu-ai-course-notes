@@ -9,6 +9,8 @@ updated: 2026-11-26
 
 ## 会话复习笔记（2026-12-06）
 
+- [做题技巧速查：通用公式、按问法写答、56个知识点操作卡](final-2026/conversation-review/answer-techniques.md)
+
 - [按大纲查阅：概念、例题、解析、本人原答与不足](final-2026/conversation-review/README.md)
 - [完整 Markdown 笔记](final-2026/conversation-review/IS5113-复习笔记.md)
 

@@ -37,6 +37,8 @@ def load(root, course):
     # Only these learning documents enter the projection, not audit/private files.
     documents = []
     selected = [base / name for name in ('exam-guide.md', 'preparation.md', 'learning-map.md', 'framework.md', 'route.md', 'last-class-review.md')]
+    if course == 'IS5113':
+        selected += [base / 'conversation-review' / name for name in ('README.md', 'answer-techniques.md', 'IS5113-复习笔记.md')]
     selected += sorted((base / 'sessions').glob('*.md'))
     selected += sorted((base / 'mistakes').glob('*.md'))
     for file in selected:
