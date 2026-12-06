@@ -7,6 +7,15 @@ updated: 2026-11-26
 # IS5113 · 复习资料
 
 
+## 会话复习笔记（2026-12-06）
+
+- [按大纲查阅：概念、例题、解析、本人原答与不足](final-2026/conversation-review/README.md)
+- [完整 Markdown 笔记](final-2026/conversation-review/IS5113-复习笔记.md)
+
+共 22 个知识组、56 个知识点、136 个例题／答疑／更正案例；GDPR、HITL、透明困难和英文作答等后续内容也已纳入。大纲与原文出处均可点击。
+
+
+
 ## 最新考试资料与知识总图（2026-12-06）
 
 - [超高清 JPG 总图（9000 × 6431，直接查看／下载）](final-2026/appendices/theory-overview-20261202-ultra-hd.jpg)
