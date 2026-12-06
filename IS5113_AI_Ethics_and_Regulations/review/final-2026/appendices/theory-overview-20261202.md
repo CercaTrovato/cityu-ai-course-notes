@@ -15,9 +15,11 @@ learner_mastery_assessed: false
 
 ## 当前知识总图
 
+[超高清 JPG：直接查看／下载](theory-overview-20261202-ultra-hd.jpg)（9000 × 6431 像素，约 5.6 MB；可下载后放大查看）
+
 [draw.io 可编辑总图](theory-overview-20261202.drawio) · [预览 SVG](theory-overview-20261202.drawio.svg) · [12 月 2 日认可原版](map-versions/20261202-accepted/theory-overview-20261202.svg)
 
-![theory-overview-20261202.drawio](theory-overview-20261202.drawio.svg)
+![theory-overview-20261202](theory-overview-20261202-ultra-hd.jpg)
 
 所有框、文字及连接线均可单独编辑。当前完整总图以 `.drawio` 为可编辑源，预览从 draw.io 导出为 `.drawio.svg`。原 `.mmd`／普通 `.svg` 保留较早版本，不用于覆盖 draw.io 的手动改动。
 

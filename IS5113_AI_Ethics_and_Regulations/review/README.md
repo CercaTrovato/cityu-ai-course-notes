@@ -9,6 +9,7 @@ updated: 2026-11-26
 
 ## 最新考试资料与知识总图（2026-12-06）
 
+- [超高清 JPG 总图（9000 × 6431，直接查看／下载）](final-2026/appendices/theory-overview-20261202-ultra-hd.jpg)
 - [老师课堂说明：题型、配分和作答要求](final-2026/exam-guide.md)
 - [考试参考资料与已学内容对照](final-2026/exam-materials-alignment-20261205.md)
 - [知识总图与分支说明](final-2026/appendices/theory-overview-20261202.md)
