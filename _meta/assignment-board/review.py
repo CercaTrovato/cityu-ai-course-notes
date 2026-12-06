@@ -1,6 +1,7 @@
 """Read-only final-review projection. Never writes course learning records."""
 import hashlib
 import json
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -49,16 +50,22 @@ def load(root, course):
             raise ValueError('复习资料路径越界')
         content = real.read_bytes()
         text = content.decode('utf-8-sig')
+        if course == 'IS5113':
+            # Internal audit paths are not learning material in the shared view.
+            text = re.sub(r'\[([^\]]+)\]\((?:\.\./)*evidence/task-[A-Za-z0-9_.-]+\)', r'\1（内部审查资料）', text)
         title = next((line[2:].strip() for line in text.splitlines() if line.startswith('# ')), file.stem)
         rel = file.relative_to(root).as_posix()
         documents.append({'id':file.relative_to(base).as_posix(), 'title':title,
                           'text':text, 'sha256':digest(content), 'url':REPO+quote(rel, safe='/')})
+    sessions = progress.get('sessions', [])
+    if course == 'IS5113':
+        sessions = [{k: v for k, v in item.items() if k != 'review_path'} for item in sessions]
     next_step = progress.get('next_step') or {}
     next_action = next_step.get('description') or next_step.get('title') or next_step.get('action') or info['next']
     return {**info, 'next':next_action, 'exam_basis':status['exam_basis'], 'progress_updated_at':progress.get('updated_at'),
             'progress_sha256':digest(raw), 'sources_sha256':digest(source_raw),
             'framework_status':progress.get('framework_status'), 'issues':issues,
-            'units':units, 'sessions':progress.get('sessions', []), 'mistakes':progress.get('mistakes', []),
+            'units':units, 'sessions':sessions, 'mistakes':progress.get('mistakes', []),
             'recorded_next_step':progress.get('next_step'), 'documents':documents,
             'source_count':len(sources), 'source_url':REPO+quote((base/'sources.json').relative_to(root).as_posix(),safe='/')}
 
