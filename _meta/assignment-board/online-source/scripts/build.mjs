@@ -1,4 +1,15 @@
-import fs from 'node:fs/promises';import path from 'node:path';import {build} from 'esbuild';
+import fs from 'node:fs/promises';import {existsSync} from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import zlib from 'node:zlib';import {build} from 'esbuild';
+if (existsSync('_vercel_shards/manifest.json')) {
+ const spec=JSON.parse(await fs.readFile('_vercel_shards/manifest.json','utf8'));
+ for (const item of spec.files) {
+  const parts=await Promise.all(item.shards.map(s=>fs.readFile(path.join('_vercel_shards',s))));
+  const raw=zlib.gunzipSync(Buffer.concat(parts));
+  const digest=crypto.createHash('sha256').update(raw).digest('hex');
+  if (digest!==item.sha256) throw Error(`Shard SHA-256 mismatch for ${item.file}: ${digest} !== ${item.sha256}`);
+  await fs.mkdir(path.dirname(item.file),{recursive:true});
+  await fs.writeFile(item.file,raw);
+ }
+}
 await fs.mkdir('dist/assets',{recursive:true});
 await build({entryPoints:['src/online.mjs'],bundle:true,format:'esm',target:'es2022',outfile:'dist/assets/online.js',minify:true});
 await fs.copyFile('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','dist/assets/pdf.worker.min.mjs');
