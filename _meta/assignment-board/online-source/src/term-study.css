@@ -1,167 +1,1427 @@
-  .layout:has(#cityu-term-study) { grid-template-columns: minmax(0, 1fr); }
-  .layout:has(#cityu-term-study) > .sidebar, .layout:has(#cityu-term-study) .footnote { display: none; }
-  .term-study-entry { display: flex; justify-content: flex-end; margin-block-end: 12px; }
-  .term-study-entry button { padding: 8px 15px; font-weight: 650; }
-  #cityu-term-study {
-    --ts-ink: light-dark(#1b2342, #f0f1ff);
-    --ts-muted: light-dark(#575f7a, #b4bbdc);
-    --ts-surface: light-dark(#f7f7fc, #181b2b);
-    --ts-card: light-dark(#fffefa, #23273c);
-    --ts-line: light-dark(#dcdfec, #3d4261);
-    --ts-brand: light-dark(#3f47a8, #b1b7ff);
-    --ts-on-brand: light-dark(#fff, #181d4f);
-    --ts-tint: light-dark(#ebedff, #30365f);
-    --ts-ok: light-dark(#196048, #9fe2c4);
-    --ts-ok-bg: light-dark(#e8f5ed, #243f38);
-    --ts-bad: light-dark(#923627, #ffc1b3);
-    --ts-bad-bg: light-dark(#fff1eb, #4a2e35);
-    color: var(--ts-ink);
-    background: var(--ts-surface);
+.layout:has(#cityu-term-study) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.layout:has(#cityu-term-study) > .sidebar,
+.layout:has(#cityu-term-study) .footnote {
+  display: none;
+}
+.layout:has(#cityu-term-study) > .content {
+  padding: 16px clamp(10px, 2.2vw, 28px) 36px;
+}
+.term-study-entry {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: 12px;
+}
+.term-study-entry button {
+  padding: 8px 15px;
+  font-weight: 650;
+}
+
+#cityu-term-study {
+  --ts-ink: light-dark(#14262c, #ecf3f4);
+  --ts-ink-soft: light-dark(#2d434b, #cde0e3);
+  --ts-muted: light-dark(#566c73, #98afb5);
+  --ts-surface: light-dark(#f3f6f5, #121a1e);
+  --ts-rail: light-dark(#ebf0ef, #162025);
+  --ts-card: light-dark(#ffffff, #1b262c);
+  --ts-gloss-bg: light-dark(#f8fbfa, #172228);
+  --ts-track: light-dark(#e3ebeb, #233239);
+  --ts-line: light-dark(#d3dfdf, #2e4048);
+  --ts-line-soft: light-dark(#e4ecec, #24333a);
+  --ts-brand: light-dark(#135d66, #6fd4de);
+  --ts-brand-strong: light-dark(#0e4951, #8ee2ea);
+  --ts-on-brand: light-dark(#ffffff, #0a2327);
+  --ts-tint: light-dark(#e1f0f0, #1e3840);
+  --ts-ok: light-dark(#15684f, #7ee0be);
+  --ts-ok-bg: light-dark(#e6f5ef, #18372f);
+  --ts-ok-line: light-dark(#95d1bc, #2b6453);
+  --ts-bad: light-dark(#a13728, #ffb5a8);
+  --ts-bad-bg: light-dark(#fdf0ed, #3d2222);
+  --ts-bad-line: light-dark(#ebb4aa, #713b38);
+  --ts-warn: light-dark(#94530e, #f5c37e);
+  --ts-warn-bg: light-dark(#fef3e2, #3b2c17);
+  color: var(--ts-ink);
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-line);
+  border-radius: 20px;
+  max-width: 1240px;
+  margin-inline: auto;
+  font: 15px/1.55 "Aptos", "Segoe UI Variable Text", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  overflow-wrap: break-word;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--ts-ink) 5%, transparent);
+}
+
+#cityu-term-study *,
+#cityu-term-study *::before,
+#cityu-term-study *::after {
+  box-sizing: border-box;
+}
+#cityu-term-study [hidden] {
+  display: none !important;
+}
+#cityu-term-study h1,
+#cityu-term-study h2,
+#cityu-term-study h3,
+#cityu-term-study p,
+#cityu-term-study ol {
+  margin: 0;
+}
+
+#cityu-term-study .ts-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#cityu-term-study button,
+#cityu-term-study input {
+  font: inherit;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  color: var(--ts-ink);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+#cityu-term-study button:not(:disabled):active {
+  transform: translateY(0.5px);
+}
+#cityu-term-study input {
+  width: 100%;
+  font-size: 16px;
+}
+#cityu-term-study button:focus-visible,
+#cityu-term-study input:focus-visible,
+#cityu-term-study summary:focus-visible {
+  outline: 2px solid var(--ts-brand);
+  outline-offset: 2px;
+}
+#cityu-term-study [data-card]:focus {
+  outline: none;
+}
+#cityu-term-study button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+#cityu-term-study kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font: 600 11px/1.45 "Consolas", "SFMono-Regular", ui-monospace, monospace;
+  border-radius: 5px;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  color: var(--ts-ink-soft);
+  box-shadow: 0 1px 0 var(--ts-line);
+}
+
+/* Top Header Bar */
+#cityu-term-study .ts-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px clamp(12px, 2.2vw, 22px);
+  border-bottom: 1px solid var(--ts-line);
+  background: var(--ts-card);
+  border-radius: 20px 20px 0 0;
+}
+#cityu-term-study .ts-top-left,
+#cityu-term-study .ts-top-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+#cityu-term-study h1 {
+  font-size: 17px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  margin-inline: 2px;
+}
+
+/* Segmented Controls */
+#cityu-term-study .ts-segment {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  background: var(--ts-track);
+  border-radius: 11px;
+}
+#cityu-term-study .ts-segment button {
+  min-height: 31px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ts-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+#cityu-term-study .ts-segment button[aria-pressed="true"] {
+  background: var(--ts-card);
+  color: var(--ts-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ts-ink) 12%, transparent);
+}
+
+/* Button Variants */
+#cityu-term-study .ts-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ts-ink-soft);
+  font-size: 13px;
+  padding: 5px 10px;
+  min-height: 34px;
+}
+#cityu-term-study .ts-ghost:not(:disabled):hover,
+#cityu-term-study .ts-secondary:not(:disabled):hover {
+  background: var(--ts-tint);
+  border-color: color-mix(in srgb, var(--ts-brand) 30%, var(--ts-line));
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-ghost[aria-pressed="true"] {
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+  font-weight: 680;
+}
+#cityu-term-study .ts-secondary {
+  background: var(--ts-card);
+  border-color: var(--ts-line);
+  color: var(--ts-ink-soft);
+  font-weight: 600;
+  font-size: 14px;
+}
+#cityu-term-study .ts-primary {
+  background: var(--ts-brand);
+  color: var(--ts-on-brand);
+  border-color: var(--ts-brand);
+  font-weight: 680;
+  font-size: 14px;
+  padding-inline: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ts-brand) 24%, transparent);
+}
+#cityu-term-study .ts-primary:not(:disabled):hover {
+  background: var(--ts-brand-strong);
+  border-color: var(--ts-brand-strong);
+}
+#cityu-term-study .ts-primary kbd {
+  background: color-mix(in srgb, var(--ts-on-brand) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ts-on-brand) 30%, transparent);
+  color: var(--ts-on-brand);
+  box-shadow: none;
+}
+
+/* Sync Status */
+#cityu-term-study .ts-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ts-muted);
+  white-space: nowrap;
+}
+#cityu-term-study .ts-sync::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ts-ok);
+}
+#cityu-term-study .ts-sync[data-sync-state="saving"]::before {
+  background: var(--ts-warn);
+}
+#cityu-term-study .ts-sync[data-sync-state="error"] {
+  color: var(--ts-bad);
+  font-weight: 600;
+}
+#cityu-term-study .ts-sync[data-sync-state="error"]::before {
+  background: var(--ts-bad);
+}
+
+/* Mobile Quick Bar (hidden on desktop) */
+#cityu-term-study .ts-mobile-bar,
+#cityu-term-study .ts-sheet-head,
+#cityu-term-study .ts-backdrop {
+  display: none;
+}
+
+/* Pill Count Badges */
+#cityu-term-study .ts-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--ts-track);
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-pill-count[data-alert] {
+  background: var(--ts-warn-bg);
+  color: var(--ts-warn);
+}
+
+/* Main 2-Column Workspace Layout */
+#cityu-term-study .ts-layout {
+  display: grid;
+  grid-template-columns: 254px minmax(0, 1fr);
+  align-items: start;
+}
+
+/* Left Syllabus Sidebar */
+#cityu-term-study .ts-sidebar {
+  padding: 14px 12px 18px;
+  border-right: 1px solid var(--ts-line);
+  background: var(--ts-rail);
+  border-bottom-left-radius: 20px;
+  position: sticky;
+  top: 78px;
+  max-height: calc(100dvh - 92px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#cityu-term-study .ts-views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  background: var(--ts-track);
+  border-radius: 11px;
+}
+#cityu-term-study .ts-views button {
+  padding: 5px 6px;
+  min-height: 33px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ts-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#cityu-term-study .ts-views button[aria-pressed="true"] {
+  background: var(--ts-card);
+  color: var(--ts-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ts-ink) 10%, transparent);
+}
+#cityu-term-study .ts-rail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-inline: 2px;
+}
+#cityu-term-study .ts-rail-head label {
+  font-weight: 680;
+  font-size: 12.5px;
+  color: var(--ts-ink-soft);
+}
+#cityu-term-study #ts-search {
+  min-height: 35px;
+  font-size: 13.5px;
+  padding: 5px 10px;
+  border-radius: 9px;
+}
+#cityu-term-study .ts-nodes {
+  list-style: none;
+  padding: 0 2px 0 0;
+  display: grid;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+#cityu-term-study .ts-nodes details {
+  border-bottom: 1px solid var(--ts-line-soft);
+}
+#cityu-term-study .ts-nodes summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 12px 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-weight: 660;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+#cityu-term-study .ts-mod-arrow {
+  font-size: 11px;
+  color: var(--ts-muted);
+  transition: transform 150ms ease;
+  display: inline-block;
+}
+#cityu-term-study .ts-nodes details[open] .ts-mod-arrow {
+  transform: rotate(90deg);
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-nodes summary::-webkit-details-marker {
+  display: none;
+}
+#cityu-term-study .ts-nodes summary:hover {
+  background: color-mix(in srgb, var(--ts-card) 65%, transparent);
+}
+#cityu-term-study .ts-mod-count {
+  font-size: 11px;
+  color: var(--ts-muted);
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-nodes details ol {
+  list-style: none;
+  padding: 0 0 7px 4px;
+  display: grid;
+  gap: 2px;
+}
+#cityu-term-study .ts-node {
+  width: 100%;
+  min-height: 35px;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  font-size: 13px;
+  background: transparent;
+  border-color: transparent;
+  border-radius: 8px;
+  padding: 5px 7px;
+}
+#cityu-term-study .ts-node-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cityu-term-study .ts-node:hover {
+  background: color-mix(in srgb, var(--ts-card) 75%, transparent);
+}
+#cityu-term-study .ts-node[aria-current="step"] {
+  background: var(--ts-card);
+  border-color: color-mix(in srgb, var(--ts-brand) 35%, var(--ts-line));
+  color: var(--ts-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ts-ink) 7%, transparent);
+}
+#cityu-term-study .ts-ordinal,
+#cityu-term-study .ts-count,
+#cityu-term-study .ts-muted {
+  color: var(--ts-muted);
+  font-size: 12px;
+}
+#cityu-term-study .ts-ordinal,
+#cityu-term-study .ts-count {
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-count[data-state="done"] {
+  color: var(--ts-ok);
+  font-weight: 660;
+}
+#cityu-term-study .ts-count[data-state="active"] {
+  color: var(--ts-brand);
+  font-weight: 650;
+}
+#cityu-term-study .ts-empty-nodes {
+  padding: 14px 6px;
+}
+
+/* Main Study Stage */
+#cityu-term-study .ts-main {
+  padding: clamp(14px, 2.4vw, 26px);
+  min-width: 0;
+}
+#cityu-term-study .ts-work {
+  max-width: 920px;
+  margin-inline: auto;
+  display: grid;
+  gap: 12px;
+  container-type: inline-size;
+}
+#cityu-term-study .ts-loading {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--ts-muted);
+}
+
+/* Topic Heading & Phase Stepper */
+#cityu-term-study .ts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+#cityu-term-study .ts-heading-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#cityu-term-study .ts-restart-inline {
+  font-size: 12.5px;
+  padding: 4px 8px;
+  min-height: 31px;
+}
+#cityu-term-study .ts-eyebrow {
+  font-size: 12px;
+  color: var(--ts-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-resume-pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+  font-weight: 650;
+  font-size: 11px;
+}
+#cityu-term-study h2 {
+  font-size: clamp(20px, 2.5vw, 25px);
+  font-weight: 730;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+#cityu-term-study .ts-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  list-style: none;
+  padding: 3px;
+  gap: 4px;
+  background: var(--ts-track);
+  border-radius: 12px;
+}
+#cityu-term-study .ts-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ts-muted);
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 560;
+  white-space: nowrap;
+  min-width: 0;
+}
+#cityu-term-study .ts-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--ts-card) 65%, transparent);
+}
+#cityu-term-study .ts-step-pos {
+  font-size: 11px;
+  opacity: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-step[aria-current="step"] {
+  color: var(--ts-on-brand);
+  background: var(--ts-brand);
+  font-weight: 700;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ts-brand) 28%, transparent);
+}
+#cityu-term-study .ts-step[aria-current="step"] .ts-step-num {
+  background: color-mix(in srgb, var(--ts-on-brand) 22%, transparent);
+  color: var(--ts-on-brand);
+}
+#cityu-term-study .ts-step[data-done] {
+  color: var(--ts-ok);
+  background: var(--ts-ok-bg);
+  font-weight: 650;
+}
+#cityu-term-study .ts-step[data-done] .ts-step-num {
+  background: color-mix(in srgb, var(--ts-ok) 16%, transparent);
+  color: var(--ts-ok);
+}
+
+/* Dual-Track Activity Stage */
+#cityu-term-study .ts-activity {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+}
+
+@container (min-width: 660px) {
+  #cityu-term-study .ts-activity {
+    grid-template-columns: minmax(0, 1.46fr) minmax(250px, 0.94fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 16px;
+    row-gap: 0;
+  }
+  #cityu-term-study .ts-activity > .ts-card {
+    grid-column: 1;
+    grid-row: 1;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: 0;
+  }
+  #cityu-term-study .ts-activity > .ts-action-dock {
+    grid-column: 1;
+    grid-row: 2;
+    border-radius: 0 0 18px 18px;
     border: 1px solid var(--ts-line);
-    border-radius: 22px;
-    max-width: 1220px;
-    margin-inline: auto;
-    font: 15px/1.5 "Aptos", "Microsoft YaHei UI", "PingFang SC", sans-serif;
-    overflow-wrap: anywhere;
+    border-top: 1px solid var(--ts-line-soft);
+    background: color-mix(in srgb, var(--ts-surface) 38%, var(--ts-card));
+    padding: 12px clamp(16px, 2.6vw, 26px);
   }
-  #cityu-term-study *, #cityu-term-study *::before { box-sizing: border-box; }
-  #cityu-term-study [hidden] { display: none !important; }
-  #cityu-term-study h1, #cityu-term-study h2, #cityu-term-study h3, #cityu-term-study p, #cityu-term-study ol { margin: 0; }
-  #cityu-term-study button, #cityu-term-study input {
-    font: inherit;
-    min-width: 0;
-    min-height: 39px;
-    padding: 7px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--ts-line);
-    background: var(--ts-card);
-    color: var(--ts-ink);
+  #cityu-term-study .ts-activity > .ts-gloss {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
-  #cityu-term-study input { width: 100%; font-size: 16px; }
-  #cityu-term-study button:focus-visible, #cityu-term-study input:focus-visible { outline: 2px solid var(--ts-brand); outline-offset: 2px; }
-  #cityu-term-study button[aria-pressed="true"] { background: var(--ts-tint); color: var(--ts-brand); border-color: var(--ts-brand); }
-  #cityu-term-study button:disabled { opacity: .55; }
-  #cityu-term-study .ts-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 18px;
-    padding: 12px clamp(12px, 2.5vw, 24px);
-    border-bottom: 1px solid var(--ts-line);
-    background: var(--ts-card);
-    border-radius: 22px 22px 0 0;
+}
+
+@container (max-width: 659px) {
+  #cityu-term-study .ts-activity > .ts-card {
+    order: 1;
   }
-  #cityu-term-study h1 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
-  #cityu-term-study .ts-top-gap { flex: 1; }
-  #cityu-term-study .ts-segment, #cityu-term-study .ts-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-  #cityu-term-study .ts-link { background: transparent; }
-  #cityu-term-study .ts-sync { min-width: 0; }
-  #cityu-term-study .ts-layout { display: grid; grid-template-columns: minmax(188px, 238px) minmax(0, 1fr); }
-  #cityu-term-study .ts-sidebar { padding: 19px 14px 22px; border-right: 1px solid var(--ts-line); background: color-mix(in srgb, var(--ts-tint) 38%, var(--ts-surface)); }
-  #cityu-term-study .ts-views { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 16px; }
-  #cityu-term-study .ts-views button { padding-inline: 5px; font-size: 12px; white-space: nowrap; }
-  #cityu-term-study .ts-views span { font-variant-numeric: tabular-nums; }
-  #cityu-term-study .ts-sidebar label { display: block; padding-bottom: 6px; font-weight: 650; font-size: 13px; }
-  #cityu-term-study .ts-sidebar input { min-height: 36px; }
-  #cityu-term-study .ts-nodes { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 3px; }
-  #cityu-term-study .ts-nodes details { border-bottom: 1px solid var(--ts-line); }
-  #cityu-term-study .ts-nodes summary { padding: 8px 2px; font-weight: 620; font-size: 13px; cursor: pointer; }
-  #cityu-term-study .ts-nodes details ol { list-style: none; padding: 0 0 6px 5px; }
-  #cityu-term-study .ts-node {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 27px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 4px;
-    text-align: left;
-    font-size: 13px;
-    background: transparent;
-    border-color: transparent;
-    padding: 7px 6px;
+  #cityu-term-study .ts-activity > .ts-gloss {
+    order: 2;
   }
-  #cityu-term-study .ts-node[aria-current="step"] { background: var(--ts-tint); color: var(--ts-brand); font-weight: 700; }
-  #cityu-term-study .ts-node:hover { border-color: var(--ts-line); }
-  #cityu-term-study .ts-ordinal, #cityu-term-study .ts-count, #cityu-term-study .ts-muted { color: var(--ts-muted); font-size: 12px; }
-  #cityu-term-study .ts-ordinal, #cityu-term-study .ts-count { font-variant-numeric: tabular-nums; }
-  #cityu-term-study .ts-mobile { display: none; }
-  #cityu-term-study .ts-main { padding: clamp(12px, 3vw, 26px); min-width: 0; }
-  #cityu-term-study .ts-work { max-width: 900px; margin-inline: auto; display: grid; gap: 12px; container-type: inline-size; }
-  #cityu-term-study .ts-activity { display: grid; gap: 14px; align-items: start; }
-  #cityu-term-study .ts-gloss {
-    display: grid;
-    gap: 10px;
-    padding: clamp(14px, 2vw, 22px);
-    background: color-mix(in srgb, var(--ts-tint) 28%, var(--ts-card));
-    border: 1px solid var(--ts-line);
+  #cityu-term-study .ts-activity > .ts-gloss-locked {
+    display: none;
+  }
+  #cityu-term-study .ts-activity > .ts-action-dock {
+    order: 3;
+    position: sticky;
+    bottom: 8px;
+    z-index: 8;
     border-radius: 14px;
+    border: 1px solid var(--ts-line);
+    background: color-mix(in srgb, var(--ts-card) 94%, transparent);
+    backdrop-filter: blur(10px);
+    padding: 10px 12px;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--ts-ink) 13%, transparent);
   }
-  #cityu-term-study .ts-gloss h3 { color: var(--ts-brand); font-size: 14px; }
-  #cityu-term-study .ts-gloss-cn { font-size: 15px; }
-  #cityu-term-study .ts-gloss-en { color: var(--ts-muted); font-size: 14px; }
-  @container (min-width: 610px) {
-    #cityu-term-study .ts-activity-with-gloss { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  #cityu-term-study .ts-activity > .ts-action-dock[data-dock="hint"] {
+    display: none;
   }
-  #cityu-term-study .ts-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px 16px; }
-  #cityu-term-study h2 { font-size: clamp(20px, 3vw, 26px); font-weight: 690; letter-spacing: -.02em; }
-  #cityu-term-study .ts-mode button { font-size: 13px; min-height: 36px; }
-  #cityu-term-study .ts-steps { display: flex; list-style: none; padding: 0; gap: 5px; }
-  #cityu-term-study .ts-step {
+}
+
+/* Study Card */
+#cityu-term-study .ts-card {
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line);
+  border-radius: 18px;
+  padding: clamp(16px, 2.6vw, 26px);
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ts-ink) 4%, transparent);
+}
+
+#cityu-term-study .ts-phase-toast {
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+  font-size: 12.5px;
+  justify-self: start;
+}
+
+#cityu-term-study .ts-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+#cityu-term-study .ts-phase-tag {
+  font-size: 12.5px;
+  font-weight: 640;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#cityu-term-study .ts-streak {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ts-ok-bg);
+  color: var(--ts-ok);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-counter {
+  font-size: 12.5px;
+  font-weight: 680;
+  color: var(--ts-muted);
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-meter {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--ts-track);
+  overflow: hidden;
+}
+#cityu-term-study .ts-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ts-brand);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Card Typography Hierarchy */
+#cityu-term-study .ts-prompt-block {
+  padding-block: 4px 2px;
+}
+#cityu-term-study .ts-word {
+  font-size: clamp(25px, 3.3vw, 35px);
+  line-height: 1.18;
+  font-weight: 740;
+  letter-spacing: -0.022em;
+  color: var(--ts-ink);
+}
+#cityu-term-study .ts-word[data-size="mid"] {
+  font-size: clamp(22px, 2.7vw, 29px);
+  line-height: 1.22;
+}
+#cityu-term-study .ts-word[data-size="long"] {
+  font-size: clamp(19px, 2.2vw, 24.5px);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+#cityu-term-study .ts-word[lang="en"] {
+  font-family: "Aptos Display", "Segoe UI Variable Display", "Trebuchet MS", sans-serif;
+}
+
+/* Look Phase Flashcard */
+#cityu-term-study .ts-flash {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: 176px;
+  padding-block: 8px;
+}
+#cityu-term-study .ts-variants {
+  font-size: 13px;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-flash-divider {
+  height: 1px;
+  width: 56px;
+  background: var(--ts-line);
+}
+#cityu-term-study .ts-definition {
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 640;
+  color: var(--ts-ink-soft);
+  line-height: 1.38;
+}
+
+/* Single-Column Stacked Multiple-Choice Options */
+#cityu-term-study .ts-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+#cityu-term-study .ts-option {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  text-align: left;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line);
+}
+#cityu-term-study .ts-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--ts-line);
+  background: var(--ts-surface);
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-option-text {
+  font-size: 15px;
+  line-height: 1.42;
+  font-weight: 530;
+}
+#cityu-term-study .ts-option-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#cityu-term-study .ts-option:not(:disabled):hover {
+  background: var(--ts-tint);
+  border-color: var(--ts-brand);
+}
+#cityu-term-study .ts-option:not(:disabled):hover .ts-key {
+  background: var(--ts-brand);
+  border-color: var(--ts-brand);
+  color: var(--ts-on-brand);
+}
+#cityu-term-study .ts-option[data-result="right"] {
+  border-color: var(--ts-ok-line);
+  color: var(--ts-ok);
+  background: var(--ts-ok-bg);
+  opacity: 1;
+}
+#cityu-term-study .ts-option[data-result="right"] .ts-key {
+  background: var(--ts-ok);
+  border-color: var(--ts-ok);
+  color: #fff;
+}
+#cityu-term-study .ts-option[data-result="right"] .ts-option-text {
+  font-weight: 680;
+}
+#cityu-term-study .ts-option[data-result="right"] .ts-option-tag {
+  background: color-mix(in srgb, var(--ts-ok) 15%, transparent);
+  color: var(--ts-ok);
+}
+#cityu-term-study .ts-option[data-result="wrong"] {
+  border-color: var(--ts-bad-line);
+  color: var(--ts-bad);
+  background: var(--ts-bad-bg);
+  opacity: 1;
+}
+#cityu-term-study .ts-option[data-result="wrong"] .ts-key {
+  background: var(--ts-bad);
+  border-color: var(--ts-bad);
+  color: #fff;
+}
+#cityu-term-study .ts-option[data-result="wrong"] .ts-option-tag {
+  background: color-mix(in srgb, var(--ts-bad) 14%, transparent);
+  color: var(--ts-bad);
+}
+#cityu-term-study .ts-option[data-result="dim"] {
+  opacity: 0.5;
+}
+
+/* Spelling Input & Diagnostic Diff */
+#cityu-term-study .ts-field {
+  display: grid;
+  gap: 7px;
+}
+#cityu-term-study .ts-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: var(--ts-ink-soft);
+}
+#cityu-term-study [data-spell] {
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 17px;
+  font-weight: 560;
+  border-radius: 12px;
+  border-width: 1.5px;
+}
+#cityu-term-study [data-spell][data-outcome="ok"] {
+  border-color: var(--ts-ok-line);
+  background: var(--ts-ok-bg);
+  color: var(--ts-ok);
+}
+#cityu-term-study [data-spell][data-outcome="bad"] {
+  border-color: var(--ts-bad-line);
+  background: var(--ts-bad-bg);
+  color: var(--ts-bad);
+}
+
+#cityu-term-study .ts-feedback {
+  display: grid;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--ts-ok-bg);
+  border: 1px solid var(--ts-ok-line);
+  color: var(--ts-ok);
+}
+#cityu-term-study .ts-feedback[data-bad] {
+  background: var(--ts-bad-bg);
+  border-color: var(--ts-bad-line);
+  color: var(--ts-bad);
+}
+#cityu-term-study .ts-feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+}
+#cityu-term-study .ts-verdict-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--ts-ok);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+#cityu-term-study .ts-feedback[data-bad] .ts-verdict-icon {
+  background: var(--ts-bad);
+  color: #ffffff;
+}
+#cityu-term-study .ts-diff-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5px 12px;
+  align-items: baseline;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+#cityu-term-study .ts-diff-key {
+  font-size: 12px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+#cityu-term-study .ts-diff-val {
+  font: 600 15.5px/1.5 "Consolas", "Aptos", monospace;
+  letter-spacing: 0.01em;
+}
+#cityu-term-study .ts-expected {
+  font-size: 14.5px;
+}
+#cityu-term-study .ts-added,
+#cityu-term-study .ts-removed {
+  color: inherit;
+  font-weight: 760;
+  padding-inline: 2px;
+  border-radius: 4px;
+  text-decoration-thickness: 2px;
+}
+#cityu-term-study .ts-added {
+  text-decoration: underline;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+#cityu-term-study .ts-removed {
+  text-decoration: line-through;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+#cityu-term-study .ts-caret {
+  font-weight: 800;
+  opacity: 0.7;
+}
+
+/* Action Dock & Verdict Row */
+#cityu-term-study .ts-dock-row,
+#cityu-term-study .ts-verdict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#cityu-term-study .ts-kbd-hint,
+#cityu-term-study .ts-dock-hint {
+  font-size: 12px;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-dock-hint {
+  text-align: center;
+  padding-block: 3px;
+}
+#cityu-term-study .ts-verdict-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+#cityu-term-study .ts-verdict-badge {
+  font-size: 14.5px;
+  font-weight: 740;
+}
+#cityu-term-study .ts-verdict-row[data-verdict="ok"] .ts-verdict-badge {
+  color: var(--ts-ok);
+}
+#cityu-term-study .ts-verdict-row[data-verdict="bad"] .ts-verdict-badge {
+  color: var(--ts-bad);
+}
+#cityu-term-study .ts-verdict-sub {
+  font-size: 12px;
+  color: var(--ts-muted);
+}
+
+/* Right Track: Bilingual Slide Notes */
+#cityu-term-study .ts-gloss {
+  display: grid;
+  gap: 11px;
+  padding: clamp(15px, 2.2vw, 22px);
+  background: var(--ts-gloss-bg);
+  border: 1px solid var(--ts-line);
+  border-radius: 18px;
+}
+#cityu-term-study .ts-gloss-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#cityu-term-study .ts-gloss h3 {
+  color: var(--ts-brand);
+  font-size: 13.5px;
+  font-weight: 720;
+  letter-spacing: 0.02em;
+}
+#cityu-term-study .ts-cite {
+  font-size: 11.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-gloss-cn {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ts-ink);
+  font-weight: 520;
+}
+#cityu-term-study .ts-gloss-divider {
+  height: 1px;
+  background: var(--ts-line-soft);
+}
+#cityu-term-study .ts-gloss-en {
+  color: var(--ts-ink-soft);
+  font-size: 13.8px;
+  line-height: 1.6;
+}
+#cityu-term-study .ts-gloss-alt {
+  font-size: 12.5px;
+  color: var(--ts-muted);
+  padding-top: 2px;
+}
+
+#cityu-term-study .ts-gloss-locked {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--ts-surface) 60%, var(--ts-card));
+}
+#cityu-term-study .ts-gloss-locked h3,
+#cityu-term-study .ts-gloss-locked .ts-cite {
+  color: var(--ts-muted);
+  background: var(--ts-track);
+}
+#cityu-term-study .ts-locked-copy {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-shortcut-list {
+  display: grid;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ts-line-soft);
+  font-size: 12px;
+  color: var(--ts-muted);
+}
+
+/* Completion, Mistakes & History Views */
+#cityu-term-study .ts-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#cityu-term-study .ts-complete-card h3 {
+  font-size: 22px;
+  font-weight: 730;
+}
+#cityu-term-study .ts-score-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 4px;
+}
+#cityu-term-study .ts-score-metric {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-line-soft);
+  display: grid;
+  gap: 2px;
+}
+#cityu-term-study .ts-score-metric strong {
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-score-metric span {
+  font-size: 12px;
+  color: var(--ts-muted);
+}
+
+#cityu-term-study .ts-mistakes-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: var(--ts-tint);
+  border: 1px solid color-mix(in srgb, var(--ts-brand) 25%, var(--ts-line));
+}
+#cityu-term-study .ts-mistakes-banner strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--ts-ink);
+}
+
+#cityu-term-study .ts-history {
+  display: grid;
+  gap: 6px;
+}
+#cityu-term-study .ts-record-item {
+  border: 1px solid var(--ts-line-soft);
+  border-radius: 11px;
+  background: var(--ts-surface);
+  padding: 10px 13px;
+}
+#cityu-term-study .ts-record-item summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 14px;
+}
+#cityu-term-study .ts-record-meta,
+#cityu-term-study .ts-record-score {
+  font-size: 12.5px;
+  font-weight: 640;
+  color: var(--ts-brand);
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-record-children {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+#cityu-term-study .ts-attempt-detail {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ts-line-soft);
+  display: grid;
+  gap: 3px;
+  font-size: 13.5px;
+}
+#cityu-term-study .ts-attempt-badge {
+  font-weight: 680;
+  color: var(--ts-bad);
+}
+#cityu-term-study .ts-attempt-badge[data-ok="true"] {
+  color: var(--ts-ok);
+}
+#cityu-term-study .ts-empty-state {
+  padding: 20px 8px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  color: var(--ts-muted);
+}
+
+/* Purposeful Motion: "刚答得怎么样" & "接下来做什么" */
+@keyframes ts-card-next {
+  from { opacity: 0.45; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ts-card-prev {
+  from { opacity: 0.45; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ts-phase-up {
+  from { opacity: 0.35; transform: translateY(8px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ts-right-pop {
+  0% { transform: scale(0.986); }
+  55% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+@keyframes ts-wrong-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  48% { transform: translateX(4px); }
+  74% { transform: translateX(-2px); }
+}
+@keyframes ts-gloss-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ts-sheet-up {
+  from { transform: translateY(18%); }
+  to { transform: translateY(0); }
+}
+
+#cityu-term-study .ts-activity[data-motion="card-next"] > .ts-card {
+  animation: ts-card-next 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cityu-term-study .ts-activity[data-motion="card-prev"] > .ts-card {
+  animation: ts-card-prev 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cityu-term-study .ts-activity[data-motion="phase-up"] > .ts-card {
+  animation: ts-phase-up 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cityu-term-study .ts-activity[data-motion="answer-ok"] .ts-option[data-result="right"],
+#cityu-term-study .ts-activity[data-motion="answer-ok"] .ts-feedback {
+  animation: ts-right-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#cityu-term-study .ts-activity[data-motion="answer-bad"] .ts-option[data-result="wrong"],
+#cityu-term-study .ts-activity[data-motion="answer-bad"] .ts-feedback[data-bad] {
+  animation: ts-wrong-shake 250ms ease-out;
+}
+#cityu-term-study .ts-gloss[data-reveal] {
+  animation: ts-gloss-reveal 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile & Single-Handed Thumb Adaptation */
+@media (max-width: 780px) {
+  .layout:has(#cityu-term-study) > .content {
+    padding: 8px 8px 22px;
+  }
+  #cityu-term-study {
+    border-radius: 16px;
+  }
+  #cityu-term-study .ts-top {
+    padding: 8px 10px;
+    gap: 6px 8px;
+    border-radius: 16px 16px 0 0;
+  }
+  #cityu-term-study h1 {
+    font-size: 15.5px;
+  }
+  #cityu-term-study .ts-kbd-hint {
+    display: none;
+  }
+  #cityu-term-study .ts-primary kbd {
+    display: none;
+  }
+  #cityu-term-study .ts-mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--ts-line);
+    background: var(--ts-rail);
+  }
+  #cityu-term-study .ts-mobile-trigger {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 6px 11px;
+    text-align: left;
+    border-radius: 10px;
+  }
+  #cityu-term-study .ts-mobile-meta {
+    font-size: 11.5px;
     color: var(--ts-muted);
-    text-align: center;
-    background: var(--ts-card);
-    border-radius: 7px;
-    padding: 7px 3px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  #cityu-term-study .ts-mobile-title {
+    flex: 1;
+    font-size: 13.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #cityu-term-study .ts-chevron {
+    color: var(--ts-muted);
     font-size: 12px;
   }
-  #cityu-term-study .ts-step[aria-current="step"] { color: var(--ts-on-brand); background: var(--ts-brand); font-weight: 700; }
-  #cityu-term-study .ts-step[data-done] { color: var(--ts-ok); background: var(--ts-ok-bg); }
-  #cityu-term-study .ts-card {
+  #cityu-term-study .ts-mobile-mistakes {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 40px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 640;
+    white-space: nowrap;
+  }
+  #cityu-term-study .ts-mobile-mistakes[aria-pressed="true"] {
+    background: var(--ts-tint);
+    border-color: var(--ts-brand);
+    color: var(--ts-brand);
+  }
+
+  #cityu-term-study .ts-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #cityu-term-study .ts-sidebar {
+    display: none;
+  }
+  #cityu-term-study .ts-layout[data-menu] .ts-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(11, 24, 29, 0.54);
+  }
+  #cityu-term-study .ts-layout[data-menu] .ts-sidebar {
+    display: flex;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    top: auto;
+    max-height: 82dvh;
+    z-index: 41;
+    border-right: 0;
+    border-top: 1px solid var(--ts-line);
+    border-radius: 20px 20px 0 0;
+    background-color: #ffffff;
     background: var(--ts-card);
-    border: 1px solid var(--ts-line);
-    border-radius: 18px;
-    padding: clamp(15px, 3vw, 28px);
-    display: grid;
-    align-content: start;
-    gap: 14px;
-    box-shadow: 0 5px 12px color-mix(in srgb, var(--ts-ink) 5%, transparent);
+    opacity: 1;
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -14px 36px rgba(11, 24, 29, 0.28);
+    animation: ts-sheet-up 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-  #cityu-term-study .ts-status { display: flex; justify-content: space-between; gap: 8px; }
-  #cityu-term-study .ts-card progress { width: 100%; height: 6px; accent-color: var(--ts-brand); }
-  #cityu-term-study .ts-word { font-size: clamp(24px, 4vw, 41px); line-height: 1.12; font-weight: 700; letter-spacing: -.025em; }
-  #cityu-term-study .ts-word[lang="en"] { font-family: "Aptos Display", "Bahnschrift", "Trebuchet MS", sans-serif; }
-  #cityu-term-study .ts-flash { display: grid; align-content: center; gap: 13px; min-height: 162px; }
-  #cityu-term-study .ts-definition { font-size: 21px; color: var(--ts-muted); }
-  #cityu-term-study .ts-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  #cityu-term-study .ts-option { display: flex; align-items: center; gap: 8px; min-height: 48px; text-align: left; }
-  #cityu-term-study .ts-option > span:first-child { border-radius: 6px; min-width: 23px; text-align: center; padding: 1px 3px; border: 1px solid var(--ts-line); }
-  #cityu-term-study .ts-option:not(:disabled):hover { background: var(--ts-tint); border-color: var(--ts-brand); }
-  #cityu-term-study .ts-option[data-result="right"] { border-color: var(--ts-ok); color: var(--ts-ok); background: var(--ts-ok-bg); opacity: 1; }
-  #cityu-term-study .ts-option[data-result="wrong"] { border-color: var(--ts-bad); color: var(--ts-bad); background: var(--ts-bad-bg); opacity: 1; }
-  #cityu-term-study .ts-card .ts-primary { background: var(--ts-brand); color: var(--ts-on-brand); border-color: var(--ts-brand); font-weight: 650; }
-  #cityu-term-study .ts-field { display: grid; gap: 4px; }
-  #cityu-term-study .ts-feedback { display: grid; gap: 4px; border-radius: 9px; padding: 9px 12px; background: var(--ts-ok-bg); color: var(--ts-ok); }
-  #cityu-term-study .ts-feedback[data-bad] { background: var(--ts-bad-bg); color: var(--ts-bad); }
-  #cityu-term-study .ts-added, #cityu-term-study .ts-removed { color: inherit; font-weight: 760; text-decoration-thickness: 2px; }
-  #cityu-term-study .ts-added { text-decoration: underline; }
-  #cityu-term-study .ts-removed { text-decoration: line-through; }
-  #cityu-term-study .ts-history { display: grid; gap: 8px; }
-  #cityu-term-study .ts-history details { border-top: 1px solid var(--ts-line); padding-block: 9px; }
-  #cityu-term-study .ts-history details p { margin-top: 5px; }
-  @media (max-width: 620px) {
-    #cityu-term-study .ts-layout { grid-template-columns: minmax(0, 1fr); }
-    #cityu-term-study .ts-mobile { display: block; text-align: left; margin: 10px 12px 0; }
-    #cityu-term-study .ts-sidebar { display: none; border-right: 0; border-bottom: 1px solid var(--ts-line); }
-    #cityu-term-study .ts-layout[data-menu] .ts-sidebar { display: block; }
-    #cityu-term-study .ts-views { grid-template-columns: repeat(2, minmax(0, 130px)); }
-    #cityu-term-study .ts-option { min-height: 49px; }
-    #cityu-term-study .ts-flash { min-height: 120px; }
+  #cityu-term-study .ts-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ts-line-soft);
   }
-  @media (max-width: 410px) {
-    #cityu-term-study .ts-options { grid-template-columns: minmax(0, 1fr); }
-    #cityu-term-study .ts-top { gap: 6px 8px; }
-    #cityu-term-study .ts-top-gap { display: none; }
+  #cityu-term-study .ts-main {
+    padding: 12px 10px 16px;
   }
-  @media (pointer: coarse) {
-    #cityu-term-study button, #cityu-term-study input { min-height: 44px; }
+  #cityu-term-study .ts-flash {
+    min-height: 132px;
   }
+  #cityu-term-study .ts-primary {
+    flex: 1;
+    min-height: 44px;
+  }
+  #cityu-term-study .ts-verdict-row .ts-primary {
+    flex: 0 0 auto;
+    min-width: 132px;
+  }
+}
+
+@media (max-width: 520px) {
+  #cityu-term-study h1 {
+    display: none;
+  }
+  #cityu-term-study .ts-top {
+    flex-wrap: nowrap;
+    padding: 7px 9px;
+    gap: 6px;
+  }
+  #cityu-term-study .ts-top-left,
+  #cityu-term-study .ts-top-right {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  #cityu-term-study .ts-back {
+    padding-inline: 7px;
+    font-size: 12.5px;
+  }
+  #cityu-term-study .ts-segment button {
+    padding: 3px 9px;
+    font-size: 12.5px;
+    min-height: 29px;
+  }
+  #cityu-term-study .ts-sync[data-sync-state="ok"] {
+    font-size: 0;
+    gap: 0;
+  }
+  #cityu-term-study .ts-sync {
+    font-size: 11px;
+  }
+  #cityu-term-study .ts-top-right .ts-ghost {
+    padding-inline: 7px;
+    font-size: 12.5px;
+  }
+  #cityu-term-study .ts-step {
+    padding: 6px 4px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  #cityu-term-study .ts-step-pos {
+    display: none;
+  }
+  #cityu-term-study .ts-score-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  #cityu-term-study .ts-option,
+  #cityu-term-study [data-spell],
+  #cityu-term-study .ts-primary,
+  #cityu-term-study .ts-secondary {
+    min-height: 46px;
+  }
+  #cityu-term-study .ts-node,
+  #cityu-term-study .ts-nodes summary {
+    min-height: 42px;
+  }
+}
+
+/* System Reduced Motion Adaptation */
+@media (prefers-reduced-motion: reduce) {
+  #cityu-term-study *,
+  #cityu-term-study *::before,
+  #cityu-term-study *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
