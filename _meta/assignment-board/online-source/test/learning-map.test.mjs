@@ -21,3 +21,18 @@ test('overview starts with the whole course before details and practice',()=>{
  assert.match(html,/总图 <span>→<\/span> 分支 <span>→<\/span> 知识点/);
  assert.doesNotMatch(html,/诊断 <span>→<\/span> 短讲/);
 });
+
+test('AC6761 exposes the relation map beside the exam tab',()=>{
+ context.mapFixture={course:'AC6761',documents:[{id:'learning-map.md'},{id:'conversation-review/knowledge-map.md'}],next:'继续复习',units:[],issues:[]};
+ const html=vm.runInContext("mode='map';course(mapFixture)",context);
+ assert.match(html,/data-rv-mode="map" class="selected">知识关系总图/);
+ assert.match(html,/aria-label="知识关系总图大纲"/);
+ assert.equal(vm.runInContext('docId',context),'conversation-review/knowledge-map.md');
+});
+
+test('a direct map link opens the full relation map for the requested course',()=>{
+ vm.runInContext("records=[{course:'AC6761',review:mapFixture}];chosen=null;mode='exam';filter='old search';openLinkedMap('AC6761');",context);
+ assert.equal(vm.runInContext('chosen',context),'AC6761');
+ assert.equal(vm.runInContext('mode',context),'map');
+ assert.equal(vm.runInContext('filter',context),'');
+});

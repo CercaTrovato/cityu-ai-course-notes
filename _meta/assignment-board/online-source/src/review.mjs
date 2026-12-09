@@ -19,7 +19,19 @@ function events(c,key){const values=c[key]||[];return `<h2>${key==='sessions'?'�
 function sources(c){return `<h2>资料已到哪里</h2><div class="rv-callout"><p>${esc(c.checks)}</p><small>核查日期 ${esc(c.verified_on)}</small></div><h3>已核资料</h3><ul>${c.found.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>待补与待确认</h3><ul>${c.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>学校往年卷</h3><p>${esc(c.library)}</p><p>${esc(c.exam_basis)}</p><h3>原件入口</h3><ul>${c.links.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)} ↗</a></li>`).join('')}<li><a href="${esc(c.source_url)}" target="_blank" rel="noopener">课程完整来源清单 ↗</a></li></ul><p class="rv-note">当前补源结论优先显示。框架全文中保留有日期的历史核查记录，不把当时缺件误当当前缺件。</p>`;}
 function exam(c){const d=(c.documents||[]).find(x=>x.id==='exam-guide.md');if(!d)return `<h2>考试范围与要求</h2><div class="rv-empty"><h3>详细考试依据待同步</h3><p>${esc(c.scope||'本课程范围尚未确认。')}</p><p>暂不能把完整知识路线视作教师确定的考试清单。</p></div>`;docId=d.id;return `<p class="rv-note">考什么、哪些不考、能带什么；待确认项单独列出。<a href="${esc(d.url)}" target="_blank" rel="noopener">查看来源与原文 ↗</a></p><div class="rv-reader rv-exam-reader"><nav id="rv-outline" aria-label="考试范围大纲"></nav><article id="rv-document"></article></div>`;}
 function reader(c){const docs=c.documents.filter(d=>!filter||d.text.toLowerCase().includes(filter.toLowerCase()));const d=docs.find(x=>x.id===docId)||docs.find(x=>x.id==='last-class-review.md')||docs[0];if(d)docId=d.id;return `<div class="rv-section-head"><h2>分节复盘</h2><label>查找知识点 <input id="rv-find" type="search" value="${esc(filter)}" placeholder="概念、题型、原问题…"></label></div><div class="rv-doc-tabs">${docs.map(x=>`<button data-rv-doc="${esc(x.id)}" class="${d?.id===x.id?'selected':''}">${esc(x.title)}</button>`).join('')}</div>${d?`<p class="rv-note">${esc(d.title)} · <a href="${esc(d.url)}" target="_blank" rel="noopener">打开原文 ↗</a></p><div class="rv-reader"><nav id="rv-outline" aria-label="复习内容大纲"></nav><article id="rv-document"></article></div>`:'<p>当前文档未找到匹配内容。</p>'}`;}
-function course(c){return `<button class="rv-back" id="rv-back">← 总复习进度</button><header class="rv-heading"><div><span class="rv-kicker">${esc(c.course)} · ${esc(c.exam)} · 香港时间</span><h1>${esc(c.title)}</h1></div>${c.thread_id?`<a class="rv-chat" href="codex://threads/${esc(c.thread_id)}">进入复习会话 ↗</a>`:''}</header><div class="rv-current"${mode==='exam'?' hidden':''}><b>考试范围摘要</b><p>${esc(c.scope)}</p></div><nav class="rv-tabs" aria-label="复习栏目">${[['exam','考试范围与要求'],['route','知识路线'],['reader','分节复盘'],['sessions','问答记录'],['mistakes','错题复测'],['sources','资料与缺口']].map(([id,t])=>`<button data-rv-mode="${id}" class="${mode===id?'selected':''}">${t}</button>`).join('')}</nav><div class="rv-body">${mode==='exam'?exam(c):mode==='reader'?reader(c):mode==='sessions'||mode==='mistakes'?events(c,mode):mode==='sources'?sources(c):route(c)}</div><p class="rv-note">学习记录更新：${esc(c.progress_updated_at)} · 本页只读，不替代本人作答。${c.issues.map(esc).join('；')}</p>`;}
+function mapDocument(c){return c.documents.find(d=>d.id==='conversation-review/knowledge-map.md');}
+function mapReader(c){
+ const d=mapDocument(c);
+ if(!d)return '<p>知识关系总图尚未同步。</p>';
+ docId=d.id;
+ return '<div class="rv-reader"><nav id="rv-outline" aria-label="知识关系总图大纲"></nav><article id="rv-document"></article></div>';
+}
+function course(c){
+ const tabs=[['exam','考试范围与要求'],['route','知识路线'],['reader','分节复盘'],['sessions','问答记录'],['mistakes','错题复测'],['sources','资料与缺口']];
+ if(mapDocument(c))tabs.splice(1,0,['map','知识关系总图']);
+ const body=mode==='exam'?exam(c):mode==='map'?mapReader(c):mode==='reader'?reader(c):mode==='sessions'||mode==='mistakes'?events(c,mode):mode==='sources'?sources(c):route(c);
+ return `<button class="rv-back" id="rv-back">← 总复习进度</button><header class="rv-heading"><div><span class="rv-kicker">${esc(c.course)} · ${esc(c.exam)} · 香港时间</span><h1>${esc(c.title)}</h1></div>${c.thread_id?`<a class="rv-chat" href="codex://threads/${esc(c.thread_id)}">进入复习会话 ↗</a>`:''}</header><div class="rv-current"${mode==='exam'||mode==='map'?' hidden':''}><b>考试范围摘要</b><p>${esc(c.scope)}</p></div><nav class="rv-tabs" aria-label="复习栏目">${tabs.map(([id,t])=>`<button data-rv-mode="${id}" class="${mode===id?'selected':''}">${t}</button>`).join('')}</nav><div class="rv-body">${body}</div><p class="rv-note">学习记录更新：${esc(c.progress_updated_at)} · 本页只读，不替代本人作答。${c.issues.map(esc).join('；')}</p>`;
+}
 function renderDoc(c){const d=c.documents.find(x=>x.id===docId),el=document.getElementById('rv-document');if(!d||!el)return;let text=d.text;if(mode==='exam'){const start=text.indexOf('## 考试范围与要求一览');if(start>=0)text=text.slice(start);}text=text.replace(/!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,src,caption)=>'!['+(caption||'课件原图')+'](https://raw.githubusercontent.com/CercaTrovato/cityu-ai-course-notes/main/'+src+')').replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,'').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'$2').replace(/\[\[([^\]]+)\]\]/g,'$1');const maths=[];text=text.replace(/\$\$([\s\S]+?)\$\$|\$([^\n$]+)\$/g,(_,block,inline)=>{const id=maths.length;maths.push(katex.renderToString(block||inline,{output:'mathml',displayMode:!!block,throwOnError:false,trust:false}));return 'RVMATHPLACEHOLDER'+id+'TOKEN';});let html=marked.parse(text);html=html.replace(/RVMATHPLACEHOLDER(\d+)TOKEN/g,(_,id)=>maths[Number(id)]);el.innerHTML=DOMPurify.sanitize(html);
  const outline=document.getElementById('rv-outline');el.querySelectorAll('h1,h2,h3').forEach((h,i)=>{h.id='rv-section-'+i;const a=document.createElement('a');a.textContent=h.textContent;a.href='#'+h.id;a.className=h.tagName.toLowerCase();outline.append(a);});
  el.querySelectorAll('a').forEach(a=>{const href=a.getAttribute('href');if(href?.startsWith('#'))return;try{const url=new URL(href,d.url);if(!['https:','http:'].includes(url.protocol)){a.removeAttribute('href');return;}a.href=url.href;a.target='_blank';a.rel='noopener';}catch{a.removeAttribute('href');}});
@@ -27,5 +39,21 @@ function renderDoc(c){const d=c.documents.find(x=>x.id===docId),el=document.getE
  if(filter){const needle=filter.toLowerCase();const match=[...el.querySelectorAll('p,li,td,h2,h3,h4')].find(n=>n.textContent.toLowerCase().includes(needle));if(match){match.classList.add('rv-match');match.scrollIntoView({block:'center'});}}
 }
 function openMap(){mode='reader';docId='learning-map.md';filter='';paint();}
-function paint(){const host=document.getElementById('review-root');if(!host)return;const c=courses().find(x=>x.course===chosen);host.innerHTML=c?course(c):overview();host.querySelectorAll('[data-rv-course]').forEach(b=>b.onclick=()=>{chosen=b.dataset.rvCourse;mode='exam';filter='';paint();window.scrollTo({top:0});});host.querySelectorAll('[data-rv-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.rvMode;paint();});host.querySelectorAll('[data-rv-doc]').forEach(b=>b.onclick=()=>{docId=b.dataset.rvDoc;paint();});host.querySelectorAll('[data-rv-map]').forEach(b=>b.onclick=openMap);const back=host.querySelector('#rv-back');if(back)back.onclick=()=>{chosen=null;paint();};const find=host.querySelector('#rv-find');if(find)find.onchange=()=>{filter=find.value;paint();};if(c&&(mode==='reader'||mode==='exam'))renderDoc(c);}
-window.ReviewBoard={mount(host,data){const sig=JSON.stringify(data.filter(r=>r.review).map(r=>r.review));if(sig===renderSignature&&host.childElementCount)return;renderSignature=sig;records=data;if(!courses().some(c=>c.course===chosen))chosen=null;paint();},learned};
+function paint(){const host=document.getElementById('review-root');if(!host)return;const c=courses().find(x=>x.course===chosen);host.innerHTML=c?course(c):overview();host.querySelectorAll('[data-rv-course]').forEach(b=>b.onclick=()=>{chosen=b.dataset.rvCourse;mode='exam';filter='';paint();window.scrollTo({top:0});});host.querySelectorAll('[data-rv-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.rvMode;paint();});host.querySelectorAll('[data-rv-doc]').forEach(b=>b.onclick=()=>{docId=b.dataset.rvDoc;paint();});host.querySelectorAll('[data-rv-map]').forEach(b=>b.onclick=openMap);const back=host.querySelector('#rv-back');if(back)back.onclick=()=>{chosen=null;paint();};const find=host.querySelector('#rv-find');if(find)find.onchange=()=>{filter=find.value;paint();};if(c&&(mode==='reader'||mode==='exam'||mode==='map'))renderDoc(c);}
+function openLinkedMap(courseCode){
+ const c=courses().find(x=>x.course===courseCode);
+ if(!c||!mapDocument(c))return;
+ chosen=c.course;
+ mode='map';
+ filter='';
+}
+window.ReviewBoard={mount(host,data){
+ const sig=JSON.stringify(data.filter(r=>r.review).map(r=>r.review));
+ if(sig===renderSignature&&host.childElementCount)return;
+ const firstRender=!renderSignature;
+ renderSignature=sig;
+ records=data;
+ if(!courses().some(c=>c.course===chosen))chosen=null;
+ if(firstRender&&window.location?.search)openLinkedMap(new URLSearchParams(window.location.search).get('map'));
+ paint();
+},learned};
