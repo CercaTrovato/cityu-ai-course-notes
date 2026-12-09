@@ -2,10 +2,14 @@ import {createClient} from '@supabase/supabase-js';
 import {createHash} from 'node:crypto';
 import {HttpError,githubIdentity,githubUsername,requireCourse,requireOwner,checkPublishToken,validateAsset,validateSnapshot,COURSES} from './policy.mjs';
 
+import {parseTermStudyWrite,readTermStudyCursor} from './term-study.mjs';
+
 export function configuration(){return {url:process.env.SUPABASE_URL,key:process.env.SUPABASE_ANON_KEY,service:process.env.SUPABASE_SERVICE_ROLE_KEY,origin:process.env.APP_ORIGIN,publishHash:process.env.PUBLISH_TOKEN_SHA256};}
 export function storeFor(config){
  const db=createClient(config.url,config.service,{auth:{persistSession:false,autoRefreshToken:false}});
  return {async call(op,payload){const {data,error}=await db.rpc('board_call',{op,payload});if(error){const message=String(error.message);if(/COURSE_LOCKED/.test(message))throw new HttpError(403,'课程已固定绑定或访问已停用；改绑请联系总监督。');if(/NOT_INVITED/.test(message))throw new HttpError(409,'选课状态刚发生变化，请刷新查看已绑定课程或重新选择。');if(/VERSION_CONFLICT|FILES_INCOMPLETE|IMMUTABLE_RELEASE/.test(message))throw new HttpError(409,'版本冲突或附件尚未全部验证，线上旧版本不变。');throw new HttpError(500,'云端数据操作失败，请查看管理员诊断。');}return data;},
+ async termStudyRead(userId,before){const {data,error}=await db.rpc('term_practice_read',{p_user:userId,p_before:before});if(error)throw new HttpError(503,'暂时无法读取术语练习。');return data;},
+ async termStudyWrite(userId,{checkpoints,attempts}){const {error}=await db.rpc('term_practice_save',{p_user:userId,p_checkpoints:checkpoints,p_attempts:attempts});if(error)throw new HttpError(503,'暂时无法保存术语练习。');},
  async user(jwt){const {data,error}=await db.auth.getUser(jwt);if(error||!data.user)throw new HttpError(401,'登录已失效，请重新登录。');return data.user;},
  async uploadUrl(path){const {data,error}=await db.storage.from('board-files').createSignedUploadUrl(path,{upsert:false});if(error)throw new HttpError(500,'无法创建附件上传通道。');return data;},
  async bytes(path){const {data,error}=await db.storage.from('board-files').download(path);if(error)throw new HttpError(409,'附件尚未上传。');return Buffer.from(await data.arrayBuffer());}};
@@ -27,9 +31,19 @@ export function createHandler(config=configuration(),providedStore){
     else {let raw=req.body?Buffer.from(req.body):Buffer.alloc(0);if(!req.body)for await(const chunk of req){raw=Buffer.concat([raw,chunk]);if(raw.length>2000000)throw new HttpError(413,'请求过大。');}try{body=raw.length?JSON.parse(raw):{};}catch{throw new HttpError(400,'请求不是有效 JSON。');}}
    }
    if(!body||typeof body!=='object'||Array.isArray(body))throw new HttpError(400,'请求必须是 JSON 对象。');
-   let identity,gid,login,publisher=false;
+   let identity,gid,login,userId,publisher=false;
    if(path.startsWith('publish/')&&checkPublishToken(req.headers['x-board-publish-token'],config.publishHash)){publisher=true;gid='local-publisher';}
-   else{const token=(req.headers.authorization||'').replace(/^Bearer /,'');if(!token)throw new HttpError(401,'请先使用 GitHub 登录。');const user=await store.user(token);gid=githubIdentity(user);login=githubUsername(user,gid);identity=await store.call('identity',{github_id:gid});}
+   else{const token=(req.headers.authorization||'').replace(/^Bearer /,'');if(!token)throw new HttpError(401,'请先使用 GitHub 登录。');const user=await store.user(token);gid=githubIdentity(user);login=githubUsername(user,gid);userId=user.id;if(path!=='term-study')identity=await store.call('identity',{github_id:gid});}
+   if(path==='term-study'){
+    if(!userId)throw new HttpError(401,'请先使用 GitHub 登录。');
+    if(req.method==='GET')return send(200,await store.termStudyRead(userId,readTermStudyCursor(url)));
+    if(req.method==='POST'){
+     await store.termStudyWrite(userId,parseTermStudyWrite(body));
+     return send(200,{saved:true});
+    }
+    res.setHeader('Allow','GET, POST');
+    throw new HttpError(405,'此操作不可用。');
+   }
    if(path==='me'&&req.method==='GET'){
     const visible=identity.owner||!identity.membership?identity.courses:!identity.membership.disabled?identity.courses.filter(c=>c.id===identity.membership.course_id):[];
     return send(200,{githubId:gid,githubLogin:login,owner:identity.owner,membership:identity.membership,canSelectCourse:!identity.owner&&!identity.membership,courses:visible.filter(c=>COURSES.includes(c.id)).map(c=>({id:c.id,title:c.title}))});

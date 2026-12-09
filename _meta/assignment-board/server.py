@@ -220,6 +220,10 @@ class Handler(BaseHTTPRequestHandler):
             data, kind = (ROOT / c['report_path']).read_bytes(), 'text/plain; charset=utf-8'
         elif route in ('/', '/index.html'):
             data, kind = (APP / 'index.html').read_bytes(), 'text/html; charset=utf-8'
+        elif route in ('/term-study.css', '/term-study.mjs', '/term-study-data.mjs',
+                         '/term-study-model.mjs', '/term-study-storage.mjs'):
+            data = (APP / 'online-source' / 'src' / route.lstrip('/')).read_bytes()
+            kind = 'text/css; charset=utf-8' if route.endswith('.css') else 'text/javascript; charset=utf-8'
         elif route in ('/review.js', '/review.css'):
             data = (APP / route.lstrip('/')).read_bytes()
             kind = 'text/javascript; charset=utf-8' if route.endswith('.js') else 'text/css; charset=utf-8'

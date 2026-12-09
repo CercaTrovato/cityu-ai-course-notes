@@ -12,7 +12,15 @@ const thinkingVersions=new Map();
 const $=id=>document.getElementById(id);
 const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=content;return el;};
 function screen(message){thinkingVersions.clear();$('workspace').hidden=true;$('auth-screen').hidden=false;$('auth-message').textContent=message;$('file-panel').hidden=true;clearViewer();$('detail').close();$('detail-content').replaceChildren();$('admin').close();$('admin-content').replaceChildren();}
-async function api(path,body){const {data}=await auth.auth.getSession();session=data.session;if(!session){cached=null;release=null;me=null;window.resetBoard?.();screen('登录已失效，请重新登录。');$('login').hidden=false;throw Object.assign(Error('请重新登录'),{status:401});}const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});const result=await r.json();if(!r.ok){if(r.status===401||r.status===403){cached=null;release=null;window.resetBoard?.();screen(result.error);if(r.status===401){me=null;$('login').hidden=false;}$('auth-options').replaceChildren();if(r.status===403)$('auth-options').append(text('p','刷新页面可读取当前课程；改绑或恢复访问请联系总监督。'));}throw Object.assign(Error(result.error||'请求失败'),{status:r.status});}return result;}
+async function api(path,body,expectedUserId){const {data}=await auth.auth.getSession();session=data.session;if(!session){cached=null;release=null;me=null;window.resetBoard?.();screen('登录已失效，请重新登录。');$('login').hidden=false;throw Object.assign(Error('请重新登录'),{status:401});}if(expectedUserId&&expectedUserId!==session.user.id)throw Error('练习账号已切换。');const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});const result=await r.json();if(!r.ok){if(r.status===401||r.status===403){cached=null;release=null;window.resetBoard?.();screen(result.error);if(r.status===401){me=null;$('login').hidden=false;}$('auth-options').replaceChildren();if(r.status===403)$('auth-options').append(text('p','刷新页面可读取当前课程；改绑或恢复访问请联系总监督。'));}throw Object.assign(Error(result.error||'请求失败'),{status:r.status});}return result;}
+function termStudy(){
+ const owner=session?.user?.id;
+ async function current(path,body){
+  if(!owner||!me)throw Error('请重新进入术语检查。');
+  return api(path,body,owner);
+ }
+ return {kind:'account',read:(before)=>current('term-study'+(before?'?before='+encodeURIComponent(before):'')),save:(batch)=>current('term-study',batch)};
+}
 function clearViewer(){for(const u of objectUrls)URL.revokeObjectURL(u);objectUrls=[];$('file-body').replaceChildren();}
 async function download(id,version=release){const a=await api('asset?release='+version.id+'&asset='+id);const {data}=await auth.auth.getSession();const r=await fetch(a.authenticatedUrl,{headers:{Authorization:'Bearer '+data.session.access_token,apikey:config.anonKey},cache:'no-store'});if(!r.ok)throw Error('文件权限已变更或文件不可用。');return {a,blob:await r.blob()};}
 async function preview(id){
@@ -107,7 +115,7 @@ const thinking=createThinkingBridge({
   return {title:source.title,html,rows,kind,sha256:a.sha256,changed:source.changed,path:'本课程共享资料 · '+entry.name};
  }
 });
-window.onlineBridge={snapshots,previewSource,thinking,invalidate:()=>{cached=null;thinkingVersions.clear();}};
+window.onlineBridge={snapshots,previewSource,thinking,termStudy,invalidate:()=>{cached=null;thinkingVersions.clear();}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-asset]');if(b){e.preventDefault();previewSource(b.dataset.asset,b.dataset.assignment);}});
 $('file-close').onclick=()=>{$('file-panel').hidden=true;clearViewer();};$('file-expand').onclick=()=>$('file-panel').classList.toggle('fullscreen');$('admin-close').onclick=()=>$('admin').close();
 initialize().catch(e=>screen(e.message));
