@@ -64,6 +64,9 @@
   #cityu-term-study .ts-sidebar label { display: block; padding-bottom: 6px; font-weight: 650; font-size: 13px; }
   #cityu-term-study .ts-sidebar input { min-height: 36px; }
   #cityu-term-study .ts-nodes { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 3px; }
+  #cityu-term-study .ts-nodes details { border-bottom: 1px solid var(--ts-line); }
+  #cityu-term-study .ts-nodes summary { padding: 8px 2px; font-weight: 620; font-size: 13px; cursor: pointer; }
+  #cityu-term-study .ts-nodes details ol { list-style: none; padding: 0 0 6px 5px; }
   #cityu-term-study .ts-node {
     width: 100%;
     display: grid;
@@ -82,7 +85,22 @@
   #cityu-term-study .ts-ordinal, #cityu-term-study .ts-count { font-variant-numeric: tabular-nums; }
   #cityu-term-study .ts-mobile { display: none; }
   #cityu-term-study .ts-main { padding: clamp(12px, 3vw, 26px); min-width: 0; }
-  #cityu-term-study .ts-work { max-width: 680px; margin-inline: auto; display: grid; gap: 12px; }
+  #cityu-term-study .ts-work { max-width: 900px; margin-inline: auto; display: grid; gap: 12px; container-type: inline-size; }
+  #cityu-term-study .ts-activity { display: grid; gap: 14px; align-items: start; }
+  #cityu-term-study .ts-gloss {
+    display: grid;
+    gap: 10px;
+    padding: clamp(14px, 2vw, 22px);
+    background: color-mix(in srgb, var(--ts-tint) 28%, var(--ts-card));
+    border: 1px solid var(--ts-line);
+    border-radius: 14px;
+  }
+  #cityu-term-study .ts-gloss h3 { color: var(--ts-brand); font-size: 14px; }
+  #cityu-term-study .ts-gloss-cn { font-size: 15px; }
+  #cityu-term-study .ts-gloss-en { color: var(--ts-muted); font-size: 14px; }
+  @container (min-width: 610px) {
+    #cityu-term-study .ts-activity-with-gloss { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  }
   #cityu-term-study .ts-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px 16px; }
   #cityu-term-study h2 { font-size: clamp(20px, 3vw, 26px); font-weight: 690; letter-spacing: -.02em; }
   #cityu-term-study .ts-mode button { font-size: 13px; min-height: 36px; }

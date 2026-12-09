@@ -24,8 +24,10 @@ await build({entryPoints:['src/review.mjs'],bundle:true,format:'iife',target:'es
 const reviewStyles=await Promise.all(['src/review.css','src/map-viewer.css'].map(file=>fs.readFile(file,'utf8')));
 await fs.writeFile('dist/assets/review.css',reviewStyles.join('\n'));
 await fs.copyFile('src/index.html','dist/index.html');
-for (const file of ['term-study.mjs','term-study-data.mjs','term-study-model.mjs','term-study-storage.mjs','term-study.css']) {
+for (const file of ['term-study.mjs','term-study-data.mjs','term-study-catalog.mjs','term-study-model.mjs','term-study-storage.mjs','term-study.css']) {
  await fs.copyFile(`src/${file}`,`dist/assets/${file}`);
 }
-
 console.log('Built browser app without course data or credentials.');
+
+await build({entryPoints:['src/publish-client.mjs'],bundle:true,format:'esm',target:'es2022',outfile:'dist/assets/publish.js',minify:true});
+await fs.copyFile('src/publish.html','dist/assets/publish.html');

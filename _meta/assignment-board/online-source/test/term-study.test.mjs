@@ -6,7 +6,7 @@ import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 import {createHandler} from '../server/app.mjs';
 import {parseTermStudyWrite} from '../server/term-study.mjs';
-import {topics} from '../src/term-study-data.mjs';
+import {courses, topics, wordExplanation} from '../src/term-study-data.mjs';
 import {scoreSpelling} from '../src/term-study-model.mjs';
 import {termSync} from '../src/term-study-storage.mjs';
 
@@ -21,6 +21,37 @@ test('approved spelling variants and the two reported typographical errors', () 
   assert.match(scoreSpelling('Data minimimzation', gdpr.words[0], gdpr).note, /多写了 「m」/);
   assert.match(scoreSpelling('equal oppotunity', fairness.words[0], fairness).note, /漏写了 「r」/);
   assert.equal(scoreSpelling('Demographic parity', fairness.words[0], fairness).label, '术语混淆');
+});
+
+test('IS5113 decks span the nine slide modules without remapping published answer indices', () => {
+  const legacy = {
+    foundations:['Turing Test','Consciousness','Mind','Ethical egoism','Cultural relativism','Divine command theory'],
+    theory:['Deontology','Utilitarianism','Virtue ethics','Veil of ignorance','Categorical imperative','Act utilitarianism','Rule utilitarianism','Social contract theory'],
+    fairness:['Equal opportunity','Demographic parity','Calibration','Procedural fairness','Interactional fairness'],
+    explanations:['Explainable AI','Feature importance','Transparency dilemma','Transparency paradox'],
+    accountability:['Accountability','Responsibility','Liability','Human-in-the-loop'],
+    gdpr:['Data minimisation','Purpose limitation','Storage limitation','Integrity and confidentiality','Lawfulness, fairness and transparency','Accuracy','Accountability'],
+    reliability:['Hallucination','Retrieval-augmented generation','Misinformation','Disinformation']
+  };
+  for (const [id, words] of Object.entries(legacy)) {
+    assert.deepEqual(topics[id].words.map(([, en]) => en), words);
+  }
+  assert.deepEqual([...new Set(courses.IS5113.map(([, , , , module]) => module))],[1,2,3,4,5,6,7,8,9]);
+  assert.equal(topics['eu-act'].words.some(([, en]) => en==='Conformity assessment'),true);
+  assert.equal(topics.copyright.words.some(([, en]) => en==='Fair use'),true);
+  assert.equal(topics['alignment-control'].words.some(([, en]) => en==='Corrigibility'),true);
+});
+
+test('every term in both courses has a concise bilingual explanation', () => {
+  for (const topic of Object.values(topics)) {
+    for (const [index, word] of topic.words.entries()) {
+      const definition = wordExplanation(topic,index);
+      assert.match(definition[0], /[\u3400-\u9fff]/u, `${topic.id}: ${word[1]}`);
+      assert.match(definition[1], /[A-Za-z]/, `${topic.id}: ${word[1]}`);
+      assert.ok(definition[0].length<=85 && definition[1].split(/\s+/).length<=32, `${topic.id}: ${word[1]}`);
+      if (topic.course==='IS5113') assert.match(definition[2], /^M0[1-9] p\.\d+/, `${topic.id}: ${word[1]}`);
+    }
+  }
 });
 
 test('checkpoint and attempt validation reject unsupported courses and malformed progress', () => {

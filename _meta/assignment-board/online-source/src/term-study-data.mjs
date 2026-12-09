@@ -1,4 +1,6 @@
-export const courses = {
+import {slideDecks, ac6761Glossary} from './term-study-catalog.mjs';
+
+const legacyCourses = {
     AC6761: [
       ['assumptions', '会计假设与交易', 'U01–U02 · W1', [
         ['会计分期假设', 'Time Period Assumption'], ['货币计量假设', 'Monetary Unit Assumption'],
@@ -52,7 +54,37 @@ export const courses = {
     ]
   };
 
-  export const topics = Object.fromEntries(Object.entries(courses).flatMap(([course, rows]) =>
-    rows.map(([id, title, reference, words], order) => [id, { id, course, title, reference, words, order }])));
+// Published rounds and attempts use the topic ID and the word's original index.
+// Keep those decks intact. Courseware additions are separate, short study groups.
+const originalModule = {foundations:1, theory:2, fairness:3, explanations:4, accountability:5, gdpr:6, reliability:8};
+const originalOrder = Object.fromEntries(legacyCourses.IS5113.map(([id], index) => [id, index]));
+const originalEnglish = new Set(legacyCourses.IS5113.flatMap(([, , , words]) => words.map(([, en]) => en.toLowerCase())));
+const coveredEnglish = new Map();
+for (const [, , , words] of slideDecks) {
+  for (const [, en, , zh, english, source] of words) {
+    if (!coveredEnglish.has(en.toLowerCase())) coveredEnglish.set(en.toLowerCase(), [zh, english, source]);
+  }
+}
+export const moduleTitles = ['导论与伦理', '道德理论', '公平与偏见', 'AI 透明', 'AI 问责', '隐私与安全', '营销与招聘', '生成式 AI 与知识产权', 'AI 新兴挑战'];
+const label = (module) => `M${String(module).padStart(2, '0')}`;
+const completeIS5113 = moduleTitles.flatMap((_, index) => {
+  const module = index + 1;
+  const original = legacyCourses.IS5113.filter(([id]) => originalModule[id] === module)
+    .map(([id, title, reference, words]) => [id, title, `${label(module)} · ${reference}`, words, module]);
+  const additions = slideDecks.filter(([m]) => m === module).map(([, id, title, words]) => [
+    id, title, label(module), words.filter(([, en]) => !originalEnglish.has(en.toLowerCase())), module
+  ]).filter(([, , , words]) => words.length);
+  return [...original, ...additions];
+});
+export const courses = {AC6761:legacyCourses.AC6761, IS5113:completeIS5113};
+export const topics = Object.fromEntries(Object.entries(courses).flatMap(([course, rows]) =>
+  rows.map(([id, title, reference, words, module], order) => [id, {
+    id, course, title, reference, words, module, order, questionOrder:originalOrder[id] ?? order
+  }])));
+
+export function wordExplanation(topic, wordIndex) {
+  const [, en, , zh, english, source] = topic.words[wordIndex];
+  return zh ? [zh, english, source] : topic.course === 'IS5113' ? coveredEnglish.get(en.toLowerCase()) : ac6761Glossary[en.toLowerCase()];
+}
 export const phaseLabels = { look:'看词', enCn:'英 → 中', cnEn:'中 → 英', spell:'拼写' };
 export const modes = { full:['look', 'enCn', 'cnEn', 'spell'], simple:['enCn', 'cnEn'] };

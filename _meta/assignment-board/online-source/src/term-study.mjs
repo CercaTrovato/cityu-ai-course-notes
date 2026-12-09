@@ -1,4 +1,4 @@
-import {courses, topics, phaseLabels, modes} from './term-study-data.mjs';
+import {courses, topics, moduleTitles, phaseLabels, modes, wordExplanation} from './term-study-data.mjs';
 import {scoreSpelling} from './term-study-model.mjs';
 import {browserTermStorage, checkpointEntries, restoreCheckpoints, termSync} from './term-study-storage.mjs';
 
@@ -25,7 +25,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
         <button type="button" data-view="mistakes">错词复习 <span data-count>0</span></button>
       </div>
       <label for="ts-search">复习顺序</label>
-      <input id="ts-search" type="search" placeholder="查找节点" aria-label="查找节点">
+      <input id="ts-search" type="search" placeholder="查节点或术语" aria-label="查找节点或术语">
       <ol class="ts-nodes" data-nodes></ol>
     </nav>
     <div class="ts-main" data-workspace></div>
@@ -42,6 +42,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   const search = root.querySelector('#ts-search');
   const mobile = root.querySelector('[data-action="menu"]');
   const shell = root.querySelector('.ts-layout');
+  const expandedModules = new Set();
   const previous = new Map();
   const sync = termSync(adapter, (status) => {
     root.querySelector('[data-sync]').textContent = status === 'saving' ? '保存中…' : status === 'error' ? '还有记录待保存' :
@@ -91,9 +92,9 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
 
   function optionsFor(q) {
     const indexes = q.topic.words.map((_, index) => index).filter((index) => index !== q.word);
-    const start = (q.index + q.topic.order + Number(q.phase === 'cnEn')) % indexes.length;
+    const start = (q.index + q.topic.questionOrder + Number(q.phase === 'cnEn')) % indexes.length;
     const others = [...indexes.slice(start),...indexes.slice(0,start)].slice(0,3);
-    const position = (q.index * 3 + q.topic.order + Number(q.phase === 'cnEn') * 2) % (others.length + 1);
+    const position = (q.index * 3 + q.topic.questionOrder + Number(q.phase === 'cnEn') * 2) % (others.length + 1);
     others.splice(position, 0, q.word);
     return others;
   }
@@ -122,14 +123,24 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const term = search.value.trim().toLowerCase();
     const current = currentTopic().id;
     const visible = courses[state.course].map(([id]) => topics[id]).filter((topic) =>
-      `${topic.title} ${topic.reference} ${topic.order + 1}`.toLowerCase().includes(term));
-    nodes.innerHTML = visible.map((topic) => {
+      `${topic.title} ${topic.reference} ${topic.order + 1} ${topic.words.map(([zh, en]) => `${zh} ${en}`).join(' ')}`.toLowerCase().includes(term));
+    const topicRow = (topic) => {
       const complete = Object.entries(state.rounds).some(([key, round]) => key.startsWith(`${topic.id}/`) && round.done);
       return `<li><button class="ts-node" type="button" data-topic="${topic.id}" ${topic.id === current && view === 'study' ? 'aria-current="step"' : ''}>
         <span class="ts-ordinal">${String(topic.order + 1).padStart(2, '0')}</span>
         <span>${topic.title}</span><span class="ts-count">${complete ? '已练' : topic.words.length + ' 词'}</span>
       </button></li>`;
-    }).join('') || '<li class="ts-muted">没有匹配的节点</li>';
+    };
+    const groups = state.course === 'IS5113' ? moduleTitles.map((title, index) => {
+      const module = index + 1;
+      const topicsInModule = visible.filter((topic) => topic.module === module);
+      if (!topicsInModule.length) return '';
+      const opened = term || currentTopic().module === module || expandedModules.has(module);
+      return `<li><details data-module="${module}" ${opened ? 'open' : ''}>
+        <summary><span class="ts-ordinal">M${String(module).padStart(2,'0')}</span> ${title}</summary>
+        <ol>${topicsInModule.map(topicRow).join('')}</ol></details></li>`;
+    }).join('') : visible.map(topicRow).join('');
+    nodes.innerHTML = groups || '<li class="ts-muted">没有匹配的节点或术语</li>';
   }
 
   function renderHeading() {
@@ -156,13 +167,13 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const next = `<button type="button" class="ts-primary" data-action="advance">${q.phase === 'look' ? last ? '开始英选中' : '下一张' : last && view === 'retry' ? '完成复习' : '继续'}</button>`;
     if (q.phase === 'look') {
       return `<article class="ts-card">${status}
-        <div class="ts-flash"><p class="ts-word" lang="en">${word[1]}</p><p class="ts-definition">${word[0]}</p></div>
+        <div class="ts-flash"><p class="ts-word" lang="en">${escape(word[1])}</p><p class="ts-definition">${escape(word[0])}</p></div>
         <div class="ts-row">${next}${q.index ? '<button type="button" data-action="back-card">上一张</button>' : ''}</div>
       </article>`;
     }
     if (q.phase === 'spell') {
       return `<article class="ts-card">${status}
-        <p class="ts-word">${word[0]}</p>
+        <p class="ts-word">${escape(word[0])}</p>
         <label class="ts-field">按中文提示拼写完整英文术语<input type="text" data-spell autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" ${result ? `readonly value="${escape(result.answer)}"` : 'required'}></label>
         ${readResult(q, word[1], result)}
         <div class="ts-row">${result ? next : '<button type="button" class="ts-primary" data-action="check">检查拼写</button><button type="button" data-action="reveal">看答案</button>'}</div>
@@ -171,10 +182,10 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const promptSide = q.phase === 'enCn' ? 1 : 0;
     const answerSide = 1 - promptSide;
     return `<article class="ts-card">${status}
-      <p class="ts-word" lang="${promptSide === 1 ? 'en' : 'zh-CN'}">${word[promptSide]}</p>
+      <p class="ts-word" lang="${promptSide === 1 ? 'en' : 'zh-CN'}">${escape(word[promptSide])}</p>
       <p>${promptSide === 1 ? '选出对应的中文' : '选出对应的英文'}</p>
       <div class="ts-options">${optionsFor(q).map((option, index) => `<button type="button" class="ts-option" data-choice="${option}" ${result ? 'disabled' : ''} ${result && option === q.word ? 'data-result="right"' : result && option === result.choice ? 'data-result="wrong"' : ''}>
-        <span class="ts-muted" aria-hidden="true">${index + 1}</span><span lang="${answerSide === 1 ? 'en' : 'zh-CN'}">${q.topic.words[option][answerSide]}</span>
+        <span class="ts-muted" aria-hidden="true">${index + 1}</span><span lang="${answerSide === 1 ? 'en' : 'zh-CN'}">${escape(q.topic.words[option][answerSide])}</span>
       </button>`).join('')}</div>
       ${readResult(q, word[answerSide], result)}${result ? `<div class="ts-row">${next}</div>` : ''}
     </article>`;
@@ -183,7 +194,15 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   function renderReview() {
     const q = currentQuestion();
     const title = view === 'retry' ? '<h2>错词复习</h2>' : renderHeading();
-    if (q) return `${title}${renderQuestion(q)}`;
+    if (q) {
+      const description = q.phase === 'look' || q.feedback ? wordExplanation(q.topic, q.word) : null;
+      const explanation = description ? `<aside class="ts-gloss" aria-label="中英解释">
+        <h3>中英解释</h3><p class="ts-gloss-cn" lang="zh-CN">${escape(description[0])}</p>
+        <p class="ts-gloss-en" lang="en">${escape(description[1])}</p>
+        ${description[2] ? `<span class="ts-muted">课件 ${escape(description[2])}</span>` : ''}
+      </aside>` : '';
+      return `${title}<div class="ts-activity${explanation ? ' ts-activity-with-gloss' : ''}">${renderQuestion(q)}${explanation}</div>`;
+    }
     const completed = view === 'retry' ? retry : activeRound();
     const next = courses[state.course][currentTopic().order + 1]?.[0];
     return `${title}<article class="ts-card">
@@ -292,6 +311,13 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   }
 
   search.addEventListener('input', renderNodes);
+  nodes.addEventListener('click', (event) => {
+    const group = event.target.closest('summary')?.parentElement;
+    if (!group?.matches('details[data-module]') || search.value.trim()) return;
+    const module = Number(group.dataset.module);
+    if (group.open) expandedModules.delete(module);
+    else expandedModules.add(module);
+  });
   root.addEventListener('keydown', (event) => {
     if (event.isComposing || event.keyCode === 229 || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.matches('[data-spell]') && event.key === 'Enter') {
