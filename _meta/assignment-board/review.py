@@ -59,6 +59,8 @@ def load(root, course):
             # Internal audit paths are not learning material in the shared view.
             text = re.sub(r'\[([^\]]+)\]\((?:\.\./)*evidence/task-[A-Za-z0-9_.-]+\)', r'\1（内部审查资料）', text)
         title = next((line[2:].strip() for line in text.splitlines() if line.startswith('# ')), file.stem)
+        if course == 'AC6761' and file.parent.name == 'chapters':
+            title = next((line[3:].strip() for line in text.splitlines() if line.startswith('## ')), title)
         rel = file.relative_to(root).as_posix()
         documents.append({'id':file.relative_to(base).as_posix(), 'title':title,
                           'text':text, 'sha256':digest(content), 'url':REPO+quote(rel, safe='/')})
