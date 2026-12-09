@@ -17,7 +17,7 @@ function evidence(r,ids){return ids.map(id=>{const s=r.sources.find(s=>s.id===id
 function stale(r){return r.management&&!r.management.fresh?`<div class="banner">课程有新进展，管理验收正在对齐。最新记录仍可阅读；上次已复核的简报日期为 ${esc(r.management.as_of)}，历史比例不作为当前结论。</div>`:'';}
 function summaryHeader(title,description,actions=''){return `<div class="topline"><div><div class="eyebrow">CITYU · 总监督工作台</div><h1>${esc(title)}</h1><p class="subtitle">${esc(description)}</p></div><div>${actions}<button class="quiet-button" id="manual-refresh">刷新数据</button></div></div>`;}
 function reviewMapLink(r){
- if(!r.review?.documents.some(d=>d.id==='conversation-review/knowledge-map.md'))return '';
+ if(!window.ReviewBoard?.hasKnowledgeMap(r.review))return '';
  return `<a class="quiet-button" href="?map=${encodeURIComponent(r.course)}#review">知识关系总图</a> `;
 }
 function navigation(){ $('courses').innerHTML=active().map(r=>`<button data-project="${r.id}" class="${project===r.id?'active':''}">${esc(r.course)}<span class="course-title">${esc(courseTitles[r.course]||r.title)}</span></button>`).join('');document.querySelectorAll('[data-global]').forEach(b=>b.classList.toggle('active',project==='all'&&view===b.dataset.global));}

@@ -1,6 +1,7 @@
 import {marked} from 'marked';
 import DOMPurify from 'dompurify';
 import katex from 'katex';
+import {mapViewerMarkup,mountMapViewer} from './map-viewer.mjs';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={not_started:'未登记学习',unknown:'尚未检测',explanation_seen:'已看讲解',solved_with_hint:'提示后会做',solved_with_hints:'提示后会做',independent_correct:'独立做对',independently_correct:'独立做对',solved_independently:'独立做对',retest_passed:'复测通过',in_progress:'正在学习',completed:'本轮已完成'};
@@ -19,10 +20,19 @@ function events(c,key){const values=c[key]||[];return `<h2>${key==='sessions'?'�
 function sources(c){return `<h2>资料已到哪里</h2><div class="rv-callout"><p>${esc(c.checks)}</p><small>核查日期 ${esc(c.verified_on)}</small></div><h3>已核资料</h3><ul>${c.found.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>待补与待确认</h3><ul>${c.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>学校往年卷</h3><p>${esc(c.library)}</p><p>${esc(c.exam_basis)}</p><h3>原件入口</h3><ul>${c.links.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)} ↗</a></li>`).join('')}<li><a href="${esc(c.source_url)}" target="_blank" rel="noopener">课程完整来源清单 ↗</a></li></ul><p class="rv-note">当前补源结论优先显示。框架全文中保留有日期的历史核查记录，不把当时缺件误当当前缺件。</p>`;}
 function exam(c){const d=(c.documents||[]).find(x=>x.id==='exam-guide.md');if(!d)return `<h2>考试范围与要求</h2><div class="rv-empty"><h3>详细考试依据待同步</h3><p>${esc(c.scope||'本课程范围尚未确认。')}</p><p>暂不能把完整知识路线视作教师确定的考试清单。</p></div>`;docId=d.id;return `<p class="rv-note">考什么、哪些不考、能带什么；待确认项单独列出。<a href="${esc(d.url)}" target="_blank" rel="noopener">查看来源与原文 ↗</a></p><div class="rv-reader rv-exam-reader"><nav id="rv-outline" aria-label="考试范围大纲"></nav><article id="rv-document"></article></div>`;}
 function reader(c){const docs=c.documents.filter(d=>!filter||d.text.toLowerCase().includes(filter.toLowerCase()));const d=docs.find(x=>x.id===docId)||docs.find(x=>x.id==='last-class-review.md')||docs[0];if(d)docId=d.id;return `<div class="rv-section-head"><h2>分节复盘</h2><label>查找知识点 <input id="rv-find" type="search" value="${esc(filter)}" placeholder="概念、题型、原问题…"></label></div><div class="rv-doc-tabs">${docs.map(x=>`<button data-rv-doc="${esc(x.id)}" class="${d?.id===x.id?'selected':''}">${esc(x.title)}</button>`).join('')}</div>${d?`<p class="rv-note">${esc(d.title)} · <a href="${esc(d.url)}" target="_blank" rel="noopener">打开原文 ↗</a></p><div class="rv-reader"><nav id="rv-outline" aria-label="复习内容大纲"></nav><article id="rv-document"></article></div>`:'<p>当前文档未找到匹配内容。</p>'}`;}
-function mapDocument(c){return c.documents.find(d=>d.id==='conversation-review/knowledge-map.md');}
+function mapDocument(c){
+ const id=c?.course==='IS5113'?'learning-map.md':'conversation-review/knowledge-map.md';
+ return c?.documents.find(d=>d.id===id);
+}
 function mapReader(c){
  const d=mapDocument(c);
  if(!d)return '<p>知识关系总图尚未同步。</p>';
+ if(c.course==='IS5113'){
+  const folder=new URL('appendices/',d.url.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/'));
+  const svg=esc(new URL('theory-overview-20261202.drawio.svg',folder).href);
+  const jpg=esc(new URL('theory-overview-20261202-ultra-hd.jpg',folder).href);
+  return `<div class="rv-section-head"><h2>IS5113 知识关系总图</h2><a href="${jpg}" target="_blank" rel="noopener">打开高清 JPG ↗</a></div>${mapViewerMarkup(`<img src="${svg}" alt="IS5113 知识关系总图" draggable="false">`)}`;
+ }
  docId=d.id;
  return '<div class="rv-reader"><nav id="rv-outline" aria-label="知识关系总图大纲"></nav><article id="rv-document"></article></div>';
 }
@@ -39,7 +49,7 @@ function renderDoc(c){const d=c.documents.find(x=>x.id===docId),el=document.getE
  if(filter){const needle=filter.toLowerCase();const match=[...el.querySelectorAll('p,li,td,h2,h3,h4')].find(n=>n.textContent.toLowerCase().includes(needle));if(match){match.classList.add('rv-match');match.scrollIntoView({block:'center'});}}
 }
 function openMap(){mode='reader';docId='learning-map.md';filter='';paint();}
-function paint(){const host=document.getElementById('review-root');if(!host)return;const c=courses().find(x=>x.course===chosen);host.innerHTML=c?course(c):overview();host.querySelectorAll('[data-rv-course]').forEach(b=>b.onclick=()=>{chosen=b.dataset.rvCourse;mode='exam';filter='';paint();window.scrollTo({top:0});});host.querySelectorAll('[data-rv-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.rvMode;paint();});host.querySelectorAll('[data-rv-doc]').forEach(b=>b.onclick=()=>{docId=b.dataset.rvDoc;paint();});host.querySelectorAll('[data-rv-map]').forEach(b=>b.onclick=openMap);const back=host.querySelector('#rv-back');if(back)back.onclick=()=>{chosen=null;paint();};const find=host.querySelector('#rv-find');if(find)find.onchange=()=>{filter=find.value;paint();};if(c&&(mode==='reader'||mode==='exam'||mode==='map'))renderDoc(c);}
+function paint(){const host=document.getElementById('review-root');if(!host)return;const c=courses().find(x=>x.course===chosen);host.innerHTML=c?course(c):overview();host.querySelectorAll('[data-rv-course]').forEach(b=>b.onclick=()=>{chosen=b.dataset.rvCourse;mode='exam';filter='';paint();window.scrollTo({top:0});});host.querySelectorAll('[data-rv-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.rvMode;paint();});host.querySelectorAll('[data-rv-doc]').forEach(b=>b.onclick=()=>{docId=b.dataset.rvDoc;paint();});host.querySelectorAll('[data-rv-map]').forEach(b=>b.onclick=openMap);const back=host.querySelector('#rv-back');if(back)back.onclick=()=>{chosen=null;paint();};const find=host.querySelector('#rv-find');if(find)find.onchange=()=>{filter=find.value;paint();};const map=host.querySelector('[data-map-viewer]');if(map)mountMapViewer(map,4704,3374);else if(c&&(mode==='reader'||mode==='exam'||mode==='map'))renderDoc(c);}
 function openLinkedMap(courseCode){
  const c=courses().find(x=>x.course===courseCode);
  if(!c||!mapDocument(c))return;
@@ -56,4 +66,4 @@ window.ReviewBoard={mount(host,data){
  if(!courses().some(c=>c.course===chosen))chosen=null;
  if(firstRender&&window.location?.search)openLinkedMap(new URLSearchParams(window.location.search).get('map'));
  paint();
-},learned};
+},hasKnowledgeMap:c=>Boolean(mapDocument(c)),learned};

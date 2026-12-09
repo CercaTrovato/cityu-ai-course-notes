@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../src/review.mjs',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'');
-const context=vm.createContext({window:{},document:{getElementById:()=>null}});vm.runInContext(source,context);
+const context=vm.createContext({window:{},document:{getElementById:()=>null},URL,mapViewerMarkup:diagram=>`<div data-map-viewer>${diagram}</div>`});vm.runInContext(source,context);
 test('knowledge route exposes its existing map without replacing unit evidence',()=>{
  context.fixture={documents:[{id:'learning-map.md'}],next:'已有学习停点',units:[]};
  assert.match(vm.runInContext('route(fixture)',context),/打开本课学习地图/);
@@ -35,4 +35,13 @@ test('a direct map link opens the full relation map for the requested course',()
  assert.equal(vm.runInContext('chosen',context),'AC6761');
  assert.equal(vm.runInContext('mode',context),'map');
  assert.equal(vm.runInContext('filter',context),'');
+});
+
+test('IS5113 uses the current vector diagram inside the map viewer',()=>{
+ context.ethicsMap={course:'IS5113',documents:[{id:'learning-map.md',url:'https://github.com/CercaTrovato/cityu-ai-course-notes/blob/main/IS5113_AI_Ethics_and_Regulations/review/final-2026/learning-map.md'}]};
+ assert.equal(vm.runInContext('window.ReviewBoard.hasKnowledgeMap(ethicsMap)',context),true);
+ const html=vm.runInContext('mapReader(ethicsMap)',context);
+ assert.match(html,/data-map-viewer/);
+ assert.match(html,/https:\/\/raw\.githubusercontent\.com\/.*\/appendices\/theory-overview-20261202\.drawio\.svg/);
+ assert.match(html,/IS5113 知识关系总图/);
 });

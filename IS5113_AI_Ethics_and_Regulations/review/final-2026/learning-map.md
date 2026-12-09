@@ -14,6 +14,8 @@ mastery_certification: false
 
 ## 持续知识总图：从原认可图展开
 
+[可缩放总图 HTML](appendices/knowledge-map.html) · [从线上期末复习看板打开](https://cityu-board-online.vercel.app/?map=IS5113#review)
+
 ![theory-overview-20261202.drawio](appendices/theory-overview-20261202.drawio.svg)
 
 [总图入口与分支说明](appendices/theory-overview-20261202.md) · [当前 draw.io 可编辑总图](appendices/theory-overview-20261202.drawio) · [同一主图的缩放查看器](appendices/exam-overview.canvas)
