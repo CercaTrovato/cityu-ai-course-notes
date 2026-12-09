@@ -1,0 +1,2124 @@
+{
+  "schema_version": 1,
+  "course": "AC6761",
+  "title": "AC6761 会话复习笔记与做题资料",
+  "updated_at": "2026-12-08",
+  "source_cutoff": "2026-12-08 主会话模拟第一部分讲评结束；第二部分已出未答，答案不纳入",
+  "build_status": "author_checked_independent_review_pending",
+  "mastery_assessed": false,
+  "chapters": [
+    {
+      "id": "01",
+      "title": "会计假设与两个约束",
+      "unit_ids": [
+        "U01"
+      ],
+      "source": "last-class-review.md §2.1；M01 会计与商业（背景入口）",
+      "sections": [
+        {
+          "id": "01-1",
+          "title": "四个假设：先确定记录的边界",
+          "explanation": "会计先要确定“替谁记、用什么量、记哪段时间、是否继续经营”。企业主体（Business Entity）将企业与老板个人分开；货币单位（Monetary Unit）用货币金额表达可计量交易；会计期间（Time Period）把持续经营划分为月、季、年等报告期间；持续经营（Going Concern）在适用时以企业继续经营、而非马上清算为编报前提。\n\n老板个人旅游不自动成为企业费用；员工忠诚度重要，也不表示可以凭空给它一个资产金额。持续经营是假设和编报基础，不是保证永不倒闭。最后课要求四个至少熟悉三个，四个都保留更便于辨析。",
+          "steps": "圈出争议 → 判断是主体、金额、期间还是经营前提 → 写假设名称 → 引用事实解释",
+          "template": "This concerns the 〔…〕 assumption because 〔…〕. It does not mean 〔…〕.",
+          "demo": "公司每月评价经营表现：Time Period，因为把持续经营切成月度报告期间。",
+          "trap": "只看到“员工”就判断主体；把忠诚度不入账解释成不重要；把持续经营当成经营保证。"
+        },
+        {
+          "id": "01-2",
+          "title": "Cost-benefit：信息的帮助是否值得成本",
+          "explanation": "成本效益约束（Cost-benefit Constraint）比较提供信息带来的决策帮助与收集、处理、报告信息的成本。题目如果只说每年花 20 万元，而没交代帮助有多大，不能直接判定值得或不值得。\n\n要补问：谁用它作什么决定？能否减少错误、节省资源或改变行动？这些增益能否合理支持额外成本？",
+          "steps": "找信息任务 → 找增量成本 → 找具体决策增益 → 比较后给条件结论",
+          "template": "The benefits of providing the information should justify its cost. We need evidence of 〔…〕.",
+          "demo": "增加详细内部分析需每年 20 万元：先比较它对经营决定的增益，而非看到成本高就否决。",
+          "trap": "把 Cost-benefit 写成只比较报表项目金额大小。"
+        },
+        {
+          "id": "01-3",
+          "title": "Materiality：金额、性质和具体影响一起看",
+          "explanation": "重要性（Materiality）关注遗漏或错报是否可能影响使用者的决定。金额大小是因素；项目的性质、相对基准和情境也影响判断。\n\n漏记费用只占营业收入很小比例，仍可能把盈利改成亏损。正确理由是“低收入占比不足以排除重要性”，不是“金额与重要性完全无关”。漏记也不自动等于故意造假：题目没有给出动机，就不能替它补上。",
+          "steps": "计算更正后的结果 → 选适当比较基准 → 解释如何影响使用者 → 保留金额与性质的边界",
+          "template": "The omission may be material because 〔…〕. Its small proportion of revenue alone does not establish immateriality.",
+          "demo": "原报利润 8 万元、漏记费用 12 万元：更正后为 −4 万元。收入占比虽低，却改变盈亏性质。",
+          "trap": "“金额小就不重要”“跟金额大小完全无关”“漏记一定造假”都是过度判断。"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "从已发生事项到两张报表",
+      "unit_ids": [
+        "U02",
+        "U04"
+      ],
+      "source": "last-class-review.md §2.1、§2.3；M01、M03",
+      "sections": [
+        {
+          "id": "02-1",
+          "title": "先认定事项发生，再考虑现金",
+          "explanation": "在本课简化识别题中，先检查事项是否已影响企业的资产、负债或权益，以及影响能否可靠计量。资产（Assets）是企业控制、预期带来未来好处的资源；负债（Liabilities）是企业已承担的义务；权益（Equity）是资产扣负债后的所有者剩余。\n\n已收设备、下月付款，会使设备与应付义务增加；不因没付款就延后确认整个事项。仅有开店计划和预算、尚无签约或履行，不等于已取得资产或承担题设义务。已确认的存货毁损也要记录，虽然没有收付款。本段是课堂判断方法，不替代现实具体准则的全部确认条件。",
+          "steps": "列企业得到、失去或承担什么 → 确认是否实际发生 → 检查金额依据 → 给需要/不需要及理由",
+          "template": "A record is required because 〔…〕 has already changed and the amount is measurable.",
+          "demo": "已收到 3 万元设备，付款在下月：设备增加，同时出现尚未支付的义务。",
+          "trap": "用“现金有没有动”替代“资源或义务是否已发生变化”。"
+        },
+        {
+          "id": "02-2",
+          "title": "资产负债表看时点，利润表看期间",
+          "explanation": "资产负债表（Balance Sheet / Statement of Financial Position）回答“截至某日，企业有什么、欠什么、所有者剩多少”，主要列资产、负债、权益。利润表（Income Statement）回答“一段期间赚了还是亏了”，主要列收入、费用及利润。\n\n英文 `as at / as of` 常指时点；`for the year/month ended` 常指期间。简化题无其他损益项目时，利润为收入减费用；不能把这个两项简化规则当作所有真实利润表项目都只有两行。",
+          "steps": "看日期是时点还是期间 → 分辨资源/义务或收入/费用 → 选表 → 若需要则计算",
+          "template": "These items belong in the 〔…〕 because they describe 〔…〕 at/on/over 〔…〕.",
+          "demo": "6 月收入 12 万、费用 9 万：Income Statement，利润 3 万。6 月末现金、存货、设备：Balance Sheet 的资产。",
+          "trap": "看到“截至 6 月 30 日”就忽略句中还可能写“截至该日的一个月”。"
+        },
+        {
+          "id": "02-3",
+          "title": "利润和现金为什么不相等",
+          "explanation": "利润是期间经营成果，现金余额是时点持有的资源，二者对象和时间都不同。银行借款到账会增加现金和负债，不自动增加收入；赊销可能已经形成收入而现金尚未收到。\n\n因此“不相等”不是差错证据。若要检查账是否正确，需要核具体交易、计量与记录，而非要求利润强行等于现金。",
+          "steps": "说明两个量分别是什么 → 举一个使现金与利润不同步的事项 → 回答能否据此认定错误",
+          "template": "Profit measures performance over a period, while cash is a balance at a date. They need not be equal because 〔…〕.",
+          "demo": "借入 5 万元：现金多 5 万、负债多 5 万；不是多赚 5 万。",
+          "trap": "只背“利润≠现金”而不解释一条导致差异的机制。"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "资产分类与共同比分析",
+      "unit_ids": [
+        "U04",
+        "U05"
+      ],
+      "source": "last-class-review.md §2.3；M03；课堂 Case 3",
+      "sections": [
+        {
+          "id": "03-1",
+          "title": "同一件机器，持有用途不同，分类不同",
+          "explanation": "流动资产（Current Assets）通常在正常营业周期内实现、出售或耗用，或满足本课所讲的一年内等短期条件。非流动资产（Non-current Assets）用于较长期经营或持有。这里先用课程入门口径作判断，具体限制与持有目的仍需检查。\n\n营业周期是投入资金采购、销售再收回现金的一轮过程。咖啡店长期使用的咖啡机是设备；机器经销商准备正常出售的同款机器是存货。机器本身能用五年，不能推翻其作为待售存货的用途。",
+          "steps": "问为什么持有 → 查预计变现/出售/使用时间与营业周期 → 分类 → 引题面事实",
+          "template": "It is a current/non-current asset because it is held for 〔…〕 and is expected to 〔…〕 within/over 〔…〕.",
+          "demo": "两个月收回的应收款与三个月卖出的经营存货属流动资产；明确持有三年的股权投资属非流动资产。",
+          "trap": "只看物品名称或物理使用寿命，不看企业持有用途。"
+        },
+        {
+          "id": "03-2",
+          "title": "共同比：先选分母，再算百分比",
+          "explanation": "共同比分析（Common-size Analysis）把项目金额转换为占统一基数的百分比，方便比较规模不同的企业或不同年份。资产负债表通常以总资产为分母；利润表通常以营业收入为分母。\n\n$$\\text{共同比百分比}=\\frac{\\text{项目金额}}{\\text{同表适当基数}}\\times100\\%$$\n\n项目与分母必须属于可比公司、期间和单位。长期借款虽然是负债项目，在资产负债表共同比中仍可用总资产作基数。利润表的销售成本则用营业收入作分母。",
+          "steps": "确定表 → 选分母 → 对齐期间/币种/单位 → 代入 → 写百分比",
+          "template": "〔…〕 represents 〔…〕% of total assets/revenue, calculated as 〔…〕 / 〔…〕 × 100%.",
+          "demo": "存货 40、总资产 200：20%；另一公司存货 75、总资产 500：15%。绝对金额较大不代表占比较高。",
+          "trap": "所有项目都除总资产，或把利润表分母误换成净利润。"
+        },
+        {
+          "id": "03-3",
+          "title": "金额、占比、百分点与解释的界限",
+          "explanation": "两个占比相减得到百分点（percentage points, pp）。20% 到 25% 是增加 5 个百分点；若问相对增长率，则是 $(25\\%-20\\%)/20\\%=25\\%$，两者不是同一个量。\n\n占比由分子与分母共同决定。PP&E（Property, Plant and Equipment，物业、厂房及设备）金额不变、总资产增大，占比就会下降。行业差异也可能合理解释结构：制造业需要厂房设备，重资产占比高本身不证明经营差。\n\n解释顺序应是“变化数字 → 题面业务原因/待核原因 → 推论边界”。没有效率或回报资料，就不要把结构直接判成经营好坏。",
+          "steps": "同时列金额与占比 → 相减写 pp → 查分子分母变化 → 联系给定业务 → 限制结论",
+          "template": "The share fell by 〔…〕 percentage points. The amount remained 〔…〕; the change is explained by 〔…〕.",
+          "demo": "PP&E 9,600 不变，总资产 16,000→20,000：60%→48%，下降 12 pp，不能说 PP&E 净额减少。",
+          "trap": "把占比下降写成金额下降；把 −5 pp 写成相对下降 5%；无业务证据便判效率差。"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "REA 核心：先找对象，再选连线",
+      "unit_ids": [
+        "U06",
+        "U08"
+      ],
+      "source": "last-class-review.md §2.4–2.5；M04、M05",
+      "sections": [
+        {
+          "id": "04-1",
+          "title": "资源、事件与参与者是三个不同问题",
+          "explanation": "REA 是 Resources–Events–Agents，即资源、事件、参与者。资源是企业取得或付出的经济对象，例如库存、现金；经济事件是使资源增减的活动，例如收货、付款、销售、收款；参与者是参与活动的人或组织。\n\n内部参与者（Internal Agent）如采购员、销售员、出纳；外部参与者（External Agent）如供应商、顾客。站在谁的企业视角必须固定：餐厅收咖啡豆是采购，批发商交咖啡豆是销售。",
+          "steps": "固定企业视角 → 列什么资源 → 列什么活动 → 列谁参与 → 分内部与外部",
+          "template": "From the 〔…〕 perspective, 〔…〕 is a resource, 〔…〕 is an event, and 〔…〕 is an internal/external agent.",
+          "demo": "咖啡店交豆并收款：Inventory、Cash 是资源；Sale、Cash Receipt 是事件；客户是外部参与者。",
+          "trap": "把“付款”当现金资源；把同一业务中买卖双方的视角混在一起。"
+        },
+        {
+          "id": "04-2",
+          "title": "三条核心关系：问句指定哪两个端点",
+          "explanation": "Stockflow（资源流动）连接经济事件与资源；Participation（参与）连接事件与参与者；Duality（对偶交换）连接同一交换的两个经济事件。\n\n采购场景同时存在 Purchase—Inventory 的 Stockflow、Purchase—Cash Disbursement 的 Duality、Cash Disbursement—Cash 的 Stockflow。一段故事可以有多条合理连线，本问只要求其中指定的一条。\n\n“这两种交换事件之间”已限定两端为事件。应回到前一问找它们是谁，而不是从整段故事另挑库存与采购。图中没发生付款不表示付款变成资源：活动类别与实际发生状态是两回事。",
+          "steps": "圈本问的两端 → 写 A—?—B → 给 A/B 分类 → 匹配关系 → 说明业务作用",
+          "template": "〔…〕 links 〔…〕 and 〔…〕 because they are 〔…〕 and 〔…〕 and the relationship represents 〔…〕.",
+          "demo": "支付货款活动—银行现金：事件—资源，所以 Stockflow。采购收货—现金支付：两事件，所以 Duality。",
+          "trap": "按故事主题“采购”猜关系；把一条正确但未被问到的线当答案。"
+        },
+        {
+          "id": "04-3",
+          "title": "先收货后付款，以及 REA 两优两缺",
+          "explanation": "Duality 表示经济交换的配对，不要求两事件同时发生。收到库存时 Purchase 已发生；下周才付的 Cash Disbursement 尚无本笔已发生记录。销售和收款同理：已交货但未收款，不抹去已发生的 Sale。\n\nREA 优点可选整体信息（Holistic View）：把财务金额与商品、员工、客户联系起来；流程优化（Process Optimization）：比较销售与收款时间定位延迟。局限可选实施复杂（Complex Implementation）：需设计数据库、采集事件并培训；缺少统一标准（Lack of Standardisation）：企业口径不同增加理解与比较成本。\n\n优缺点都要解释机制，不只写标题，也不使用课件中无来源的“节省 15%”作现实成效。",
+          "steps": "先判事件发生状态 → 分开关系定义与时点 → 优缺点按“名称—题面环节—影响”写",
+          "template": "REA can 〔…〕 because 〔…〕. However, implementing/comparing it may be difficult because 〔…〕.",
+          "demo": "赊销时销售已发生、收款未发生；销售与收款的时间差可用于检查回款延迟。",
+          "trap": "认为有 Duality 就已付款；优点只写“提高效率”，不给过程。"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "关系表：身份、引用与重复事实",
+      "unit_ids": [
+        "U07"
+      ],
+      "source": "last-class-review.md §2.4；M04；课堂 Case 4",
+      "sections": [
+        {
+          "id": "05-1",
+          "title": "主键与外键的任务不同",
+          "explanation": "主键（Primary Key, PK）唯一识别本表记录，不能为空且不能重复；外键（Foreign Key, FK）引用另一表的身份。Customer 的 CustomerID 可以是主键；Sale 的 SaleID 为主键，CustomerID 为外键。\n\n同一个 C01 出现在两笔不同销售中很正常：两个不同销售事实都涉及同一客户。主键和外键的唯一性要求不能混用。",
+          "steps": "问哪列识别本表一条记录 → 找 PK → 问哪列引用别表 → 找 FK → 看字段约束",
+          "template": "The primary key of 〔…〕 is 〔…〕. 〔…〕 is a foreign key referring to 〔…〕.",
+          "demo": "SaleID 不同而 CustomerID 同为 C01：可代表同一客户的两次购买。",
+          "trap": "看到某列重复就说违反实体完整性，未先确定它是否主键。"
+        },
+        {
+          "id": "05-2",
+          "title": "三个原则都要落到具体记录",
+          "explanation": "实体完整性（Entity Integrity）要求主键唯一且非空；参照完整性（Referential Integrity）要求非空外键能匹配被引用表的有效键；一事一处（One Fact, One Place）避免重复保存同一事实，并避免一格混装多个值。\n\n外键能否为空取决于本题业务约束，不能把“主键不能空”直接推给所有外键。同名同龄也不足以证明同一人；需要可靠身份依据。重复保存同一客户当前地址，才会出现地址更新不一致的风险。\n\n存储历史地址若被明确建模为不同时点的事实，与重复存同一个当前地址不同；做题应按已给条件，不自行补这个例外。",
+          "steps": "点出具体行/字段 → 选原则 → 说明为什么违反或证据不足 → 不扩大到未给约束",
+          "template": "Record 〔…〕 violates 〔…〕 because 〔…〕. The table alone does not establish 〔…〕 because 〔…〕.",
+          "demo": "主键空值：实体完整性；C09 外键在 Customer 中不存在：参照完整性；C01 同一当前地址复制多份：重复事实。",
+          "trap": "同名就当同一人；外键为空一律判违规；混淆重复引用与重复客户属性。"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "推介、承诺与实际经济事件",
+      "unit_ids": [
+        "U08"
+      ],
+      "source": "last-class-review.md §2.5；M05",
+      "sections": [
+        {
+          "id": "06-1",
+          "title": "Proposition 与 Reservation：先看业务阶段",
+          "explanation": "发起事件（Instigation Event）开始推动业务，例如产品推介；承诺事件（Commitment Event）承诺未来交换，例如销售订单；经济事件（Economic Event）才实际增减资源。\n\nProposition 标明推介哪类商品；Reservation 标明承诺预留哪类或哪件资源。本课扩展原图中 Proposition、Reservation1 接 ResourceType，Reservation2 接具体 Resource，应以图中两端为准。不是所有“事件—商品”都叫 Stockflow，还要看事件类别。\n\n推介不等于已经成交，预留不等于已交货；真正交货后 Sale 与 Inventory 才以 Stockflow 表示库存流出。",
+          "steps": "辨推介/承诺/实际履行 → 看指定两端 → 写关系名 → 解释推介/预留/资源流动",
+          "template": "Proposition identifies what is proposed; reservation identifies what is reserved under a commitment. Neither alone proves delivery.",
+          "demo": "推介 B 系列豆→Proposition；订单预留十袋→Reservation；后天交豆→Sale—Inventory 的 Stockflow。",
+          "trap": "把“开始推销”写成已完成销售；把关系名称误当作业务状态名称。"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "SQL：取哪张表、筛哪些行、输出哪些列",
+      "unit_ids": [
+        "U10"
+      ],
+      "source": "last-class-review.md §2.6；M06",
+      "sections": [
+        {
+          "id": "07-1",
+          "title": "FROM → WHERE → SELECT 是手工推题顺序",
+          "explanation": "SQL 书写常为 SELECT、FROM、WHERE；纸上推结果时先找 FROM 的表，再逐行判断 WHERE，最后按 SELECT 取值。SELECT 列名与结果中的每个值必须对应。\n\nWHERE 用 CustomerID 筛选，不表示最后一定输出 CustomerID；反过来 SELECT CustomerID 也不能填 ReceiptID。普通 SELECT 保留不同原记录产生的重复结果，只有题目明确 DISTINCT 等条件才去重。未指定 ORDER BY 时，不虚构结果必须排序。",
+          "steps": "抄结果表头 → 逐行筛选 → 从保留行读取指定列 → 核行数与重复 → 查排序要求",
+          "template": "The row passes WHERE because 〔…〕. SELECT then returns its 〔…〕 value, which is 〔…〕.",
+          "demo": "三条 C-2 收款用 SELECT CustomerID：输出三行 C-2，不是三条收据编号，也不是自动合成一行。",
+          "trap": "只改表头不改列值；因为结果相同就自行去重。"
+        },
+        {
+          "id": "07-2",
+          "title": "AND 与 OR：给每一行分别打条件",
+          "explanation": "AND 要两个条件都为真；OR 至少一个为真。先分别判断各子条件，再组合，防止找完指定客户就漏掉其他客户的大额记录。\n\n同一行满足 OR 两边，仍只输出这一条原记录一次。金额比较还须看 `>` 与 `>=` 的边界，不能把刚好等于门槛的值漏掉。若含 NULL，必须用下一节的三值逻辑。",
+          "steps": "每行列条件 A/B → 组合 AND/OR → 不漏第二支 → 按 SELECT 输出",
+          "template": "Although this row fails 〔…〕, it satisfies 〔…〕. It is retained because the condition uses OR.",
+          "demo": "C-5 的 32,600 不满足客户 C-2，却满足金额≥10,000，OR 题必须保留。",
+          "trap": "把 OR 看成只能满足其中一个；只检查客户条件。"
+        },
+        {
+          "id": "07-3",
+          "title": "BETWEEN 包含端点，NULL 不是零",
+          "explanation": "`BETWEEN a AND b` 包含上下端点。NULL 表示缺失或未知；0 表示已经知道数值为零。查缺失值用 `IS NULL`，不能用 `= NULL`。\n\n例如余额 0 与 75,000 都满足 `BETWEEN 0 AND 75000`；未知余额不因此满足范围。SELECT * 输出保留记录的所有列，不能漏列。",
+          "steps": "标上下界与等号 → 分开 0 与 NULL → 核 IS NULL → 输出完整列",
+          "template": "BETWEEN includes both endpoints. NULL represents an unknown/missing value rather than zero.",
+          "demo": "BA-8=75,000 与 BA-9=0 在范围内；BA-6、BA-7 为 NULL，由 IS NULL 找出。",
+          "trap": "把 NULL 当 0；把 BETWEEN 当严格大于、小于。"
+        },
+        {
+          "id": "07-4",
+          "title": "三值逻辑：NOT Unknown 仍是 Unknown",
+          "explanation": "对 NULL 作普通数值比较得到 Unknown。WHERE 只保留 True；False 和 Unknown 都不保留，但二者含义不同。NOT 会翻转 True/False，Unknown 仍未知。\n\n组合时：True OR Unknown 为 True；False OR Unknown 为 Unknown；False AND Unknown 为 False；True AND Unknown 为 Unknown。因此“有 NULL 的行全部删除”也错：如果 OR 另一侧已真，整行仍可保留。",
+          "steps": "求子条件 True/False/Unknown → 处理括号与 NOT → 组合 → 仅保留 True",
+          "template": "The comparison is Unknown because 〔…〕 is NULL. NOT leaves it Unknown; WHERE therefore excludes the row.",
+          "demo": "P3 的 C-1 条件为 True、金额条件 Unknown：OR 保留；NOT(金额≥15,000) 为 Unknown，不保留。",
+          "trap": "认为 NOT 把“不能确认大于”变成“小于”；只写“不符合阈值”而省略取反的逻辑。"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "四类机器学习：按训练信息判断",
+      "unit_ids": [
+        "U11"
+      ],
+      "source": "last-class-review.md §2.8；M08",
+      "sections": [
+        {
+          "id": "08-1",
+          "title": "先看标签和实际训练，再看动作反馈",
+          "explanation": "标签（Label）是训练样本中已知的目标答案，不必全部由人工产生。监督学习（Supervised Learning）用输入与目标标签学习映射；无监督学习（Unsupervised Learning）没有给定逐条目标答案，从数据寻找结构、分群或异常。\n\n半监督学习（Semi-supervised Learning）让有标签与无标签数据共同参与学习；拥有无标签数据却没用它训练，不能仅凭数量多判半监督。强化学习（Reinforcement Learning）通过与环境交互选择行动、得到奖励、调整策略，以改善累计回报；普通流程收到反馈后修改不自动算强化学习。",
+          "steps": "确认实际用于训练的数据 → 查目标标签 → 无标签是否共同参与 → 若行动交互，查奖励与策略目标",
+          "template": "This is 〔…〕 learning because the training process uses 〔…〕 to learn 〔…〕.",
+          "demo": "500 份有标签与 9,500 份无标签共同训练→半监督；按审查结果与耗时的奖励改选择策略→强化。",
+          "trap": "按预测时是否有答案分类；把“有反馈”都叫强化学习。"
+        },
+        {
+          "id": "08-2",
+          "title": "四类方法的好处与局限，要解释机制",
+          "explanation": "监督学习有明确目标、可对照标签评价，但依赖标签质量与标注成本；无监督可在无目标标签时发现模式，但需要业务解释；半监督减少专家标注负担，但少量标签的代表性与学习假设会影响结果；强化学习适合连续决策，却难设计奖励，试错也可能昂贵。\n\n不能只背 accuracy/cost/efficiency。应写条件怎样造成具体收益或风险。例如只奖励每小时检查笔数，策略可能回避复杂但重要的记录。",
+          "steps": "点出方法特点 → 接题面条件 → 说明节省什么或错在哪里 → 给对应核查",
+          "template": "It reduces 〔…〕 because 〔…〕. However, 〔…〕 may cause 〔…〕, so 〔…〕 should be checked.",
+          "demo": "总部标签不覆盖分支合同类型：无标签数据参与学习，也不能自动弥补可靠标签指导不足。",
+          "trap": "凭空认定题中标签定义已错；把标注成本减少写成无需核验。"
+        },
+        {
+          "id": "08-3",
+          "title": "异常是核查线索，不是舞弊证明",
+          "explanation": "异常检测发现的是相对所学模式不寻常的记录。大额年终调整可能合理，也可能错误；仅凭不寻常不能确定真实性，更不能确定故意造假。\n\n需要核原始凭证、业务理由、授权、金额和相关记录。模型可辅助挑选审查对象，最终结论仍需支持它的证据。",
+          "steps": "说模型证明到哪一步 → 指出尚未证明什么 → 列具体核验材料",
+          "template": "The result identifies an unusual pattern, not proof of fraud. We should verify 〔…〕 before concluding 〔…〕.",
+          "demo": "年终大额调整被标异常：核合同/凭证、会计处理理由与批准记录。",
+          "trap": "把异常、错误、舞弊当成同义词。"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "五项会计 AI 技术及其组合",
+      "unit_ids": [
+        "U11"
+      ],
+      "source": "last-class-review.md §2.8；M08",
+      "sections": [
+        {
+          "id": "09-1",
+          "title": "任务、模型技术、训练方式是不同分类轴",
+          "explanation": "OCR（Optical Character Recognition，光学字符识别）把图片文字变成机器可读文本；NLP（Natural Language Processing，自然语言处理）提取或理解语言信息；RPA（Robotic Process Automation，机器人流程自动化）按预设流程操作；Generative AI（生成式 AI）草拟文字等新内容；Deep Learning（深度学习）使用多层神经网络学习模式。\n\n同一个 OCR 模块可以用深度学习实现，也可以用标注样本监督训练：分别是在说任务、技术与训练反馈。数值交易异常检测可以是深度学习，却不一定执行 OCR。现有最后课列五项，录音“六项”歧义未解决，不自行补第六项。",
+          "steps": "先说做什么 → 看采用什么技术 → 再看训练反馈 → 允许多轴同时成立",
+          "template": "It performs 〔…〕 using 〔…〕. These descriptions refer to the task and the model technique, so they are compatible.",
+          "demo": "扫描发票→文字是 OCR；多层神经网络是 Deep Learning；已知字形标签训练又可属 Supervised Learning。",
+          "trap": "把 OCR 与深度学习写成两种互斥算法；看到神经网络就断定识别图片。"
+        },
+        {
+          "id": "09-2",
+          "title": "AI 优缺点也要接会计任务",
+          "explanation": "优点可以是自动化重复处理提高效率、协助发现复杂模式；局限可以是资料质量与偏见影响输出、幻觉或解释困难增加复核负担。具体适用性取决于任务、模型与控制，不是任何 AI 都自动具有同样表现。\n\n规则转交审批体现流程执行，草拟说明体现内容生成。即便输入数字已核准，草稿对数字的组合、比较与结论仍可能错误，因此应保留核对责任。",
+          "steps": "选两项题目相关优点/局限 → 每点说任务与机制 → 写必要条件",
+          "template": "AI can improve 〔…〕 by 〔…〕. However, 〔…〕 may lead to 〔…〕, so human verification is needed.",
+          "demo": "自动提取发票可节省录入时间；低质量扫描仍可能认错金额，应对原件核数。",
+          "trap": "只写“快、准、成本低”当成所有系统的保证。"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "利益相关者与 Question / Prompt",
+      "unit_ids": [
+        "U14"
+      ],
+      "source": "last-class-review.md §2.9；M09",
+      "sections": [
+        {
+          "id": "10-1",
+          "title": "从角色的决定推出两项关切",
+          "explanation": "利益相关者（Stakeholders）利用企业信息作决定。同一份年报，投资者关心持续盈利、增长风险；债权人关心近期偿付、长期债务负担；供应商关心赊销回款、客户稳定；审计师关心重大错报风险、异常证据；监管者关心指定披露要求、完整一致性。\n\n至少准备五类、每类两项；不是只能用这五类。员工可关心薪酬与就业稳定，但需要用题面支持，不照抄投资者的股利问题。两个同义句不算两个具体关切。",
+          "steps": "角色要决定什么 → 写两项不同关切 → 各配相关数据 → 不超证据结论",
+          "template": "As a 〔…〕, I am concerned about 〔…〕 and 〔…〕 because these affect 〔…〕.",
+          "demo": "供应商决定赊销三个月：关心到期能否收款及客户财务稳定。",
+          "trap": "换角色名称，却始终写“公司好不好”。"
+        },
+        {
+          "id": "10-2",
+          "title": "问题要具体，指令要限制证据与结论",
+          "explanation": "Question 是要研究的问题；Prompt 是交给 AI 的工作指令。一个具体 Question 应含对象、指标或机制、期间/条件。Prompt 再交代角色、资料范围、分析任务、引用和输出要求。\n\n资料不足时，要写齐“能观察什么 → 不能判断什么 → 还缺什么”。两年收入、利润、应收款的表，不能单独判断三个月后偿债：还需可动用现金、到期义务金额与日期、预计收款时间等。\n\n“列缺失信息”仍应和“不给无依据的确定结论”连起来。用长期年报评估短期偿付，尤其要承认时点和信息颗粒度的限制。",
+          "steps": "决定 → 资料 → 明确任务 → 证据与口径 → 已知/未知分开 → 输出",
+          "template": "Act as a 〔…〕. Using only 〔…〕, examine 〔…〕. Cite the figures and sources, identify missing evidence, and do not infer 〔…〕 without 〔…〕.",
+          "demo": "只给收入/利润/应收表：要求归纳变化，明确不能判断三个月偿付，并列可动用现金和到期义务日期。",
+          "trap": "“近期情况如何”过宽；要求 AI 只用缺资料的表，却仍强求确定偿付结论。"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "八个分析模型：按问题选工具",
+      "unit_ids": [
+        "U12",
+        "U13",
+        "U15"
+      ],
+      "source": "last-class-review.md §2.10；M10；M09",
+      "sections": [
+        {
+          "id": "11-1",
+          "title": "比率与趋势：关系还是时间变化",
+          "explanation": "比率分析（Ratio Analysis）比较相关财务量，例如流动资产与流动负债；趋势分析（Trend Analysis）观察同一指标跨期如何变化。共同比是结构百分比，不等于所有财务比率。\n\n流动比率的概念桥是“每 1 元流动负债对应多少流动资产”：$\\text{Current Ratio}=\\text{Current Assets}/\\text{Current Liabilities}$。但存货未必立刻变现、应收未必按时到账，所以比率不能替代短期现金与到期日判断。本课 Ratio 补充 PPT 的手算不列考前任务；此公式保留作理解背景。\n\n若同时先把流动资产与流动负债各除同一个总资产，再把两个占比相除，在总资产非零且口径一致时可得到同样比值；但只并列两个占比还没有完成流动比率。你此前提出的方法不应一概判错。",
+          "steps": "判断要看财务量关系还是跨期变化 → 选指标 → 对齐口径 → 问成具体 Question",
+          "template": "How have 〔…〕 changed over 〔…〕? / How does 〔…〕 compare with 〔…〕, and what limits the interpretation?",
+          "demo": "三年收入和营业利润变化用 Trend；近期流动资产相对流动负债用 Ratio，同时追问资产质量与付款时间。",
+          "trap": "把当前比率当成之前已教前提；把高流动比率当作到期一定有现金。"
+        },
+        {
+          "id": "11-2",
+          "title": "情景与五力：量化后果还是竞争机制",
+          "explanation": "情景分析（Scenario Analysis）改变明确条件，检视利润、现金或资金需求的可能变化；波特五力（Porter’s Five Forces）解释竞争结构如何影响盈利压力。\n\n五力是现有竞争、潜在进入者、替代品、供应商议价能力、买方议价能力。最后课问题对应其中一力即可，不必在每题全写五力。供应商少、替代困难、切换成本高，可能增强供应商议价；相当替代供应商多、切换成本低则可能削弱。\n\n“如果原料涨价 10%”主要是在设情景；“为什么供应商能提价、企业难拒绝”是在分析议价机制。两者可以先后结合，不能只靠有没有“假设”二字选模型。",
+          "steps": "判断焦点是条件变化后果还是结构原因 → 指出题面变量/力量 → 写相关问题",
+          "template": "If 〔…〕 changes while 〔…〕 is held constant, how would 〔…〕 be affected? / How do 〔…〕 affect supplier/buyer bargaining power?",
+          "demo": "先用五力解释供应商集中与切换成本，再用情景看原料涨 10% 对利润现金的影响。",
+          "trap": "把五力题只写成一次价格上涨；忽略涨价能否转嫁与成本结构。"
+        },
+        {
+          "id": "11-3",
+          "title": "DuPont、SWOT 与 Z-score 的识别入口",
+          "explanation": "杜邦分析（DuPont Analysis）拆分权益回报率 ROE 的来源：利润率、资产使用效率和财务杠杆。每元权益支撑多少资产是权益乘数（Equity Multiplier）的一种理解；ROE 上升不能单独证明经营改善。\n\nSWOT 按两轴整理：内部有利是 Strengths、内部不利是 Weaknesses、外部有利是 Opportunities、外部不利是 Threats。先分内外，再看有利与不利。\n\nAltman Z-score 综合财务指标作困境预警；不是统计标准化 Z 分数。需适用版本、口径及输入，分区不等于确定破产结论或破产概率。本次不新增模型手算和统一阈值。",
+          "steps": "回报来源→DuPont；内外条件→SWOT；综合困境预警→Z-score → 引题面依据",
+          "template": "Which components explain the change in ROE? / Which internal strengths and external threats matter? / Which model version and inputs support the distress assessment?",
+          "demo": "强研发团队是内部优势；外部新市场是机会；外部竞争加剧可为威胁。",
+          "trap": "把杜邦等同纯杠杆；将外部竞争写内部弱点；看到 Z-score 就宣布公司一定破产。"
+        },
+        {
+          "id": "11-4",
+          "title": "财报预测：业务假设怎样接到财务结果",
+          "explanation": "财务报表预测（Financial Statement Forecasting）根据明确假设推演未来收入、费用、利润、营运资本和现金需求。销量只是起点：销量与售价影响收入，成本费用影响利润，赊销回款和付款安排影响现金。\n\n八个已讲模型至少熟悉三至四个并能设计具体相关问题，是最后课准备建议，不是卷上保证任选四个。Value Chain 未讲，不自动补成考前必练；W11 回归实作也不因它用于预测就恢复为考试任务。",
+          "steps": "列业务假设 → 接收入成本 → 接利润和收付款 → 列缺失资料与条件",
+          "template": "Under the stated sales, price, cost and collection/payment assumptions, what are the projected revenue, profit and cash needs?",
+          "demo": "“明年卖多少”可作输入；完整财报预测问题应继续问收入、利润及现金需求。",
+          "trap": "把预测数当未来事实；编造售价成本；把“至少准备”当考试选答规则。"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "AI 幻觉与财务证据核验",
+      "unit_ids": [
+        "U14"
+      ],
+      "source": "last-class-review.md §2.9；M09、M10",
+      "sections": [
+        {
+          "id": "12-1",
+          "title": "核数字、引用与推论三层",
+          "explanation": "AI 幻觉（Hallucination）是生成错误、虚构或缺乏事实支持的内容，语气却可能很确定。财务分析应分别核数字是否存在、引用是否支持、推论是否超出材料。\n\n两个工具一致不能证明正确：它们可能重复相同错误。回原报告核公司、年度、币种、单位、期间与合并范围；关键计算重算。真实引用也可能不支持主张。提示“不要编造”有帮助，却不保证输出可靠。\n\n收入增长、利润下降、应收增加是可观察事实；原因可能需要成本、赊销条件、收款与交易资料。不能把增长异常直接写成虚构销售。",
+          "steps": "拆具体主张 → 查原文与页码 → 核口径 → 复算 → 分事实/风险/待核原因",
+          "template": "The source supports 〔…〕, but it does not establish 〔…〕. Additional evidence on 〔…〕 is required.",
+          "demo": "年报收入 1,000，AI 写 1,200 并引无关页：数字与引用都错，另一模型附和也不是独立证据。",
+          "trap": "只看引用像真；把可能解释当已确认原因；用 AI 一致代替核源。"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "偏见与公平：从标签追到反馈循环",
+      "unit_ids": [
+        "U16"
+      ],
+      "source": "last-class-review.md §2.11；AI Bias 附件整理；M11",
+      "sections": [
+        {
+          "id": "13-1",
+          "title": "历史录用标签未必代表岗位能力",
+          "explanation": "偏见（Bias）关注系统性不利或不准确结果，公平（Fairness）还要看差异是否合理、与任务相关。模型学“过去是否录用”，可能复制旧偏好，而非识别岗位能力。\n\n直接偏差可能通过性别相关词发生；间接偏差可能由学校等代理特征（Proxy Features）传递。删掉性别字段不保证相关信息消失。资料中的公司和分数是虚构教学设定，不能作现实企业事实。\n\n这与 IS5113 有交叉，但本课按最后课保留的招聘偏见原因、影响和缓解作答，不自行搬入另一课的全部理论与度量。",
+          "steps": "真实目标 → 实际标签 → 特征怎样代理 → 谁被错误影响 → 给条件判断",
+          "template": "Historical hiring decisions may not represent job competence. Removing gender does not remove proxies such as 〔…〕.",
+          "demo": "学校与性别分布相关，模型仍可能由校名间接压低某群体评分。",
+          "trap": "“数据是真记录”就认为公平；删除敏感字段就保证偏差消失。"
+        },
+        {
+          "id": "13-2",
+          "title": "人工复核要看得到被拒者，反馈也要检查",
+          "explanation": "只人工复核模型放行的前 20%，会漏掉被错误拒绝的人。前 20% 是排名比例，不是分数至少 80；两个给定分数不能推完整群体门槛。\n\n如果模型筛选令某群体录用更少，新录用数据再回到训练，可能形成偏差强化循环。控制需对准原因：核标签与岗位能力关系、查代理变量、按群体检查错误、抽查拒绝者、监测更新后结果。\n\n措施应写清改哪一步和看什么效果；“加人工”“多数据”“删字段”都不能单独保证公平。",
+          "steps": "沿数据→模型→决定→新数据画回路 → 找控制点 → 写执行动作 → 看分群错误与纠错效果",
+          "template": "Review a sample of rejected cases as well as accepted ones, and monitor whether retraining reinforces group disparities.",
+          "demo": "把部分拒绝者纳入有权改判的复核，验证不合理拒绝是否减少，而非只统计复核人数。",
+          "trap": "把“top 20%”读成 80 分；只复核放行者；更多历史数据必然消偏。"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "混合练习与模拟第一部分复盘",
+      "unit_ids": [
+        "U17"
+      ],
+      "source": "主复习会话已作答检测；不是教师卷",
+      "sections": [
+        {
+          "id": "14-1",
+          "title": "让判断、计算和证据连起来",
+          "explanation": "混合题先看指令词，再选知识：Calculate 要结果与过程；Identify 要名称与题面依据；Explain 要把中间机制写出；Evaluate 要检验结论有没有足够支持；Design a Prompt 要把资料、任务、证据与限制变成指令。\n\n你已在多次不同数字中正确计算共同比，并能解释分母变化；SQL 输出列和 OR 漏行经过纠正后，在混合题与模拟第一部分给出了正确结果。REA 曾把所问的两事件连线答成 Stockflow，后经定位端点解释与小变式作答修正。不能把这些经历自动折算成全单元独立掌握或正式分数。\n\n模拟第一部分已提交，计算与输出均正确；当时将整组判为部分正确，是因为 NOT–Unknown 的解释未完整展开。保留此原判与补充说明，不扩大成输出错误。模拟第二部分目前已出未答，不在本材料提前列其题面答案。",
+          "steps": "读题动词 → 写指定对象与要求 → 选最小相关方法 → 结果/理由 → 复查边界",
+          "template": "My conclusion is 〔…〕. The given fact/calculation is 〔…〕. It supports 〔…〕 but does not establish 〔…〕.",
+          "demo": "收入小比例遗漏仍可改变盈亏；占比变化不等金额变化；OR 与 NOT 的 NULL 处理分别推理。",
+          "trap": "把参考答案当评分表；把练过题的成绩当未见题能力；由章节完成升级本人掌握。"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "完整课程延伸：考后补学入口",
+      "unit_ids": [
+        "U02",
+        "U03",
+        "U04",
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U12",
+        "U15",
+        "U16"
+      ],
+      "source": "固定 framework；各 M/T 笔记",
+      "sections": [
+        {
+          "id": "15-1",
+          "title": "范围保留，学习状态不替你完成",
+          "explanation": "本次总结先覆盖当期保留考点和真实练习。完整课程中另有：逐笔交易及会计等式、借贷/分录/过账/T 账户/试算表、其他报表与附注、REA 属性多重性和转表、其他扩展关系、Access 实操、JOIN/QBE/汇总、财务比率细算、回归及样本外检验、较广 AI 治理话题。\n\n这些内容按原 17 单元和本地笔记保留导航，不因为考试排除就删除，也不因为有笔记就记作已学。先完成考试范围、模拟和补弱，再按用户已确认顺序完整补学。Value Chain 的授课缺口与全部未确定考务条件继续单列，不虚构教师要求。\n\n本章是补学路线，不冒充已完成的这些专题精读或练习解析。",
+          "steps": "先完成保留考点与当前模拟 → 根据错因补弱 → 再沿原单元补未考内容",
+          "template": "This topic remains part of the full course. Its exam priority and my demonstrated learning are recorded separately.",
+          "demo": "M02 支持借贷与 T 账户补学；T01 支持回归实作；均不塞进本次期末必做模拟。",
+          "trap": "复习总结写完就声称整课学会；用旧资料重新扩大当期考试范围。"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-01",
+      "number": 1,
+      "title": "三种假设：期间、金额与持续经营",
+      "prompt_ids": [
+        "ac-m024"
+      ],
+      "answer_ids": [
+        "ac-m025"
+      ],
+      "point_ids": [
+        "01-1"
+      ],
+      "kind": "自编情境题",
+      "reference_zh": "① Time Period：将持续经营划分为月、季、年等报告期间，以评价该段表现。② Monetary Unit：交易与事项用货币金额表达；本题员工忠诚度没有可靠金额依据，不能仅凭重要就登记资产。③ Going Concern：编报以继续经营而非即刻清算为前提，不保证企业永不倒闭。",
+      "reference_en": "1. Time period divides a business's continuing life into reporting periods such as months, quarters or years. 2. Monetary unit expresses measurable transactions and events in money; loyalty has no reliably supported amount in this question. 3. Going concern assumes continued operation rather than immediate liquidation; it does not guarantee that the business will never fail.",
+      "feedback": "三项判断与理由均正确；期间的核心定义比“计算某月表现”更基础。没有独立答题覆盖 Business Entity，不能据此写四个都已检测。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "01",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-02",
+      "number": 2,
+      "title": "每年 20 万元分析与盈利转亏损",
+      "prompt_ids": [
+        "ac-m026"
+      ],
+      "answer_ids": [
+        "ac-m027"
+      ],
+      "point_ids": [
+        "01-2",
+        "01-3"
+      ],
+      "kind": "自编应用题",
+      "reference_zh": "A 用 Cost-benefit，比较详细分析能怎样改善决策，其增益是否值得每年额外 20 万元。现有信息不足以直接决定制作。B 用 Materiality。更正使原报盈利 5 万元变为亏损 1 万元，可能改变使用者对盈利能力的评价；收入占比低不能单独排除重要性。金额、性质和情境都要看，不能仅凭漏记认定故意舞弊。",
+      "reference_en": "A concerns cost-benefit: compare the analysis's specific decision benefits with its additional annual cost of 200,000; the facts do not yet establish whether it is worthwhile. B concerns materiality: correction changes a reported profit of 50,000 into a loss of 10,000, which may affect users' assessments. A small share of revenue alone does not make it immaterial. Consider amount, nature and context; an omission alone does not prove deliberate fraud.",
+      "feedback": "A 正确。B 的约束选择正确；“涉嫌造假/财务合法性”超出题面，最直接依据是盈亏性质变化。原答不宜概括为完全正确。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "01",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-03",
+      "number": 3,
+      "title": "设备入库、开店计划与火灾损失",
+      "prompt_ids": [
+        "ac-m029"
+      ],
+      "answer_ids": [
+        "ac-m030"
+      ],
+      "point_ids": [
+        "02-1"
+      ],
+      "kind": "自编识别题",
+      "reference_zh": "① 需要：设备已取得，设备增加，同时产生下月支付的义务，金额为 3 万元。② 不需要把预算记成已发生交易：尚未签约、付款或建设，未有题设资源/义务变化。③ 需要：已确认存货毁损及 2 万元账面损失，即使没有现金收付，也影响企业资源与经营结果。",
+      "reference_en": "1. Record the equipment receipt: equipment and the payment obligation have already increased by 30,000. 2. Do not record the budget as an actual purchase: the plan has not yet caused the stated resource or obligation changes. 3. Record the confirmed inventory loss of 20,000 because inventory has been destroyed; cash movement is not required for recognition in this classroom example.",
+      "feedback": "三项结论正确；原答较简短，补上设备与应付义务、存货损失影响可让理由完整。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "02",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-04",
+      "number": 4,
+      "title": "利润表、资产负债表与现金差异",
+      "prompt_ids": [
+        "ac-m032"
+      ],
+      "answer_ids": [
+        "ac-m033"
+      ],
+      "point_ids": [
+        "02-2",
+        "02-3"
+      ],
+      "kind": "自编简化题",
+      "reference_zh": "A 进入 Income Statement，6 月利润为 12−9=3 万元。B 进入 Balance Sheet；现金 2、存货 3、设备 8 万元均为资产。C 不能仅据不相等认定差错。利润是期间经营成果，现金是时点余额；借款会增加现金和负债，却不形成营业收入，因此现金余额不必等于利润。",
+      "reference_en": "A belongs in the income statement; June profit is 120,000 minus 90,000, or 30,000. B belongs in the balance sheet: cash, inventory and equipment are assets of 20,000, 30,000 and 80,000. C: inequality alone does not prove an error. Profit is a period measure, whereas cash is a balance at a date. Borrowing increases cash and liabilities without creating revenue.",
+      "feedback": "A、B 正确；C 结论正确，原答只写“利润≠现金”，当时补了定义与借款例子。不能把接受讲解当作又一次本人独立作答。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "02",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-05",
+      "number": 5,
+      "title": "咖啡机是长期设备还是待售存货",
+      "prompt_ids": [
+        "ac-m034"
+      ],
+      "answer_ids": [
+        "ac-m035"
+      ],
+      "point_ids": [
+        "03-1"
+      ],
+      "kind": "自编分类题",
+      "reference_zh": "① 流动资产：应收账款预计两个月收回。② 流动资产：经销商在正常营业周期内出售的存货，机器能用五年不改变持有目的。③ 非流动资产：明确持续持有三年的股权投资，不是短期买卖。",
+      "reference_en": "1. The receivable is a current asset because collection is expected in two months. 2. The machines are current inventory held for sale in the normal operating cycle; their five-year physical life does not change that purpose. 3. The equity investment is non-current because it is intended to be held for three years rather than traded short term.",
+      "feedback": "三项正确。你抓住了用途和预计时间，没有被机器寿命干扰。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "03",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-06",
+      "number": 6,
+      "title": "两家公司存货占比与不同报表分母",
+      "prompt_ids": [
+        "ac-m037"
+      ],
+      "answer_ids": [
+        "ac-m038"
+      ],
+      "point_ids": [
+        "03-2"
+      ],
+      "kind": "自编数值题",
+      "reference_zh": "A 存货为 40/200=20%；B 为 75/500=15%。B 金额较大但占比更低。A 长期借款共同比为 60/200=30%，以总资产为基数；销售成本共同比为 180/300=60%，以营业收入为基数。分母随报表与分析口径选择。",
+      "reference_en": "A's inventory is 40/200=20% of total assets; B's is 75/500=15%. B therefore has more inventory in amount but a smaller share. A's long-term borrowing is 60/200=30% of total assets. Its cost of sales is 180/300=60% of revenue. The bases differ because these are balance-sheet and income-statement common-size measures.",
+      "feedback": "所有计算及分母解释正确。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "03",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-07",
+      "number": 7,
+      "title": "SteelForge 重资产与分母变化",
+      "prompt_ids": [
+        "ac-m040"
+      ],
+      "answer_ids": [
+        "ac-m041"
+      ],
+      "point_ids": [
+        "03-3"
+      ],
+      "kind": "课堂 Case 3 节选＋自编变式",
+      "reference_zh": "① 工业生产通常需要厂房设备，PP&E 占总资产 60% 与题设业务相符，但不能仅凭高占比认定经营差，还需资产使用与回报资料。② PP&E 仍为 9,600，总资产升至 20,000，占比为 48%，较 60% 下降 12 个百分点。分子已知没变，本题下降由总资产增大解释，不能说 PP&E 净额减少。",
+      "reference_en": "1. A 60% PP&E share is consistent with the plant and equipment needs of industrial production, but it does not by itself establish poor performance. Asset-use and return evidence is needed. 2. PP&E remains 9,600 while total assets rise to 20,000, so the share is 48%, down 12 percentage points. The denominator increased; the PP&E amount did not decrease.",
+      "feedback": "两问正确。原答给出“分子或分母变化”的一般规律；在本题还可明确分子固定，实际原因就是分母变大。原题身份只及课堂节选，不是认证往年期末题。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "03",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-08",
+      "number": 8,
+      "title": "咖啡豆销售：资源、事件与参与者",
+      "prompt_ids": [
+        "ac-m043"
+      ],
+      "answer_ids": [
+        "ac-m044"
+      ],
+      "point_ids": [
+        "04-1",
+        "04-3"
+      ],
+      "kind": "自编 REA 场景",
+      "reference_zh": "① 资源是咖啡豆库存和现金。② 已交货且收款时，发生 Sale 与 Cash Receipt。③ 小陈销售、小王收款属于内部参与者；顾客李先生为外部参与者。④ 若已交货但钱下周收，Sale 仍已发生而 Cash Receipt 尚未发生；两者不必同时发生。",
+      "reference_en": "1. The resources are coffee-bean inventory and cash. 2. Delivery and collection correspond to Sale and Cash Receipt. 3. The salesperson and cashier are internal agents; the customer is an external agent. 4. If delivery has occurred but payment is due next week, Sale has occurred while Cash Receipt has not. The two exchange events need not occur simultaneously.",
+      "feedback": "四项正确；说明“销售发生”时应联系商品流出，而不仅复述销售事项已发生。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "04",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-09",
+      "number": 9,
+      "title": "采购三条核心关联",
+      "prompt_ids": [
+        "ac-m045"
+      ],
+      "answer_ids": [
+        "ac-m046"
+      ],
+      "point_ids": [
+        "04-2"
+      ],
+      "kind": "自编关联辨认题",
+      "reference_zh": "① Purchase—Inventory 为 Stockflow：采购使库存流入。② Purchase—Supplier 为 Participation：供应商参与这笔采购。③ Purchase—Cash Disbursement 为 Duality：取得存货与付出现金对应同一交换，不要求同一时刻发生。",
+      "reference_en": "1. Purchase–Inventory is stockflow because the purchase increases inventory. 2. Purchase–Supplier is participation because the supplier participates in the event. 3. Purchase–Cash Disbursement is duality because the two economic events form the exchange of inventory for cash; they need not occur at the same time.",
+      "feedback": "三条关联正确；Duality 的拼写曾写成 Duailty，属于拼写问题。之后混合题出现过端点误选，应保留两个时点的表现，不能只看这次正确。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "04",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-10",
+      "number": 10,
+      "title": "REA 两优两缺怎样联系业务",
+      "prompt_ids": [
+        "ac-m047"
+      ],
+      "answer_ids": [
+        "ac-m050"
+      ],
+      "point_ids": [
+        "04-3"
+      ],
+      "kind": "自编讨论题",
+      "reference_zh": "优点一 Holistic View：连接金额、商品、员工和客户，结合财务与非财务资料找业务原因。优点二 Process Optimization：分析销售到收款的时间差，定位等待或瓶颈。局限一 Complex Implementation：数据库设计、事件数据采集和人员培训需要技术与人力。局限二 Lack of Standardisation：各企业 REA 定义与口径可能不同，增加复核与跨企业比较成本。",
+      "reference_en": "A holistic view links amounts with products, employees and customers, allowing financial and operational analysis. Process optimisation can examine delays between sales and collections. Implementation is complex because database design, detailed data capture and staff training require resources. Limited standardisation means definitions may differ across organisations, increasing interpretation and comparison work.",
+      "feedback": "四点正确且与情境联系清楚。不同企业之间比较前核定义与口径，是对第④点的补充。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "04",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-11",
+      "number": 11,
+      "title": "Customer 与 Sale 表中的键和原则",
+      "prompt_ids": [
+        "ac-m052"
+      ],
+      "answer_ids": [
+        "ac-m053"
+      ],
+      "point_ids": [
+        "05-1",
+        "05-2"
+      ],
+      "kind": "课堂概念改编题",
+      "reference_zh": "Customer 的主键是 CustomerID；Sale 的主键是 SaleID，外键是 CustomerID。Sale 第四行主键为空，违反实体完整性；第三行引用 C09 但 Customer 没有该身份，违反参照完整性。C01 在两笔不同销售中重复不违规，因为是两次交易引用同一客户；每笔销售重复保存 C01 同一个当前地址，才重复存同一客户事实，违背 One Fact, One Place。",
+      "reference_en": "CustomerID is Customer's primary key. SaleID is Sale's primary key and CustomerID is its foreign key. A missing SaleID violates entity integrity; the non-existent referenced customer C09 violates referential integrity. Repeating C01 in different sales is valid because these are distinct transactions. Repeating C01's same current address in every sale duplicates a customer fact and conflicts with One Fact, One Place.",
+      "feedback": "三项正确。需要持续区分主键唯一、外键有效与重复事实三个问题。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "05",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-12",
+      "number": 12,
+      "title": "推介、预留与后天交货",
+      "prompt_ids": [
+        "ac-m055"
+      ],
+      "answer_ids": [
+        "ac-m056"
+      ],
+      "point_ids": [
+        "06-1"
+      ],
+      "kind": "自编扩展 REA 题",
+      "reference_zh": "① 推介活动与 B 系列咖啡豆通过 Proposition 关联，说明推介哪类商品，处在发起阶段。② 销售订单与预留商品通过 Reservation 关联，说明承诺保留什么资源，处在承诺阶段。③ 目前未交货，所以实际 Sale 尚未发生；后天交货时，Sale—Inventory 的 Stockflow 表示库存流出。关联名称和事件类型应分别说明。",
+      "reference_en": "1. Proposition links the promotion to the B-series beans and identifies the product being proposed; it is an instigation stage. 2. Reservation identifies what is reserved under the sales commitment. 3. No actual Sale has occurred before delivery. Upon delivery, stockflow links Sale with Inventory to represent the inventory outflow. Relationship names and event stages are different descriptions.",
+      "feedback": "关系与阶段判断正确；“开始对客户销售产品”需收准成开始推介，以免被理解为已完成经济销售。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "06",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-13",
+      "number": 13,
+      "title": "SQL 筛对行后，SELECT 究竟取什么",
+      "prompt_ids": [
+        "ac-m058",
+        "ac-m060"
+      ],
+      "answer_ids": [
+        "ac-m059",
+        "ac-m061"
+      ],
+      "point_ids": [
+        "07-1"
+      ],
+      "kind": "课堂收款表简化改编＋纠错变式",
+      "reference_zh": "① 以 C-2 筛选，输出 ReceiptID、Amount：保留 RA-1、RA-2、RA-5。② 改成 SELECT CustomerID 后，同三条记录分别输出 C-2，仍有三行。③ 纠错变式输出 CustomerID、Amount，三行分别是 C-2 与 1,666、10,000、1,666。WHERE 找行，SELECT 从这些行取指定列；普通 SELECT 不自动去重。",
+      "reference_en": "1. Filtering C-2 retains RA-1, RA-2 and RA-5, with ReceiptID and Amount as requested. 2. SELECT CustomerID returns C-2 for each of those three rows. 3. The follow-up returns CustomerID and Amount for the same rows. WHERE selects rows and SELECT reads the requested column values; ordinary SELECT does not remove duplicates.",
+      "feedback": "首次①正确；②把 ReceiptID 填进 CustomerID 列，属于输出列取值错误。提示逐行读取指定列后，变式原答正确；这是提示后的即时表现。",
+      "hints": "提示拿 RA-1 示范：筛选通过后读取本行 CustomerID，得到 C-2，而不是 RA-1。",
+      "outputs": [
+        [
+          "① ReceiptID, Amount",
+          "| ReceiptID | Amount |\n| --- | --- |\n| RA-1 | 1,666 |\n| RA-2 | 10,000 |\n| RA-5 | 1,666 |"
+        ],
+        [
+          "② CustomerID",
+          "| CustomerID |\n| --- |\n| C-2 |\n| C-2 |\n| C-2 |"
+        ],
+        [
+          "③ Follow-up / 纠错变式",
+          "| CustomerID | Amount |\n| --- | --- |\n| C-2 | 1,666 |\n| C-2 | 10,000 |\n| C-2 | 1,666 |"
+        ]
+      ],
+      "chapter_id": "07",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-14",
+      "number": 14,
+      "title": "AND、OR 与容易漏掉的其他客户",
+      "prompt_ids": [
+        "ac-m062",
+        "ac-m064"
+      ],
+      "answer_ids": [
+        "ac-m063",
+        "ac-m065"
+      ],
+      "point_ids": [
+        "07-2"
+      ],
+      "kind": "自编组合条件题",
+      "reference_zh": "① C-2 AND Amount≥10,000 只保留 RA-2，10,000。② C-2 OR Amount≥10,000 保留 RA-1、RA-2、RA-4、RA-5。RA-4 虽不是 C-2，却满足金额条件。③ 改成 C-1 OR Amount≥10,000：RA-3 因客户条件、RA-2 与 RA-4 因金额条件保留。同一行两条件都真也只列一次，无 ORDER BY 时不限定行序。",
+      "reference_en": "1. C-2 AND Amount>=10,000 retains only RA-2. 2. C-2 OR Amount>=10,000 retains RA-1, RA-2, RA-4 and RA-5: RA-4 qualifies through its amount. 3. With C-1 OR Amount>=10,000, RA-3 qualifies through its customer and RA-2/RA-4 through their amounts. A source row is not duplicated just because both conditions are true. No row order is required without ORDER BY.",
+      "feedback": "首次 AND 正确，OR 漏 RA-4；随后 C-1 变式全部行与原因正确。不要把首次漏行隐去，也不要把纠正后仍标为持续不会。",
+      "hints": "显式检查 RA-4 的客户 False、金额 True，并要求下一题给每行标保留原因。",
+      "outputs": [
+        [
+          "① AND",
+          "| ReceiptID | Amount |\n| --- | --- |\n| RA-2 | 10,000 |"
+        ],
+        [
+          "② OR",
+          "| ReceiptID | Amount |\n| --- | --- |\n| RA-1 | 1,666 |\n| RA-2 | 10,000 |\n| RA-4 | 32,600 |\n| RA-5 | 1,666 |"
+        ],
+        [
+          "③ Follow-up",
+          "| ReceiptID | Amount |\n| --- | --- |\n| RA-2 | 10,000 |\n| RA-3 | 7,200 |\n| RA-4 | 32,600 |"
+        ]
+      ],
+      "chapter_id": "07",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-15",
+      "number": 15,
+      "title": "BETWEEN、IS NULL 与 NOT 的未知值",
+      "prompt_ids": [
+        "ac-m067"
+      ],
+      "answer_ids": [
+        "ac-m068"
+      ],
+      "point_ids": [
+        "07-3",
+        "07-4"
+      ],
+      "kind": "课堂余额表简化改编",
+      "reference_zh": "① BETWEEN 0 AND 75000 包含两端，输出 BA-8，75,000 和 BA-9，0。② IS NULL 输出 BA-6、BA-7，余额均 NULL；SELECT * 保留两列。③ NOT(Balance≥50000) 仅输出 BA-9，0。BA-8 的比较为 True，取反 False；BA-6、BA-7 的比较为 Unknown，取反仍 Unknown，WHERE 不保留。",
+      "reference_en": "1. BETWEEN 0 AND 75000 includes both endpoints, returning BA-8 (75,000) and BA-9 (0). 2. IS NULL returns BA-6 and BA-7, both with NULL balances; SELECT * returns both columns. 3. NOT(Balance>=50000) returns BA-9 only. BA-8 becomes False after NOT; NULL comparisons remain Unknown after NOT, so WHERE excludes them.",
+      "feedback": "结果均正确；当时理由“WHERE 只保留明确成立”成立，补讲将 NOT Unknown 仍 Unknown 展开。该补讲不是另一次本人复测。",
+      "hints": "",
+      "outputs": [
+        [
+          "① BETWEEN",
+          "| AccountID | Balance |\n| --- | --- |\n| BA-8 | 75,000 |\n| BA-9 | 0 |"
+        ],
+        [
+          "② IS NULL",
+          "| AccountID | Balance |\n| --- | --- |\n| BA-6 | NULL |\n| BA-7 | NULL |"
+        ],
+        [
+          "③ NOT",
+          "| AccountID | Balance |\n| --- | --- |\n| BA-9 | 0 |"
+        ]
+      ],
+      "chapter_id": "07",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-16",
+      "number": 16,
+      "title": "四类机器学习的训练依据",
+      "prompt_ids": [
+        "ac-m069"
+      ],
+      "answer_ids": [
+        "ac-m070"
+      ],
+      "point_ids": [
+        "08-1"
+      ],
+      "kind": "按课堂会计应用改编",
+      "reference_zh": "① 无监督学习：没有给定舞弊标签，寻找不寻常记录。② 半监督学习：500 份有标签和 9,500 份无标签共同参与训练。③ 强化学习：系统选择审查行动，根据发现情况与耗时的反馈调整策略；题设反馈在此承担奖励作用。④ 监督学习：历史发票有会计已确认科目，学习输入到目标标签的映射。监督标签不一定都必须人工产生。",
+      "reference_en": "1. Unsupervised learning searches for unusual patterns without supplied fraud labels. 2. Semi-supervised learning jointly uses the 500 labelled and 9,500 unlabelled contracts. 3. Reinforcement learning selects review actions and improves a policy using outcome/time feedback as rewards. 4. Supervised learning uses confirmed expense-category labels to learn an input–target mapping. Labels need not always be manually produced.",
+      "feedback": "四项判断及关键依据正确；强化学习需奖励与策略目标，不能仅凭一般反馈闭环推广判断。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "08",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-17",
+      "number": 17,
+      "title": "异常是否证明造假，半监督省什么成本",
+      "prompt_ids": [
+        "ac-m072"
+      ],
+      "answer_ids": [
+        "ac-m073"
+      ],
+      "point_ids": [
+        "08-2",
+        "08-3"
+      ],
+      "kind": "自编应用题",
+      "reference_zh": "① 不接受造假已被证明的说法。异常仅为核查线索，应检查原始凭证、年终业务理由、授权和记录。② 半监督利用无标签资料，减少逐份专家标注的工作与成本；但总部采购标签可能不足以覆盖分支租赁、服务合同，分布与代表性差异可影响学习。无标签数据多不能自动消除这种风险，也无需自行断言标签定义已错。",
+      "reference_en": "1. An anomaly is a review lead, not proof of fraud. Verify source documents, the year-end business rationale, authorisation and related records. 2. Semi-supervised learning reduces expert-labelling work by using unlabelled data. However, headquarters procurement labels may not adequately guide learning for branch leases and service contracts. Representation and distribution differences can harm reliability; more unlabelled data do not automatically solve this, and the question does not establish that the label definition itself is wrong.",
+      "feedback": "核心分析正确。代表性与分布差异有题面依据；“目标标签有偏差”只可作为一般待查，不能写成本题已确认缺陷。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "08",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-18",
+      "number": 18,
+      "title": "OCR、NLP、RPA、生成式 AI 与深度学习",
+      "prompt_ids": [
+        "ac-m075",
+        "ac-m077"
+      ],
+      "answer_ids": [
+        "ac-m076",
+        "ac-m078"
+      ],
+      "point_ids": [
+        "09-1"
+      ],
+      "kind": "自编流程分类＋纠错变式",
+      "reference_zh": "① 扫描发票转文字：OCR。② 从合同句子提取付款条件：NLP。③ 按规则转交审批：RPA。④ 按核准数据草拟费用说明：Generative AI。⑤ 多层神经网络票据识别：Deep Learning。①与⑤可同时描述采用深度学习实现的 OCR：前者说任务，后者说技术。OCR 不必用机器学习，深度学习本身属于机器学习。变式只用金额、日期、科目找异常：属于 Deep Learning，不属于 OCR，因为没有图片文字识别任务。",
+      "reference_en": "1. Converting scanned invoice text is OCR. 2. Extracting payment terms is NLP. 3. Routing approvals by preset rules is RPA. 4. Drafting an expense explanation is generative AI. 5. A multilayer neural network uses deep learning. Items 1 and 5 can describe the same deep-learning-based OCR module: one names the task, the other its technique. OCR need not use machine learning, while deep learning is itself a machine-learning approach. The numerical-transaction anomaly follow-up uses deep learning but is not OCR because it does not recognise text in images.",
+      "feedback": "前五项准确；首次把 OCR 与 Deep Learning 当两种不同方法，需要改成不同分类层次。讲解后数值异常变式回答正确。",
+      "hints": "提示先问“做什么任务”，再问“用什么模型技术”，不要默认术语互斥。",
+      "outputs": [],
+      "chapter_id": "09",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-19",
+      "number": 19,
+      "title": "供应商：两项关切、Question 与 Prompt",
+      "prompt_ids": [
+        "ac-m079"
+      ],
+      "answer_ids": [
+        "ac-m080"
+      ],
+      "point_ids": [
+        "10-1",
+        "10-2"
+      ],
+      "kind": "自编角色应用题",
+      "reference_zh": "关切：三个月后赊销款能否收回、客户财务是否稳定。Question 可写“现有资料对客户三个月后支付赊销货款的能力提供什么证据，还缺什么资料？”Prompt：请作为考虑三个月赊销的供应商，仅用所给近两年年报分析现金、短期到期义务与回款情况，引用公司、年度、数值及页码；区分已有事实、风险和缺失资料。若缺少当前现金与到期安排，应说明不能确认三个月后一定付款，不编造数据。",
+      "reference_en": "The supplier is concerned about collection of the trade receivable in three months and the customer's financial stability. A suitable question is: What evidence supports payment capacity in three months, and what is missing? Prompt: Act as a supplier considering three-month trade credit. Use only the supplied two annual reports to examine cash, near-term obligations and collections. Cite company, period, figures and pages. Separate facts, risks and missing evidence. If current cash and maturity information are unavailable, state that timely payment cannot be confirmed; do not invent data.",
+      "feedback": "两项关切与 Prompt 的主要要素正确。Question“近期财务状况是否良好”太宽，应落到三个月付款决定。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "10",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-20",
+      "number": 20,
+      "title": "Ratio 与 Trend，以及“流动比率没教过”",
+      "prompt_ids": [
+        "ac-m081",
+        "ac-m083",
+        "ac-m085"
+      ],
+      "answer_ids": [
+        "ac-m082",
+        "ac-m084"
+      ],
+      "point_ids": [
+        "11-1"
+      ],
+      "kind": "自编选模题＋本人教学追问",
+      "reference_zh": "① 比较流动资产与流动负债、关注近期偿付，适合 Ratio Analysis。流动比率为流动资产/流动负债；用两项各占同一总资产的比例再相除，也可在口径一致、分母非零时得到相同比值，但只算占比还没有完成比率。② 观察过去三年收入与营业利润变化，适合 Trend Analysis。关于你的追问：此前确实未先完整教流动比率，不能把未知公式当作默认前提；这不属于本人错误。比率也不保证三个月有足额现金。",
+      "reference_en": "1. Ratio analysis suits the relationship between current assets and current liabilities. The current ratio is current assets/current liabilities. Dividing their respective shares of the same non-zero total-asset base yields the same ratio if scopes match, but listing shares alone is incomplete. 2. Trend analysis suits changes in revenue and operating profit over three years. The current-ratio concept had not been fully taught before the question; the learner's request for that explanation is a teaching gap, not a student error. The ratio alone cannot guarantee short-term cash availability.",
+      "feedback": "两项模型选择正确。保留原问“这个流动比率你之前没教我吧？”；总结补前置桥，不把它改写成用户不认真或原算法必错。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "11",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-21",
+      "number": 21,
+      "title": "原料涨价情景与供应商议价力量",
+      "prompt_ids": [
+        "ac-m085",
+        "ac-m087"
+      ],
+      "answer_ids": [
+        "ac-m086",
+        "ac-m088",
+        "ac-m089"
+      ],
+      "point_ids": [
+        "11-2"
+      ],
+      "kind": "自编选模＋小变式",
+      "reference_zh": "① 情景分析：在原料价格上涨 10%、售价不变等假设下，利润和现金需求会怎样变化？要列成本结构与付款假设，不能无数据硬算。② 五力分析应问供应商集中、替代性与切换成本怎样影响议价能力及利润压力，而不只重复“若涨价后果怎样”。变式有多家能力相当替代供应商、切换成本低，原供应商议价能力可能减弱，因为企业更容易转向替代来源。",
+      "reference_en": "1. Scenario analysis asks how a 10% input-price rise, with selling prices unchanged, would affect profit and cash needs under explicit cost/payment assumptions. 2. Five-forces analysis asks how supplier concentration, substitutes and switching costs affect bargaining power and margin pressure. In the follow-up, comparable alternative suppliers and low switching costs may weaken the original supplier's power because the buyer can switch more readily.",
+      "feedback": "模型选择正确；第二题 Question 起初更像情景后果，需补竞争机制。小变式解释正确；ac-m088 的“员工供应商”随后由 ac-m089 修正，不当两次独立答题。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "11",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-22",
+      "number": 22,
+      "title": "杜邦、SWOT、Z-score 与财报预测",
+      "prompt_ids": [
+        "ac-m091"
+      ],
+      "answer_ids": [
+        "ac-m092",
+        "ac-m093"
+      ],
+      "point_ids": [
+        "11-3",
+        "11-4"
+      ],
+      "kind": "自编识别题",
+      "reference_zh": "① 杜邦：区分 ROE 来自利润率、资产使用效率还是杠杆；“每元权益支撑多少资产”是相关杠杆问题。② SWOT：整理内部优势弱点与外部机会威胁，外部竞争威胁问题切题。③ Altman Z-score：困境预警，风险分区须对应适用版本，不等于确定破产。④ Financial Statement Forecasting：销量预测是起点；完整问题应问在销量、售价、成本及收付款假设下，未来收入、利润与现金需求如何变化。原题只要求任选一项具体 Question，额外写第四项问题不因此产生新增必答要求。",
+      "reference_en": "1. DuPont separates profit margin, asset use and leverage as drivers of ROE; assets supported per unit of equity is a relevant leverage question. 2. SWOT distinguishes internal strengths/weaknesses and external opportunities/threats. 3. Altman Z-score supports distress assessment with an applicable version; a risk zone is not certain bankruptcy. 4. Financial statement forecasting links sales, prices, costs and collection/payment assumptions to future revenue, profit and cash needs. The original task required a specific question for only one chosen model; the learner's additional forecasting question is an opportunity for improvement, not an extra compulsory requirement.",
+      "feedback": "四项配对正确，前三项问题切题。仅预测销量未完整进入财务结果，可改进；但必须保留原题“任选一项”的要求，不能将多写内容当作漏答原任务。ac-m092 是被后续完整提交包含的片段。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "11",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-23",
+      "number": 23,
+      "title": "两个 AI 都写 1,200，年报却写 1,000",
+      "prompt_ids": [
+        "ac-m094"
+      ],
+      "answer_ids": [
+        "ac-m095"
+      ],
+      "point_ids": [
+        "12-1"
+      ],
+      "kind": "自编证据核验题",
+      "reference_zh": "① 数字与原年报 1,000 万元不符，且所引第 88 页不支持收入结论，是两个明确可靠性问题。② 两工具一致仍不能证明正确，可能重复同样错误，未增加独立事实证据。③ 回原年报定位数字和引用；核公司、年度、币种与单位并复算关键结果。要求标明缺失资料、事实与推断，不能凭猜测补数。",
+      "reference_en": "1. The reported 1,200 conflicts with the annual report's 1,000, and page 88 does not support the revenue claim. 2. Agreement between two tools is insufficient: they may repeat the same error and provide no independent factual evidence. 3. Verify the amount and citation against the original report; check company, period, currency and units, and recalculate key results. Flag missing data and distinguish facts from inferences instead of inventing values.",
+      "feedback": "三问正确；可把“一致不证明正确”的原因更直接写为可能重复同一种错误。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "12",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-24",
+      "number": 24,
+      "title": "删性别、只复核前 20% 与反馈循环",
+      "prompt_ids": [
+        "ac-m096",
+        "ac-m098"
+      ],
+      "answer_ids": [
+        "ac-m097",
+        "ac-m099"
+      ],
+      "point_ids": [
+        "13-1",
+        "13-2"
+      ],
+      "kind": "根据 AI Bias 虚构案例机制改编＋跨课追问",
+      "reference_zh": "① 删除性别仍可能由校名等代理特征传递性别信息，不能保证消偏。② 只复核前 20% 看不到自动拒绝者中的错拒，不能发现所有不合理拒绝。③ 模型决定使某群体更少被录用，新录用结果再训练可能继续强化偏好。改进至少选两项并解释：核历史录用标签是否代表岗位能力；查代理影响；按群体检查错误；抽查被拒者并允许纠正；监测更新。与 IS5113 内容相近，但本课聚焦题设招聘机制，不自动扩成另一门课全部伦理理论。",
+      "reference_en": "1. School names may act as gender proxies after the gender field is removed. 2. Reviewing only the top 20% cannot reveal all unjustified rejections among automatically rejected applicants. 3. Reusing hiring outcomes can reinforce bias: exclusion changes the data used for later training. Appropriate controls include validating hiring labels against job competence, checking proxy effects and group errors, reviewing some rejected cases with correction authority, and monitoring retraining outcomes. These mechanisms overlap with IS5113, but this course's answer should remain tied to the given recruitment scenario.",
+      "feedback": "三问与针对性措施正确。保留你主动追问与 IS5113 的联系，不把跨课讨论算作一次额外知识检测。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "13",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-25",
+      "number": 25,
+      "title": "混合检测：金额、重要性与 SQL",
+      "prompt_ids": [
+        "ac-m100",
+        "ac-m105",
+        "ac-m107"
+      ],
+      "answer_ids": [
+        "ac-m101",
+        "ac-m103",
+        "ac-m106"
+      ],
+      "point_ids": [
+        "01-3",
+        "03-3",
+        "07-4",
+        "14-1"
+      ],
+      "kind": "自编阶段检测＋教师反馈更正",
+      "reference_zh": "① 存货共同比 200/1,000=20%，240/1,600=15%，下降 5 个百分点；金额增加不保证占比上升。② 更正利润 20−30=−10 万元，盈变亏可能影响决定，因此不能只因收入占比低就忽略。原答“跟金额大小没有关系”过度，重要性仍结合金额、性质和情境。③ SQL 输出三行见表；R4 的客户条件 False、金额比较 Unknown，False OR Unknown 为 Unknown，WHERE 不保留。不是所有含 NULL 的行都必删。",
+      "reference_en": "1. Inventory is 20% and then 15% of total assets, a fall of 5 percentage points despite a higher amount. 2. Corrected profit is 20−30=−10 (ten-thousand units). The change from profit to loss may affect decisions. A small revenue share is insufficient to dismiss it, but amount still matters alongside nature and context. 3. The full query output is below. For R4, False OR Unknown is Unknown, so WHERE excludes it. This does not imply that every row containing NULL must be excluded.",
+      "feedback": "现行更正判定：①正确；②部分正确（概念过度概括）；③输出与结论正确。早先笼统称整组正确，后由你指出判答规则和参考答案未落实，教师已更正。此处保留两次用户提醒，不能把教学遗漏记成学生错误。",
+      "hints": "当时补齐参考答案，并明确严格判答不等于制造错误；R4 理由简短不证明本人误认所有 NULL 都删除。",
+      "outputs": [
+        [
+          "③ SQL",
+          "| CustomerID | Amount |\n| --- | --- |\n| C-1 | 8,000 |\n| C-2 | 12,000 |\n| C-1 | 12,000 |"
+        ]
+      ],
+      "chapter_id": "14",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-26",
+      "number": 26,
+      "title": "混合检测：两事件连线、同名客户与学习技术",
+      "prompt_ids": [
+        "ac-m102",
+        "ac-m109",
+        "ac-m111",
+        "ac-m113",
+        "ac-m115"
+      ],
+      "answer_ids": [
+        "ac-m108",
+        "ac-m110",
+        "ac-m112",
+        "ac-m114"
+      ],
+      "point_ids": [
+        "04-2",
+        "05-2",
+        "09-1",
+        "14-1"
+      ],
+      "kind": "自编＋Case 4 思路改编；含端点纠错",
+      "reference_zh": "① 从餐厅视角，Purchase 已发生，Cash Disbursement 尚未发生，外部参与者是供应商。问句指定“两种交换事件”，故 Purchase—Cash Disbursement 是 Duality，不要求同时发生。Purchase—Inventory 是另一条 Stockflow；不能用它回答所问连线。支付活动—现金则为 Stockflow，事件—资源。② 同名同龄不足以认定 C01、C02 为同一实际客户，所以不能仅据表认定违反 One Fact, One Place。③ 有会计确认的费用科目标签，所以 Supervised Learning；多层神经网络，所以 Deep Learning；不识别图片文字，所以不是 OCR。这些分类轴可并存。",
+      "reference_en": "1. From the restaurant's perspective, Purchase has occurred and Cash Disbursement has not; the supplier is the external agent. The two exchange events are linked by duality and need not be simultaneous. Purchase–Inventory is a different stockflow relationship. Payment–Cash is also stockflow, linking an event and a resource. 2. Equal names and ages do not establish that C01 and C02 are one person, so duplication is not proved. 3. Confirmed expense labels support supervised learning; a multilayer network supports deep learning; no image-text recognition means the task is not OCR. These classifications describe different axes.",
+      "feedback": "首次①部分正确：发生状态与外部参与者正确，关系误选 Stockflow；②正确；③分类正确但监督与深度学习两项题面依据漏写。你随后正确改为 Duality，并明确追问怎样看端点；补讲后支付活动—现金小变式正确。后两题参考答案曾被漏给，由你提醒后补齐，属于教师交付遗漏。",
+      "hints": "提示把本问写成 A—?—B，圈“这两种交换事件”，回指 Purchase 与 Cash Disbursement；不是否定你想到的另一条正确 Stockflow。",
+      "outputs": [],
+      "chapter_id": "14",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-27",
+      "number": 27,
+      "title": "一张三行财务表：投资者、AI 判断与债权人",
+      "prompt_ids": [
+        "ac-m113",
+        "ac-m117"
+      ],
+      "answer_ids": [
+        "ac-m116"
+      ],
+      "point_ids": [
+        "10-2",
+        "12-1",
+        "14-1"
+      ],
+      "kind": "自编综合表题",
+      "reference_zh": "① 投资者可关注收入增长能否转成持续盈利、增长是否伴随回款风险：收入 1,000→1,300，净利 100→80，应收 100→260，单位万元。Trend Question 可问两年收入、利润与应收怎样变化，增长质量还需什么证据。② A 有支持：收入增加 300；B 错：净利减少 20；C 证据不足：应收增加 160、同比 160% 不证明虚构销售。③ 债权人 Prompt 应仅归纳本表可见变化，明确不能据此判断三个月偿付；另列可动用现金、三个月到期义务金额日期、应收预计收款等缺口，引用已给数值，不补造结论。成本上升只可待查，不能由净利下降直接确认。",
+      "reference_en": "1. An investor may question sustainable profitability and collection risk: revenue rises from 1,000 to 1,300, net profit falls from 100 to 80, and receivables rise from 100 to 260, all in ten-thousand units. Ask how these trends affect the quality of growth and what evidence is missing. 2. A is supported (revenue +300); B is false (profit −20); C lacks evidence because a 160 increase, or 160%, in receivables does not prove fictitious sales. 3. Instruct the AI to describe only supported changes and state that three-month repayment cannot be determined. Request available cash, amounts/dates of obligations due and expected collections; cite supplied values without inventing data. Higher costs are a possible explanation requiring evidence, not a confirmed cause.",
+      "feedback": "①关切与趋势有依据，若问“为何成本增”需保留其他原因；②正确；③角色/资料/任务/证据正确，但初答未明确不能作偿付结论，缺口需具体到金额、时间与现金来源。原判整体部分正确。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "14",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-28",
+      "number": 28,
+      "title": "补答：不能判断什么，还缺哪两类资料",
+      "prompt_ids": [
+        "ac-m117"
+      ],
+      "answer_ids": [
+        "ac-m118"
+      ],
+      "point_ids": [
+        "10-2"
+      ],
+      "kind": "综合题定向补答",
+      "reference_zh": "仅凭所给收入、净利润和应收账款表，不能判断未来三个月偿付能力。至少还需当前可动用现金及已确认可用的短期资金，以及未来三个月应付账款等到期义务的金额和支付日期；应收回款时间也有帮助。此处“流动资金”要避免被误解为所有流动资产都能即刻付款。",
+      "reference_en": "The revenue, profit and receivables table alone is insufficient to determine repayment capacity over the next three months. At minimum, obtain currently available cash/confirmed short-term funding and the amounts and payment dates of obligations due in that period. Expected collection timing is also useful. Current assets should not automatically be treated as immediately available cash.",
+      "feedback": "补答正确，补齐结论限制与两类资料缺口。是在明确提示后的修正，不是新的无提示完整题通过。",
+      "hints": "",
+      "outputs": [],
+      "chapter_id": "10",
+      "reference_status": "author_revision_reference_not_official"
+    },
+    {
+      "id": "case-29",
+      "number": 29,
+      "title": "自编模拟第一部分：三题完整复盘",
+      "prompt_ids": [
+        "ac-m119",
+        "ac-m122"
+      ],
+      "answer_ids": [
+        "ac-m120",
+        "ac-m121"
+      ],
+      "point_ids": [
+        "01-3",
+        "03-3",
+        "07-4",
+        "14-1"
+      ],
+      "kind": "自编模拟；不是教师 mock 或认证往年卷",
+      "reference_zh": "第一题：不同意。更正利润 8−12=−4 万元；遗漏仅占 20,000 万元收入的 0.06%，但改变盈亏，可能影响使用者判断，应结合金额、性质和情境。\n\n第二题：存货 600/3,000=20%、1,000/4,000=25%，上升 5 pp；PP&E 1,800/3,000=60%、1,800/4,000=45%，下降 15 pp。PP&E 两年均 1,800 万元，净额没减少，变化来自总资产分母增加。\n\n第三题：A 的完整输出见表；P3 客户条件为 True、金额比较为 Unknown，True OR Unknown=True，所以保留。B 输出 P1、P4、P5；P3 的金额比较 Unknown，NOT 后仍 Unknown，WHERE 只留 True，所以不保留。无 ORDER BY，原答行序有效。",
+      "reference_en": "Question 1: Disagree. Corrected profit is 8−12=−4 in ten-thousand units. The expense is only 0.06% of revenue, but changes profit to loss and may affect decisions; assess amount, nature and context.\n\nQuestion 2: Inventory is 20% then 25%, up 5 percentage points. PP&E is 60% then 45%, down 15 percentage points. Its amount remains 1,800 in both years; total assets, the denominator, increased.\n\nQuestion 3: Complete outputs are below. A retains P3 because True OR Unknown=True. B returns P1, P4 and P5. P3's amount comparison is Unknown and NOT leaves it Unknown; WHERE retains only True. The learner's row order is valid because no ORDER BY is specified.",
+      "feedback": "所有计算与 SQL 输出正确。当时整组判为部分正确，原因仅为 B 的解释未展开 NOT Unknown，不能说 SQL 结果错误。原答已经写出 NULL 和不保留，改进点是取反机制的明确性。ac-m120 为未完成提交片段，ac-m121 为完整提交，不计两次模拟，也没有正式分数。",
+      "hints": "",
+      "outputs": [
+        [
+          "第三题 A / Question 3A",
+          "| CustomerID | Amount |\n| --- | --- |\n| C-1 | 5,000 |\n| C-2 | 15,000 |\n| C-1 | NULL |\n| C-3 | 22,000 |"
+        ],
+        [
+          "第三题 B / Question 3B",
+          "| ReceiptID |\n| --- |\n| P1 |\n| P4 |\n| P5 |"
+        ]
+      ],
+      "chapter_id": "14",
+      "reference_status": "author_revision_reference_not_official"
+    }
+  ],
+  "messages": {
+    "ac-m019": {
+      "id": "ac-m019",
+      "role": "assistant",
+      "timestamp": "2026-11-27T05:01:22.144Z",
+      "text": "**应该先有整张地图，再进入分支，最后才做题。** 刚才直接从一道题开始，没有先建立知识之间的连接，节奏太快了。\n\n这门课可以围绕一个问题来理解：\n\n**企业发生了业务，我们怎样把它变成信息，再借助 AI，帮助人作出有依据的判断？**\n\n先看这条主线：\n\n**真实业务 → 整理信息 → 选择分析角度 → 用 AI 协助 → 核验结果 → 作出判断**\n\n我们用同一家咖啡店贯穿全课。它每天卖咖啡、采购原料、收款、付租金、安排员工。课程的不同部分，其实是在观察同一家店的不同问题。\n\n| 地图分支 | 它解决什么问题？ | 用咖啡店来理解 |\n|---|---|---|\n| **① 会计与财务报表** | 哪些事情属于企业？这些数字表示什么？ | 老板个人支出与店铺支出要分清；利润表看一段时间的经营表现，资产负债表看某一天的财务状况。 |\n| **② REA 与数据库** | 怎样保留、组织和查找具体业务细节？ | 一笔销售卖了什么、由谁处理、顾客是谁。REA 用“资源—事件—参与者”组织业务，再用数据表与 SQL 查询。 |\n| **③ AI 技术** | 哪些任务可以交给什么技术协助？ | 识别票据文字、理解合同内容、执行固定重复步骤、草拟分析说明，需要的能力各不相同。 |\n| **④ 分析方法与使用者** | 应该怎样分析？分析是为了谁的决定？ | 共同比看成本占收入多少；趋势分析看销售怎样变化。投资者关心回报，债权人关心能否按时还款，提问方向也不同。 |\n| **⑤ 结果核验与风险** | 数字有依据吗？结论会不会出错或不公平？ | AI 引用的数字要回原资料核对；招聘工具沿用有偏的历史资料，可能继续放大偏见。 |\n\n其中，前两条是看企业的**两种互补视角**：\n\n- **财务报表**把很多业务汇总起来，告诉我们企业整体怎样。\n- **业务数据库**保留更细的记录，帮助追问具体发生了什么。\n\n而后面三条，是学习怎样使用这些信息。这里先分清一个关键关系：**会计和数据库组织信息，分析方法决定观察角度，AI 协助执行任务，最后由人核验和判断。** AI 也可以参与前面的识别与记录，并非只能分析已经做好的报表。\n\n我们接下来按这个深度逐层展开：\n\n1. **先看全景**：知道每块的用途，以及它为什么与其他部分相连。\n2. **再看一个分支的内部结构**：例如会计先分企业与老板、记录期间，再进入报表。\n3. **然后讲具体方法**：用一个小例子说明对象、步骤和理由，再接英文术语。\n4. **最后让你尝试**：按实际卡点提示、换条件检验，逐步走向综合模拟。\n\n当前考试阶段沿这条路线走：\n\n**假设、约束与交易识别 → 两张报表与共同比 → REA／关系表原则 → 简单 SQL → AI 学习方式与技术 → 模型／角色提问 → 幻觉与偏见 → 模拟、复盘和补弱。**\n\n逐笔记账、T 账户、多重性与转表、JOIN、回归实作等仍属于完整地图，按你的策略在考内训练和模拟完成后补学。**先介绍它们在地图上的位置，之后再深入学习。**\n\n原来的咖啡店小题先暂停。下一步先展开第一条分支：**会计为什么必须先分清“企业的钱”和“老板的钱”**，讲清这层关系后再用题目检验。\n\n已保存[本轮导览与反馈](D:/上课资料/CityU/AC6761_Artificial_Intelligence_Accounting/review/final-2026/sessions/2026-11-27-01-U01-overview.md)，并更新当前路线；未升级掌握状态。GitHub 与共享看板同步待总监督收尾。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 635
+    },
+    "ac-m024": {
+      "id": "ac-m024",
+      "role": "assistant",
+      "timestamp": "2026-12-05T07:11:31.425Z",
+      "text": "我们就按你说的来：**以做题为目标，每组先讲清概念和判断逻辑，再示范一道，随后你做题，我根据你的答案纠错、加变式。** 期中前学过的内容先唤醒，答得顺就往前推进；新知识会先搭好理解的桥。\n\n复习顺序沿着课程逻辑走：\n\n**会计判断 → 两张报表与共同比 → REA／关系表 → 简单 SQL → AI 技术 → 分析模型与角色提问 → 幻觉、偏见 → 综合模拟与补弱。**\n\n你提供的 cheatsheet、Case／Quiz 会穿插使用。不过，新收资料的年份和官方真题身份尚未证实，部分题目与已有课堂题重复；我们按本期最后课范围筛选，不把旧材料里的 T 账户、JOIN、回归重新列为考前必练。\n\n现在开始第一组：**会计假设——看到业务情境，判断它依赖什么基本设定。**\n\n它位于整张地图的第一步：企业发生业务后，要先确定**记谁的账、记哪个期间、用什么表达，以及按什么经营前提编报**。最后课要求至少熟悉四项中的三项，我们先把四项一起分清。\n\n| 假设 | 通俗意思 | 读题时抓什么 |\n|---|---|---|\n| **会计主体（Business Entity）** | 企业的账与老板个人的账分开。 | 这件事属于企业，还是老板私人生活？ |\n| **会计分期（Time Period）** | 企业可以一直经营，但我们把它切成月、季度、年度来报告。 | 为什么能在企业尚未结束时计算某段期间的表现？ |\n| **货币计量（Monetary Unit）** | 财报中的交易与事项用货币金额表达，不能随意给无法可靠计量的东西编一个金额。 | 这项信息有没有可靠的金额依据？ |\n| **持续经营（Going Concern）** | 编报时以企业将继续经营为前提，而非即将关闭、清算。 | 是按继续营运，还是按准备结束经营来考虑？ |\n\n这些是编报的基本设定，**持续经营也不等于保证企业永远不会倒闭**。\n\n先看我怎样把情境接到知识上。以下是自编示范：\n\n> 老板用店铺账户支付自己的家庭旅游费，并想把它列为店铺经营费用。\n\n判断时分三步：\n\n1. **找关键事实**：这是家庭旅游，属于老板个人生活。\n2. **选对应概念**：题目在混淆企业与老板，应用会计主体假设。\n3. **给结论和理由**：不能把它当作店铺经营费用；付款账户不会改变支出的私人用途。\n\n可用的英文表达是：\n\n> The business entity assumption separates the business from its owner's personal affairs.\n\n再留意一个边界：**老板向店铺投入资金，确实改变了企业的资金，可以记录。** 主体假设要求分清双方，并不是把所有与老板有关的事项都排除。\n\n现在你做一组浅题。**以下是按当前考点设计的自编练习，不是历年真题。**\n\n**①** 一家公司打算长期经营，但仍在每个季度末计算该季度的收入和费用。这里主要体现哪个假设？\n\n**②** 经理认为员工非常忠诚，却没有可靠估值依据，便直接把“员工忠诚度”记成价值 50 万元的资产。这里最相关的是哪个假设？问题出在哪里？\n\n**③** 一家企业目前没有关闭或清算计划，编报时以继续正常经营为基础。这里体现哪个假设？它是否意味着这家公司以后一定不会倒闭？\n\n你先用中文回答，**每题写“假设名称＋题面依据或理由”**即可；记得英文名称的话可以一起写。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 753
+    },
+    "ac-m025": {
+      "id": "ac-m025",
+      "role": "user",
+      "timestamp": "2026-12-06T06:21:49.589Z",
+      "text": "1. Time Period. Time Period在计算企业某个月、季度、年的表现。\n2. Monetary unit。问题出现在员工忠诚度这个事项没有可靠的金额依据。 财报中的交易与事项用货币金额来表达。\n3. Going Concern 编报时以企业将继续经营为前提。不意味着这家公司之后一定不会倒闭。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 767
+    },
+    "ac-m026": {
+      "id": "ac-m026",
+      "role": "assistant",
+      "timestamp": "2026-12-06T06:22:51.387Z",
+      "text": "**三题都答对了，理由也成立。**\n\n① 再精确一点：会计分期的核心是**把企业持续经营的时间划分成报告期间**；计算月度、季度或年度表现是它的应用。  \n② 你抓住了“没有可靠金额依据”，不是只看到“员工忠诚度”这个词。  \n③ 你正确区分了“编报前提”和“未来保证”。\n\n接着进入会计判断分支的第二组：**两个约束——提供信息值不值得，以及信息会不会影响决定。**\n\n| 约束 | 通俗解释 | 做题时问自己 |\n|---|---|---|\n| **成本效益（Cost-benefit）** | 收集、整理和提供信息要付出成本，需要与它对决策的帮助比较。 | 为了得到这项信息，付出这些成本值不值？ |\n| **重要性（Materiality）** | 一项信息被遗漏或写错，是否可能影响使用者的决定。既看金额，也看性质和具体情况。 | 少了或错了这项信息，读者可能改变判断吗？ |\n\n注意：成本效益比较的是**提供信息的成本与好处**，不是某笔生意赚不赚钱。\n\n我先示范一道：\n\n> 公司发现一笔金额不大的管理层舞弊，经理说：“金额这么小，不重要。”\n\n这里应使用**重要性**判断。推理是：\n\n**涉及管理层舞弊 → 可能影响读者对管理层诚信及公司控制的判断 → 金额小也不能直接推出不重要。**\n\n所以做这类题，不能停在“大／小”，要继续写出：**它会怎样影响决定。**\n\n现在你试两道自编应用题：\n\n**A．** 公司考虑在内部报表增加一项详细分析。制作它每年需要额外花费 20 万元，目前尚不清楚它能给经营决策带来多大帮助。  \n应主要用哪个约束判断？还需要比较什么，才能决定是否值得制作？\n\n**B．** 公司原报利润为 5 万元。后来发现漏记费用，更正后会变成亏损 1 万元。经理说：“漏记金额占总收入的比例很小，所以不用在意。”  \n应主要用哪个约束判断？为什么仅凭“占收入比例小”还不充分？\n\n每题写**约束名称＋把题面事实接到结论的理由**即可。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 779
+    },
+    "ac-m027": {
+      "id": "ac-m027",
+      "role": "user",
+      "timestamp": "2026-12-06T06:45:55.028Z",
+      "text": "A 主要应用Cost-benefit判断，还需要比较制作这份详细分析能给决策的具体好处，以及这个分析给决策带来的影响。\nB 主要应用Materiality判断，漏记费用涉嫌财报造假，可能影响读者对公司财务合法性的判断，收入占比大小不是关键。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 788
+    },
+    "ac-m029": {
+      "id": "ac-m029",
+      "role": "assistant",
+      "timestamp": "2026-12-06T06:47:31.768Z",
+      "text": "**A 正确；B 选对了约束，但理由需要收紧。**\n\n- **A**：比较这份分析对决策的帮助，是否值得每年额外花费的 **20 万元成本**。\n- **B**：漏记可能是无意差错，题目没有足够依据判断为故意造假。最直接的理由是：**更正会让盈利变成亏损，可能改变读者对公司盈利能力的评价，因此可能具有重要性。** 金额占比仍是一个因素，但不能只看占收入的比例。\n\n这类题的答题技巧是：**用题目已经给出的事实连接判断标准，不额外补造动机。**\n\n接下来进入会计判断分支的第三组：**哪些业务或事项需要记入企业的账？**\n\n这里先唤醒三个对象：\n\n- **资产（Assets）**：企业控制、预期能带来未来好处的资源，例如现金、设备、存货。\n- **负债（Liabilities）**：企业已经承担的付款或履约义务，例如欠供应商的钱。\n- **权益（Equity）**：资产扣除负债后属于所有者的剩余部分。\n\n按本课的识别思路，要检查两个条件：\n\n**① 已经影响企业的资产、负债或权益；② 影响能够可靠计量。**\n\n注意，**“有没有收付现金”不是判断门槛**。现金只是资产的一种；企业收到设备但尚未付款，设备和欠款也可能已经发生变化。\n\n先看一道自编示范：\n\n> 店铺收到供应商报价：一台设备 2 万元。店铺尚未订购、收货或付款，也没有承担付款义务。\n\n虽然金额明确，但这只是报价，企业还没有因此取得设备或承担欠款，所以**不能仅凭报价就记成一笔购买交易**。  \n判断链是：**金额已知 ≠ 业务已经发生。**\n\n现在你判断三种情况是否需要作会计记录：\n\n**①** 店铺已经收到价值 3 万元的设备，合同约定下个月付款。\n\n**②** 公司计划明年开分店，预算 100 万元，但尚未签约、付款或开始建设。\n\n**③** 仓库存货被火灾烧毁，已经确认其账面损失为 2 万元。\n\n每项写：**“需要／不需要记录＋哪个对象已经变化，或为什么尚未变化”**。这一组先练识别，不要求写借贷分录。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 811
+    },
+    "ac-m030": {
+      "id": "ac-m030",
+      "role": "user",
+      "timestamp": "2026-12-06T07:01:42.523Z",
+      "text": "需要。设备已入库。\n不需要。尚未开始建设或签约。\n需要。存货确认毁坏。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 818
+    },
+    "ac-m032": {
+      "id": "ac-m032",
+      "role": "assistant",
+      "timestamp": "2026-12-06T07:03:40.382Z",
+      "text": "**三项都判断正确。** 你抓住了关键：设备已取得、存货已毁损，都已经影响企业资源；预算金额即使明确，也不等于业务已经发生。① 还可以补上：收到设备同时产生了欠供应商的款项。\n\n现在从“哪些事项要记录”，接到下一步：**这些记录汇总后，报表告诉我们什么？**\n\n先分清本次考试保留的两张表：\n\n| 报表 | 用人话说，它在回答什么？ | 时间特征 | 主要内容 |\n|---|---|---|---|\n| **资产负债表（Balance Sheet）** | 到这一天，企业有什么、欠什么、剩多少属于所有者？ | **某一时点**，如截至 6 月 30 日 | 资产、负债、权益 |\n| **利润表（Income Statement）** | 这一段时间，企业经营赚了还是亏了？ | **一段期间**，如 6 月 1 日至 30 日 | 收入、费用、利润或亏损 |\n\n这正好接回你答对的 **Time Period**：企业持续经营，但我们要切出一个月或一年，评价这段期间的表现。\n\n用咖啡店示范：\n\n- **6 月 30 日还有价值 8 万元的设备**：讲的是当天拥有的资源，属于资产负债表。\n- **6 月收入 5 万元、费用 3 万元**：讲的是这一个月的经营表现。在没有其他项目的简化题中，利润为 **2 万元**，属于利润表。\n\n读英文题时，先抓时间：\n\n- **as at / as of＋日期**：留意某一天的财务状况。\n- **for the month/year ended…**：留意截至该日的一个月／一年表现。\n\n还有一个常见陷阱：**期末现金余额不等于本期利润。** 借款、老板投入资金也会增加现金，却不是经营收入；购买设备会减少现金，也不等于把全部付款立即算作本期费用。\n\n现在把两张表放在同一家店里练。以下是自编简化题：\n\n**A．** 咖啡店 6 月营业收入 12 万元，费用共 9 万元，没有其他损益项目。  \n这些资料主要进入哪张表？6 月利润是多少？\n\n**B．** 截至 6 月 30 日，店铺有现金 2 万元、存货 3 万元、设备 8 万元。  \n这些资料主要进入哪张表？这三项共同属于哪一类项目？\n\n**C．** 如果 A 算出的利润与 B 的现金余额不同，能否仅凭“不相等”就认定账记错了？为什么？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 843
+    },
+    "ac-m033": {
+      "id": "ac-m033",
+      "role": "user",
+      "timestamp": "2026-12-06T07:36:15.127Z",
+      "text": "A 这些资料进income statement，利润是3万。\nB 这些资料进balance sheet，三项属于assets。\nC 不能认定记错了，因为利润≠现金余额/\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 850
+    },
+    "ac-m034": {
+      "id": "ac-m034",
+      "role": "assistant",
+      "timestamp": "2026-12-06T07:37:22.487Z",
+      "text": "**A、B 都正确。C 的结论也对，再补上原因就更完整。**\n\n利润是**一段期间的经营结果**，现金余额是**某一天剩下的现金**。例如，银行借款到账会增加现金，同时增加负债，但借款不是收入，不会因此增加利润。因此，两者不相等本身不能证明记账错误。\n\n接下来把你在 B 中识别出的 **Assets** 再分一层：**流动资产与非流动资产**。这一步是后面分析资产结构、计算共同比的基础。\n\n| 类别 | 通俗理解 | 典型例子 |\n|---|---|---|\n| **流动资产（Current Assets）** | 在较短期间或正常营业周期内变成现金、出售或耗用的资产。 | 可使用的现金、短期应收款、经营存货 |\n| **非流动资产（Non-current Assets）** | 准备用于长期经营，或长期持有的资产。 | 长期使用的机器、厂房、长期投资 |\n\n本课入门判断通常看**一年或正常营业周期，两者较长者**。营业周期就是企业从投入资金采购，到出售商品，再收回现金的一轮过程。\n\n做题时，**先看企业持有它的用途，再看预计出售、收回或使用的时间**，不要只凭物品名称判断。\n\n看一个自编示范：\n\n- 咖啡店买咖啡机，准备使用 **5 年**：长期经营设备，属于非流动资产。\n- 咖啡机经销商持有同款机器，准备在正常营业周期内卖给顾客：这是待售存货，属于流动资产。\n\n**同样是咖啡机，持有用途不同，分类就可能不同。** 不能只看它本身能用多少年。\n\n现在你判断三项，各写“流动／非流动＋依据”：\n\n**①** 客户欠公司的货款，预计两个月后收回。\n\n**②** 设备经销商的一批咖啡机，预计三个月内售出；这些机器的使用寿命为五年。\n\n**③** 企业持有一项股权投资，明确计划持续持有三年，而非短期买卖。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 859
+    },
+    "ac-m035": {
+      "id": "ac-m035",
+      "role": "user",
+      "timestamp": "2026-12-06T07:57:54.572Z",
+      "text": "1. 属于流动资产，因为是短期receivable assets。\n2. 属于流动资产，因为是正常营业周期内的Inventory。\n3. 属于非流动资产，因为是长期investment。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 866
+    },
+    "ac-m037": {
+      "id": "ac-m037",
+      "role": "assistant",
+      "timestamp": "2026-12-06T07:59:25.338Z",
+      "text": "**三项都对。** 第二项尤其关键：分类看企业为什么持有这批机器，不能只看机器能使用多久。第一项的标准英文名称通常写 **Accounts Receivable（应收账款）**。\n\n接下来从“资产属于哪一类”，进入**共同比分析（Common-size Analysis）**：比较一个项目在企业整体中占多大比例。这是本次考试仍须会算的内容。\n\n例如，两家公司分别有 40 万和 75 万存货。只看金额，第二家公司更多；但它可能只是规模更大。我们还要问：**存货各占它们总资产的多少？**\n\n计算方法是：\n\n$$\n\\text{共同比百分比}=\\frac{\\text{某个报表项目金额}}{\\text{相应基准总额}}\\times100\\%\n$$\n\n**最重要的是选对分母：**\n\n| 在哪张表计算？ | 通常用什么分母？ |\n|---|---|\n| 资产负债表 | 同一公司、同一时点的**总资产（Total Assets）** |\n| 利润表 | 同一公司、同一期间的**营业收入（Revenue／Sales）** |\n\n注意：资产负债表中的**负债、权益项目，也通常除以总资产**，不是看见负债就换成总负债。\n\n我先示范：\n\n> 某公司总资产为 150 万元，其中存货为 30 万元。\n\n$$\n\\frac{30}{150}\\times100\\%=20\\%\n$$\n\n意思是：**每 100 元资产中，有 20 元是存货。**  \n英文可以写：*Inventory accounts for 20% of total assets.*\n\n比例帮助我们比较结构，但“占比更高”本身还不能直接判断好坏，还要结合业务特点。\n\n现在做一组自编应用题，金额单位均为**万元**：\n\n| 项目 | A 公司 | B 公司 |\n|---|---:|---:|\n| 总资产 | 200 | 500 |\n| 存货 | 40 | 75 |\n| 长期借款 | 60 | 100 |\n\n另知：A 公司同期营业收入为 **300**，销售成本为 **180**。\n\n**①** A、B 两家公司的存货共同比百分比分别是多少？\n\n**②** B 的存货金额更大，是否意味着它的存货占总资产比例也更高？请用计算结果解释。\n\n**③** A 的长期借款共同比百分比、销售成本共同比百分比分别是多少？这两个计算为什么使用不同的分母？\n\n写出简单算式和解释即可。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 884
+    },
+    "ac-m038": {
+      "id": "ac-m038",
+      "role": "user",
+      "timestamp": "2026-12-06T08:16:19.628Z",
+      "text": "1. AB存货共同比百分比分别是40/200=20%，75/500=15%。\n2. 不意味着占比更高，绝对金额大小不代表占比大小。\n3. A的长期借款共同比百分比是60/200=30%，销售成本共同比百分比是180/300=60%。这两个计算的分母取决于不同表，这里销售成本的分母应该是利润表的营业收入。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 891
+    },
+    "ac-m040": {
+      "id": "ac-m040",
+      "role": "assistant",
+      "timestamp": "2026-12-06T08:18:19.490Z",
+      "text": "**全部正确。** 你不仅算对了，也说清了分母为什么不同。接下来把计算结果写成分析：**数字有什么差异，题目中的业务事实怎样解释它，以及哪些结论还不能下。**\n\n下面节选的是**教师课堂 Case 3** 的数据，金额单位为百万港元：\n\n| 公司及题设业务 | 总资产 | 厂房及设备等净额（PP&E） | PP&E 占总资产 |\n|---|---:|---:|---:|\n| CloudSoft：提供云端软件服务，实物资产需求较少 | 10,000 | 800 | 8.0% |\n| SteelForge：生产钢铁和机械，需要较多工厂和设备 | 16,000 | 9,600 | 60.0% |\n\n比例来自原题给定答案；下面的解释训练是补充练习。\n\n我先示范 CloudSoft 怎样写：\n\n> CloudSoft 的 PP&E 占总资产 8.0%，与题目给出的软件服务业务、实物资产需求较少的特点相符。\n\n这句话用了三步：\n\n**报出比例 → 联系题目业务特点 → 给出解释。**\n\n但不能继续跳成“所以它的资产使用效率更高”。**占用的资产少，不直接证明使用效率高**；还需要知道这些资产创造了多少业务成果。\n\n再补一个做变化题的工具：**百分点（percentage points）**。\n\n占比从 20% 降到 15%，下降的是：\n\n$$\n20\\%-15\\%=5\\text{ 个百分点}\n$$\n\n它描述两个百分比之间的差。另一个关键是：**占比下降，可能来自分子减少，也可能来自分母增大。**\n\n现在练两问：\n\n**① 行业解释**  \n请用一两句话解释：为什么 SteelForge 的 PP&E 占比达到 60.0%，可以与它的业务特点相联系？能否仅凭占比高就认定它经营得不好？\n\n**② 自编变式：分母改变**  \n假设下一年 SteelForge 的总资产增至 **20,000**，PP&E 净额仍为 **9,600**。\n\n- 新的 PP&E 共同比百分比是多少？\n- 比原来的 60.0% 下降多少个百分点？\n- 能否据此说 PP&E 净额减少了？说明理由。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 913
+    },
+    "ac-m041": {
+      "id": "ac-m041",
+      "role": "user",
+      "timestamp": "2026-12-06T08:36:21.525Z",
+      "text": "1. SteelForge的PP&E占比达到60%，与他的工业生产业务，厂房，设备等重资产较多的特点相符。不能仅凭占比高就认定它经营不好，资产使用效率跟资产创造的业务价值相关。\n2. 新的PP&E的共同比百分比是9600/20000=48%。比原来的60%下降了12pp，不能据此说明PP&E净额减少了，占比和净额是两个数字，占比下降可能是numerator或denominator的变化。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 921
+    },
+    "ac-m043": {
+      "id": "ac-m043",
+      "role": "assistant",
+      "timestamp": "2026-12-06T08:38:50.325Z",
+      "text": "**两问都正确，解释也到位。** 第二问落回本题，可以更明确地写：**PP&E 净额没有变，占比从 60% 降到 48%，是总资产增大造成的。** 你说的“分子或分母变化”则是分析其他题时可复用的一般思路。\n\n到这里，我们已经把“识别业务 → 读报表 → 分类资产 → 计算并解释结构”串起来了。现在进入另一条分支：**REA——把业务明细及其关系组织起来。**\n\n报表能告诉我们销售收入是多少，但仅看汇总数字，通常不知道：**卖了什么、谁卖的、卖给谁、对应哪一次收款。** REA 就围绕这类业务问题建模。\n\nREA 的三个字母分别是：\n\n| 要素 | 通俗定义 | 判断时问什么 |\n|---|---|---|\n| **Resource：经济资源** | 业务涉及、会流入或流出的有经济价值的东西，例如商品库存、现金。 | 涉及什么东西？ |\n| **Event：经济事件** | 使资源发生增减的一次业务活动，例如销售、收款、采购、付款。 | 发生了什么事？ |\n| **Agent：经济参与者** | 参与业务的人或组织。 | 谁参与了？ |\n\n其中，**内部参与者（Internal Agent）**代表本企业做事，如销售员、收银员；**外部参与者（External Agent）**是客户、供应商等业务对方。\n\n沿用讲义的曲奇情境示范：店员 Paul 把曲奇卖给 Joe，并收到货款。\n\n- **资源**：曲奇库存、现金。\n- **事件**：销售（Sale）、收款（Cash Receipt）。\n- **参与者**：Paul 是内部参与者，Joe 是外部参与者。\n\n这里最容易混的是：\n\n**Cash 是“钱这种资源”；Cash Receipt 是“收到钱这次活动”。**  \n即使销售和收款同时发生，模型仍区分这两种事件，因为它们分别对应商品流出和现金流入。\n\n现在做一组自编情境题：\n\n> 员工小陈把一袋咖啡豆交给顾客李先生，售价 50 元；收银员小王当场收取了这 50 元。\n\n**①** 指出涉及的两类资源。  \n**②** 指出发生的两种经济事件。  \n**③** 谁是内部参与者，谁是外部参与者？  \n**④** 如果只把付款时间改为下周，今天交货不变：今天是否仍有销售事件？是否已有收款事件？为什么？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 953
+    },
+    "ac-m044": {
+      "id": "ac-m044",
+      "role": "user",
+      "timestamp": "2026-12-06T08:46:59.420Z",
+      "text": "1. 涉及商品咖啡豆和交易现金。\n2. 发生了销售和收款。\n3. 员工小陈和收银员小王是internal agent，顾客李先生是external agent。\n4. 仍有销售事件，销售事件只看销售事项是否已经发生。收款事件没有，因为没有收到现金。。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 960
+    },
+    "ac-m045": {
+      "id": "ac-m045",
+      "role": "assistant",
+      "timestamp": "2026-12-06T08:48:21.219Z",
+      "text": "**四项都正确。** 第④项用 REA 的语言再说精确一点：商品已经流出，所以销售事件已发生；现金尚未流入，所以收款事件尚未发生。\n\n现在你能区分“资源、事件、参与者”，下一步练：**它们之间的连线叫什么、表示什么。**\n\nREA 有三种核心关联：\n\n- **资源流动关联（Stockflow）**：连接**事件与资源**，说明这次事件使什么资源增加或减少。\n- **参与关联（Participation）**：连接**事件与参与者**，说明谁参与了这次业务。\n- **交换关联／二元性（Duality）**：连接**相互交换的两个经济事件**。例如，企业交出商品，是为了换回货款，因此把销售与收款关联起来。\n\n把刚才的咖啡豆例子连起来：\n\n```mermaid\nflowchart LR\n    I[\"咖啡豆库存\"] ---|Stockflow| S[\"销售 Sale\"]\n    M[\"现金\"] ---|Stockflow| R[\"收款 Cash Receipt\"]\n    S ---|Participation| E[\"销售员小陈\"]\n    S ---|Participation| C[\"顾客李先生\"]\n    R ---|Participation| C\n    R ---|Participation| H[\"收银员小王\"]\n    S ---|Duality| R\n```\n\n从 **Sale** 出发读：卖出的资源是咖啡豆，参与者是小陈与李先生。再看 **Cash Receipt**：流入的资源是现金，参与者是小王与李先生。最后用 **Duality** 表明销售与收款属于这笔交换的两端。\n\n**这些线表示业务关联，不要求两件事同时发生。** 下周才付款，不会把销售与对应收款之间的关系改成别的名称。\n\n做填图题时，先判断连线两端的类别：\n\n**事件—资源 → Stockflow；事件—人 → Participation；交换事件—交换事件 → Duality。**\n\n现在换成采购场景，做一组自编变式：\n\n> 咖啡店从供应商购入咖啡豆，先收货，之后付款。采购员小周办理采购，出纳小王处理付款。\n\n请补出三条关联的名称，并各用一句话解释业务作用：\n\n**① Purchase（采购）— Inventory（存货）**\n\n**② Purchase（采购）— Supplier（供应商）**\n\n**③ Purchase（采购）— Cash Disbursement（现金支付）**\n\n不要只填名称，重点练清楚“**为什么连这两个对象**”。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 971
+    },
+    "ac-m046": {
+      "id": "ac-m046",
+      "role": "user",
+      "timestamp": "2026-12-06T08:55:09.672Z",
+      "text": "1. stockflow，采购发生，存货增加。\n2. Participation，采购发生，有对应的供应商供货。\n3. Duailty，采购发生，有相应的现金支付。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 979
+    },
+    "ac-m047": {
+      "id": "ac-m047",
+      "role": "assistant",
+      "timestamp": "2026-12-06T08:56:42.746Z",
+      "text": "**三条关联及作用都答对了。** 第③的拼写是 **Duality**。理由可以再准确一点：\n\n> 采购取得存货，现金支付付出资金；两种事件对应同一笔经济交换，不要求同时发生。\n\n你现在已经会识别 REA 的对象和核心连线。接下来补上这一分支的另一种题型：**为什么采用 REA，有什么代价？** 最后复习课要求能说明两个优点和两个缺点。\n\n| 要点 | 通俗解释与理由 |\n|---|---|\n| **优点①：整体视图（Holistic View）** | 把金额与商品、员工、客户、日期等信息联系起来，可以结合财务和非财务信息分析业务。 |\n| **优点②：流程优化（Process Optimization）** | 事件之间有关系，并保存所需时间信息时，可以寻找等待或低效环节，例如哪些销售与收款之间的间隔较长。 |\n| **缺点①：实施复杂（Complex Implementation）** | 需要设计或调整数据库、采集更多业务明细，并培训员工，带来技术与人员成本。 |\n| **缺点②：缺乏统一的 REA 报告口径（Lack of Standardization）** | 不同企业的模型、字段及定义可能不同，比较或审查时需要额外理解、核对和统一口径。 |\n\n这里有两个答题边界：\n\n- 能分析收款间隔，是因为**确实保存了日期和销售—收款关联**，不是用了 REA 就自动拥有全部信息。\n- 内部 REA 模型不同，不意味着企业对外财报可以不遵守适用的会计准则。\n\n我示范怎样把优点写成有理由的答案：\n\n> REA links sales amounts with customers and related cash receipts, allowing the company to analyse both financial results and collection patterns.\n\n这句话不只说“信息更全面”，还说出了**哪些信息被联系起来、能用于什么分析**。\n\n现在做一道自编建议题：\n\n> 一家批发企业准备采用 REA，把每笔销售与商品、销售员、客户及对应收款关联，希望既能分析销售金额，也能发现收款过程中的等待。实施需要重设计数据库、培训员工；企业还希望以后与其他公司的业务数据比较。\n\n**请给出两项优点、两项缺点，每项用一句话联系题目说明理由。**  \n可以先用中文写，关键术语能附英文就附上；重点是“观点＋为什么”，而不是只列四个名称。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 990
+    },
+    "ac-m050": {
+      "id": "ac-m050",
+      "role": "user",
+      "timestamp": "2026-12-07T06:08:27.985Z",
+      "text": "1. 优点1：Holistic view. 企业可以通过销售金额，商品，员工，客户信息联系起来，分析财务信息和非财务信息。“\n2. 优点2：Process Optimization。企业可以通过分析销售和收款之间的时间间隔来寻找等待和低效的环节进行优化。\n3. 缺点1：Complex Implementation。企业需要建立相应的数据库，在环节中采集相关信息，还需要培训人员，增加了技术和人员成本。\n4. 缺点2：Lack of standardization。企业可能会使用不同的REA模型，没有固定的口径，审查时可能需要额外的复核和理解。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1031
+    },
+    "ac-m052": {
+      "id": "ac-m052",
+      "role": "assistant",
+      "timestamp": "2026-12-07T06:10:59.159Z",
+      "text": "**四点都正确，观点和题目事实联系得清楚。** 第④点可以再补一句：不同企业的 REA 数据在比较前，也需要核对字段定义和口径，不能直接假定可比。\n\n接下来从“业务对象怎样关联”，进入**数据库表怎样保存这些关系、怎样检查错误**。\n\n先认识表：**一行是一条记录，一列是一类信息。** 例如，客户表的一行是一位客户，销售表的一行是一笔销售。\n\n两个关键概念：\n\n- **主键（Primary Key，PK）**：唯一识别本表每一行的编号，必须唯一且不能为空。例如客户表的 CustomerID。\n- **外键（Foreign Key，FK）**：在本表中引用另一张表记录的字段。例如销售表放入 CustomerID，说明这笔销售属于哪位客户。**同一客户可以购物多次，所以外键值可以重复。**\n\n再把本课的三条原则接上：\n\n| 原则 | 要检查什么？ |\n|---|---|\n| **实体完整性（Entity Integrity）** | 主键不能为空，否则缺少可靠的记录身份。 |\n| **参照完整性（Referential Integrity）** | 非空外键必须匹配被引用表中实际存在的键值，不能指向不存在的对象。是否允许空外键，还要看业务要求。 |\n| **一事一地（One Fact, One Place）** | 同一个事实不要重复存放，也不要把多个独立值塞进一个格子。 |\n\n第三条容易和“外键可以重复”混淆，先看区别：\n\n- “**S01 卖给 C01**”与“**S02 卖给 C01**”是两笔不同销售的事实，重复 C01 合理。\n- “**C01 的当前地址是某地址**”是客户的一个事实。若在每笔销售中反复保存同一个当前地址，修改时可能有的改了、有的没改，造成不一致。\n\n现在看一组自编数据。题设要求：**每笔销售必须对应一位已建档客户。**\n\n**Customer 表**\n\n| CustomerID | Name |\n|---|---|\n| C01 | 王女士 |\n| C02 | 李先生 |\n\n**Sale 表**\n\n| SaleID | CustomerID |\n|---|---|\n| S01 | C01 |\n| S02 | C01 |\n| S03 | C09 |\n| — | C02 |\n\n这里的 **— 表示空值 NULL**，不是实际编号；NULL 也不是数字 0。\n\n请回答：\n\n**①** 两张表各自的主键是什么？Sale 表中的外键是什么？\n\n**②** Sale 表有两行存在明显问题。指出是哪两行，分别违反什么原则、为什么。\n\n**③** C01 在两笔销售中重复，是否违规？这与“在每笔销售中重复保存 C01 的同一个当前地址”有什么不同？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1056
+    },
+    "ac-m053": {
+      "id": "ac-m053",
+      "role": "user",
+      "timestamp": "2026-12-07T06:53:43.745Z",
+      "text": "1. Customer的主键是CustomerID，Sale表的主键是SaleID。Sale表中的外键是CustomerID。\n2. 第四行主键值为空，违反了entity integrity原则，第三行C09客户未建档，属于不存在的客户，违反了referential integrity原则。\n3. 不违规，一个客户C01对应分别不同的两笔交易员是合理的。在每笔交易重复保存同一个客户同一个地址属于保存同一个事实，违反one fact，one place原则。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1066
+    },
+    "ac-m055": {
+      "id": "ac-m055",
+      "role": "assistant",
+      "timestamp": "2026-12-07T06:55:39.418Z",
+      "text": "**三题都正确。** 你也分清了“同一个外键值出现多次”和“同一个客户事实被重复保存”的区别。\n\n接下来补 REA 的两种扩展关联：**在真正交货之前，推介和订单怎样与商品联系起来？**\n\n先分清三种业务状态：\n\n| 状态 | 发生了什么？ | 关联名称 |\n|---|---|---|\n| **发起事件（Instigation Event）** | 开始推动业务，例如向客户介绍商品。 | 推介活动与所介绍商品之间：**Proposition** |\n| **承诺事件（Commitment Event）** | 对未来交换作出承诺，例如客户下单、企业承诺供货。 | 订单与为客户预留的商品之间：**Reservation** |\n| **实际经济事件（Economic Event）** | 商品已经交给客户，发生资源流出。 | 销售事件与售出库存之间：**Stockflow** |\n\n因此，要把前面的 Stockflow 口诀说完整：它连接的是**发生资源增减的经济事件与资源**。不能看到“事件—商品”就一律填 Stockflow，还要判断是哪种事件。\n\n用一个自编书店例子示范：\n\n- 店员向客户推荐某本书：**Proposition** 说明“推介的是什么书”。\n- 客户订购，书店承诺下周供货并预留该书：**Reservation** 说明“订单预留的是什么书”。\n- 下周真正把书交给客户：销售事件与库存通过 **Stockflow** 关联，表示书从企业流出。\n\n关键区别是：**介绍商品不等于承诺供货，承诺供货也不等于已经交货。**\n\n英文答题可抓这两个作用：\n\n- **Proposition identifies the products proposed to a customer.**\n- **Reservation identifies the inventory reserved under a commitment.**\n\n现在换情境练习：\n\n> 咖啡店向一家餐厅推介 B 系列咖啡豆。餐厅随后确认订购 10 袋，约定后天交货；咖啡店为其预留库存。目前尚未交货，也未收款。\n\n**①** 推介活动与 B 系列咖啡豆之间，是什么关联？它说明什么？\n\n**②** 销售订单与预留咖啡豆之间，是什么关联？它说明什么？\n\n**③** 目前是否已经发生实际销售事件（Sale）？后天真正交货时，Sale 与售出库存之间又是什么关联？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1088
+    },
+    "ac-m056": {
+      "id": "ac-m056",
+      "role": "user",
+      "timestamp": "2026-12-07T07:49:13.005Z",
+      "text": "1. 推介活动与B系列咖啡豆之间是proposition。说明这个状态为instigation event，也就是开始对客户销售产品。\n2. 是Reservation，说明这个状态为commitment event，也就是对未来的供货做出承诺。\n3. 目前没有发送实际销售事件，后天交货时，是Stockflow的关联，也就是Economic Event的状态。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1095
+    },
+    "ac-m058": {
+      "id": "ac-m058",
+      "role": "assistant",
+      "timestamp": "2026-12-07T07:51:13.702Z",
+      "text": "**关联名称和阶段判断都对。** 解释“关联的作用”时，再把连线两端说出来会更准确：\n\n- **Proposition**：把推介活动与 B 系列咖啡豆联系起来，说明**推介什么商品**。这里是开始推介，尚不是完成销售。\n- **Reservation**：把订单与预留的咖啡豆联系起来，说明**承诺为客户保留什么库存**。\n- **Stockflow**：把实际销售与售出库存联系起来，说明**什么资源因销售而流出**。\n\n接下来进入 **SQL 查询**：前面学会把业务存成表，现在要从表里取出需要的信息。\n\n纸上推题先按三个问题走：\n\n| 部分 | 它决定什么？ |\n|---|---|\n| **FROM** | 从哪张表取资料？ |\n| **WHERE** | 哪些行满足条件、应该留下？ |\n| **SELECT** | 留下的行，最后显示哪些列？ |\n\n语句书写顺序是 `SELECT → FROM → WHERE`，但我们理解时先找表，再筛行，最后选列。\n\n下面根据课堂收款例，简化为三列并调整字段名，表名为 **CashReceipt**：\n\n| ReceiptID | CustomerID | Amount |\n|---|---|---:|\n| RA-1 | C-2 | 1,666 |\n| RA-2 | C-2 | 10,000 |\n| RA-3 | C-1 | 7,200 |\n| RA-4 | C-5 | 32,600 |\n| RA-5 | C-2 | 1,666 |\n\n我先示范：\n\n```sql\nSELECT ReceiptID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-1';\n```\n\n判断过程：\n\n1. 找到 **CashReceipt** 表。\n2. 逐行检查 CustomerID，只有 **RA-3** 属于 C-1。\n3. 只显示 ReceiptID、Amount，所以结果是：\n\n| ReceiptID | Amount |\n|---|---:|\n| RA-3 | 7,200 |\n\n记住两个细节：文本编号如 `'C-1'` 用引号；**普通 SELECT 不会因为输出值相同，就自动合并不同记录。**\n\n现在你写出以下两条查询的**结果列名和全部结果行**：\n\n**①**\n```sql\nSELECT ReceiptID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-2';\n```\n\n**②**\n```sql\nSELECT CustomerID\nFROM CashReceipt\nWHERE CustomerID = 'C-2';\n```\n\n第二题特别留意：筛选条件相同，但输出列变了，应该怎样呈现？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1119
+    },
+    "ac-m059": {
+      "id": "ac-m059",
+      "role": "user",
+      "timestamp": "2026-12-07T08:08:40.373Z",
+      "text": "结果列名：\n```sql\nReceiptID, Amount\n```\n\n结果行：\n\nRA-1 1，666\n\nRA-2 10，000\n\nRA-5 1，666\n\n\n\n结果列名：\n```sql\nCustomerID\n```\n\n结果行：\n\nRA-1\n\nRA-2\n\nRA-5\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1126
+    },
+    "ac-m060": {
+      "id": "ac-m060",
+      "role": "assistant",
+      "timestamp": "2026-12-07T08:09:23.269Z",
+      "text": "**第①题完全正确。第②题筛选出的记录也对，但输出了错误列里的值。**\n\nRA-1、RA-2、RA-5 是这三条记录的 **ReceiptID**；第②题要求输出的是 **CustomerID**。\n\n拿 RA-1 这一行示范：\n\n> 先用 WHERE 判断它属于 C-2，所以保留；再按 SELECT 读取这一行的 CustomerID，得到 **C-2**，而不是 RA-1。\n\n另外两行的 CustomerID 也都是 C-2，所以第②题正确结果是：\n\n| CustomerID |\n|---|\n| C-2 |\n| C-2 |\n| C-2 |\n\n**三条收款记录仍产生三行结果。** 虽然显示的值一样，普通 SELECT 也不会自动把它们合成一行。\n\n做题时分成两个动作：\n\n**WHERE 找到符合条件的行 → SELECT 从这些行中读取指定列的值。**\n\n现在用同一张表做一个小变式，只改变输出列：\n\n```sql\nSELECT CustomerID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-2';\n```\n\n请写出这次的结果表，留意每一列下面应填什么值。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1133
+    },
+    "ac-m061": {
+      "id": "ac-m061",
+      "role": "user",
+      "timestamp": "2026-12-07T08:10:50.093Z",
+      "text": "C-2 1，666\n\nC-2 10，000\n\nC-2 1，666\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1140
+    },
+    "ac-m062": {
+      "id": "ac-m062",
+      "role": "assistant",
+      "timestamp": "2026-12-07T08:11:54.926Z",
+      "text": "**这次完全正确。** 你已经按指定列取值，并保留了三条记录，没有把相同的结果行自行合并。\n\n接下来把 WHERE 的条件加深一层：**AND 和 OR 怎样组合条件？** SELECT 选列的规则保持不变。\n\n- **AND**：两个条件都成立，才保留这一行。\n- **OR**：至少一个条件成立，就保留这一行；两个都成立也保留，但不会因此把同一条原记录输出两次。\n- **`>= 10000`**：大于或等于 10,000，**刚好等于也包括**。\n\n仍用这张 CashReceipt 表：\n\n| ReceiptID | CustomerID | Amount |\n|---|---|---:|\n| RA-1 | C-2 | 1,666 |\n| RA-2 | C-2 | 10,000 |\n| RA-3 | C-1 | 7,200 |\n| RA-4 | C-5 | 32,600 |\n| RA-5 | C-2 | 1,666 |\n\n我先用 RA-1 示范。它满足“客户是 C-2”，但不满足“金额至少 10,000”：\n\n- 两条件用 **AND**：不能保留，因为只满足一个。\n- 两条件用 **OR**：可以保留，因为至少满足一个。\n\n因此，做组合条件题时，先给每一行分别判断两个条件，再组合，别凭印象扫表。\n\n现在写出以下两题的结果表，输出列均为 **ReceiptID、Amount**。\n\n**① 两个条件都要满足**\n```sql\nSELECT ReceiptID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-2' AND Amount >= 10000;\n```\n\n**② 至少满足一个条件**\n```sql\nSELECT ReceiptID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-2' OR Amount >= 10000;\n```\n\n特别留意：**10,000 这个边界，以及同时满足两个条件的记录。**",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1149
+    },
+    "ac-m063": {
+      "id": "ac-m063",
+      "role": "user",
+      "timestamp": "2026-12-07T08:13:01.240Z",
+      "text": "RA-2 10,000\n\nRA-1 1，666\nRA-2 10，000\nRA-5 1，666\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1156
+    },
+    "ac-m064": {
+      "id": "ac-m064",
+      "role": "assistant",
+      "timestamp": "2026-12-07T08:13:44.237Z",
+      "text": "**第①题正确。第②题列出的三行都该保留，但漏了 RA-4。**\n\n看 RA-4：\n\n- CustomerID 是 C-5，**不满足**“客户为 C-2”；\n- Amount 是 32,600，**满足**“金额至少 10,000”。\n\n因为连接词是 **OR**，满足其中一个条件就要保留。因此第②题应是：\n\n| ReceiptID | Amount |\n|---|---:|\n| RA-1 | 1,666 |\n| RA-2 | 10,000 |\n| RA-4 | 32,600 |\n| RA-5 | 1,666 |\n\n防止漏行的方法是：**找到满足第一个条件的行后，继续检查其他行是否满足第二个条件。** 同时满足两条件的 RA-2，你只列一次，这一点正确。\n\n用同一张表换个条件，检验这个补漏方法：\n\n```sql\nSELECT ReceiptID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-1' OR Amount >= 10000;\n```\n\n这次应输出哪些行？**每行顺便注明：是客户条件成立、金额条件成立，还是两者都成立。**",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1163
+    },
+    "ac-m065": {
+      "id": "ac-m065",
+      "role": "user",
+      "timestamp": "2026-12-07T08:22:33.121Z",
+      "text": "RA-3 7,200 客户条件\nRA-2 10,000 金额条件\nRA-4 32,600 金额条件\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1170
+    },
+    "ac-m067": {
+      "id": "ac-m067",
+      "role": "assistant",
+      "timestamp": "2026-12-07T08:24:08.299Z",
+      "text": "**三行和理由都正确。** 你现在会把 OR 两边的条件都检查到，而不是只找符合客户条件的记录。\n\n接下来补上 SQL 的两个重要边界：**范围包括端点，NULL 不等于 0。**\n\n- **`BETWEEN a AND b`**：在 a 到 b 之间，**包括 a 和 b**。\n- **`NULL`**：值缺失或未知。余额为 0 是“已知没有余额”，余额为 NULL 则是“目前不知道余额”。\n- 找空值用 **`IS NULL`**，不能写成 `= NULL`。\n\n沿用课堂 Cash 表的余额数据，简化为两列：\n\n| AccountID | Balance |\n|---|---:|\n| BA-6 | NULL |\n| BA-7 | NULL |\n| BA-8 | 75,000 |\n| BA-9 | 0 |\n\n我先示范：\n\n```sql\nSELECT AccountID, Balance\nFROM Cash\nWHERE Balance >= 50000;\n```\n\n只留下 **BA-8，75,000**：\n\n- BA-9 的余额已知为 0，条件不成立。\n- BA-6、BA-7 的余额未知，不能确认条件成立，所以也不保留。\n\n**WHERE 只保留条件明确成立的行。** 这里还要注意：`NOT` 会把“真”和“假”反转，但**未知取反后仍是未知**。不知道一个余额是否至少 50,000，不能据此断言它一定低于 50,000。\n\n现在用同一张表做三题，分别写结果表：\n\n**① 范围判断**\n```sql\nSELECT AccountID, Balance\nFROM Cash\nWHERE Balance BETWEEN 0 AND 75000;\n```\n\n**② 找缺失值**\n```sql\nSELECT *\nFROM Cash\nWHERE Balance IS NULL;\n```\n\n这里 `*` 表示显示符合条件记录的**所有列**。\n\n**③ 取反与未知**\n```sql\nSELECT AccountID, Balance\nFROM Cash\nWHERE NOT (Balance >= 50000);\n```\n\n第③题除了结果，再说明：**为什么余额未知的两行应当保留或不保留？**",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1190
+    },
+    "ac-m068": {
+      "id": "ac-m068",
+      "role": "user",
+      "timestamp": "2026-12-07T08:30:31.716Z",
+      "text": "BA-8 75,000\nBA-9 0\n\nBA-6 NULL\nBA-7 NULL\n\nBA-9 0 WHERE只保留条件明确成立的行\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1197
+    },
+    "ac-m069": {
+      "id": "ac-m069",
+      "role": "assistant",
+      "timestamp": "2026-12-07T08:33:42.366Z",
+      "text": "**三题都正确。** 第③题再补全一句：NULL 的比较结果是“未知”，而 **NOT 未知仍是未知**，所以不能被 WHERE 保留。你已经区分了“条件不成立”和“目前不知道是否成立”。\n\n接下来进入课程后半段：**机器学习方式的识别**。\n\n刚才的 SQL 是人明确指定筛选规则；机器学习则让模型**从样本或交互经验中学习规律，再处理新情况**。做这类题，先看：**学习时得到了什么答案或反馈？**\n\n先认识一个词：**标签（Label）**，指训练样本中已知的目标答案。例如，发票的商户、文字、金额是输入；会计确认的“差旅费／办公费”可以是目标标签。\n\n| 学习方式 | 通俗定义 | 读题时抓的依据 |\n|---|---|---|\n| **监督学习（Supervised Learning）** | 用“输入＋已知答案”的历史样本，学习输入与答案的对应关系。 | 训练时已有目标标签。 |\n| **无监督学习（Unsupervised Learning）** | 没有给定每条记录的正确类别，从数据中寻找群组、结构或异常。 | 没有目标标签，要探索模式。 |\n| **半监督学习（Semi-supervised Learning）** | 少量有标签数据与大量无标签数据**共同参与学习**。 | 两类数据都被用于训练。 |\n| **强化学习（Reinforcement Learning）** | 行动者与环境交互，根据行动后的奖励或惩罚，调整后续策略，追求累计回报。 | 有“选择行动 → 获得反馈 → 调整策略”的过程。 |\n\n我先用课堂发票分类例子说明监督学习：\n\n> 会计已经把历史发票标成“差旅费、软件费、办公费”等科目。模型学习发票内容与科目的对应关系，再为新发票建议科目。\n\n它属于监督学习，因为**历史科目就是已知目标答案**。预测新发票时，新发票的正确答案并没有先交给模型。\n\n现在做一组按课堂会计应用改编的情境题。每项写**学习方式＋最关键的题面依据**：\n\n**①** 公司有大量日记账记录，没有标出哪些属于舞弊，希望系统寻找不寻常的记录，交给审计人员进一步检查。\n\n**②** 专家已标注 500 份合同的类别，另外 9,500 份尚未标注。模型同时利用这两部分数据学习合同分类。\n\n**③** 系统每次决定下一笔审查哪项交易，检查后根据发现问题的情况与耗时得到反馈，并据此调整后续选择策略。\n\n**④** 公司用已经由会计确认费用科目的历史发票训练模型，之后预测新发票应归入哪个科目。\n\n先把四种方式分清，接着再练它们的优缺点和适用边界。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1210
+    },
+    "ac-m070": {
+      "id": "ac-m070",
+      "role": "user",
+      "timestamp": "2026-12-07T08:42:40.429Z",
+      "text": "第一组属于无监督学习方式，因为没有人工标签，具体可能属于无监督中的异常值检测。\n第二组属于半监督学习，既有人工标注标签，又有无标签数据，而且无标签数据属于大量。模型同时利用有标签和无标签数据进行学习。\n第三组属于强化学习系统有决定行动、获得反馈和调整策略的闭环。\n第四组属于监督学习。用人工标注标签的数据进行训练，然后预测新的数据的类别。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1219
+    },
+    "ac-m072": {
+      "id": "ac-m072",
+      "role": "assistant",
+      "timestamp": "2026-12-07T08:46:38.812Z",
+      "text": "**四项都正确，依据也充分。** 一个小补充：监督学习看的是训练时有没有目标标签，标签不一定必须由人工产生；本题的标签恰好由人工确认。\n\n现在提高一层：**选出方法后，能否说明它为什么适合，以及结果有什么限制？**\n\n| 方法 | 一项主要优点 | 一项主要局限 |\n|---|---|---|\n| **监督学习** | 目标明确，可以把预测与已知标签比较、评价表现。 | 依赖标签质量；标签获取也可能昂贵。 |\n| **无监督学习** | 不必先标好类别，也可能发现原先未想到的模式。 | 结果需要业务解释；异常不等于错误或舞弊。 |\n| **半监督学习** | 利用大量无标签数据，减少专家标注负担。 | 少量标签若缺乏代表性，可能把学习方向带偏。 |\n| **强化学习** | 适合根据反馈改进连续决策策略。 | 奖励难设计；奖励偏了，策略可能优化错目标。 |\n\n理解这些优缺点，要沿着**条件 → 影响 → 后果**来写，而不是只背“accuracy、cost、efficiency”。\n\n例如，监督学习用的是会计已确认的发票科目：\n\n> 如果历史标签经常把办公费错标为差旅费，模型也可能学到错误分类。因此，训练数据更多并不能自动保证结果可靠，还要检查标签质量。\n\n强化学习也类似：若审计策略只奖励“每小时检查的笔数”，它可能偏向容易、快速的项目，而没有充分检查困难但重要的项目。**被奖励的指标，不一定等于真正想达到的目标。**\n\n现在练两道自编应用题，重点写理由：\n\n**① 异常与舞弊**  \n无监督模型把一笔大额年终调整标为异常。经理说：“模型已经证明这笔记录造假。”\n\n你如何评价这个结论？还需要补什么核验？\n\n**② 半监督的好处与风险**  \n专家标注的 500 份合同全部来自总部采购部门；另外 9,500 份无标签合同，还包含分支机构的租赁、服务等不同合同。模型同时利用两部分数据训练。\n\n结合情境说明：这种做法**节省了什么成本，又有什么风险**？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1245
+    },
+    "ac-m073": {
+      "id": "ac-m073",
+      "role": "user",
+      "timestamp": "2026-12-07T09:19:08.482Z",
+      "text": "不能仅凭无监督模型的结果就直接作为异常的最终证据，还需要人工核查。这一笔大额年终是否符合相关规定和说明。无监督模型的缺点也存在没有业务或缺乏业务解释，异常不一定等于舞弊。\n采用半监督的学习方式好处是节省了一部分合同标签的标注成本。但是同时也存在目标标签与真正想达到目标之间的偏差风险， 以及有标签数据部分的偏差问题。有标注的合同全部来自总部采购部门，但是另外的无标签数据还包含分支机构的数据，有可能总部采购部门的数据与分支机构的数据 存在一定的分布偏差，可能用于总部的采购数据的学习，不能有效地包含分支机构的数据分布，可能会造成偏差。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1252
+    },
+    "ac-m075": {
+      "id": "ac-m075",
+      "role": "assistant",
+      "timestamp": "2026-12-07T09:22:05.690Z",
+      "text": "**两题的核心分析都成立。**\n\n① 异常应作为进一步检查的线索，需要核查原始凭证、业务背景及授权等证据，不能直接证明舞弊。  \n② 你指出的**样本代表性与分布差异**很关键。模型虽然使用了分支机构的无标签数据，但缺少这些合同类型的可靠标签指导，分类结果仍可能不可靠；本题不必额外假定标签定义本身有错。\n\n接下来区分**五项关键技术在业务流程中分别做什么**。前面的四种学习方式按“训练时得到什么反馈”分类；这里的技术会重叠组合，**不是互斥的五选一**。\n\n| 技术 | 通俗定义 | 做题时抓什么动作或特征 |\n|---|---|---|\n| **OCR：光学字符识别** | 把图片或扫描件上的文字识别成机器可读文本。 | 图片上的字 → 文本 |\n| **NLP：自然语言处理** | 处理人类语言，提取、理解或归纳文本信息。 | 识别合同条款、提取付款条件 |\n| **RPA：机器人流程自动化** | 按预设规则执行重复操作。 | 复制数据、匹配记录、转交审批 |\n| **Generative AI：生成式 AI** | 根据提示和资料生成文字等内容。 | 草拟报告、生成分析说明 |\n| **Deep Learning：深度学习** | 用多层神经网络从数据中学习复杂模式。 | 多层神经网络、图像或文字模式学习 |\n\n注意层次：**OCR 描述“识别文字”的任务，深度学习描述实现任务的一种模型技术。** 因此，一个 OCR 模块可以使用深度学习。\n\n我先示范怎样选：\n\n> 财务机器人按照预设规则，把已核准的金额从表格复制进报销系统，没有从历史样本学习。\n\n关键是“**按固定规则执行重复操作**”，所以最直接体现 **RPA**。仅仅叫“机器人”，不意味着它进行了强化学习。\n\n现在看一个自编发票处理情境。请分别指出**最直接体现的技术＋理由**：\n\n**①** 将扫描发票上的文字转换成可读取文本。\n\n**②** 从合同句子“货物送达后 30 天付款”中提取付款条件。\n\n**③** 按公司规定，把超过指定金额的报销单转交经理审批。\n\n**④** 根据已经核准的数据，草拟本月费用变动的文字说明。\n\n**⑤** 开发人员明确采用多层神经网络，训练票据识别模块。\n\n最后再解释一句：**为什么第①项与第⑤项可以同时描述同一个模块？**",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1272
+    },
+    "ac-m076": {
+      "id": "ac-m076",
+      "role": "user",
+      "timestamp": "2026-12-07T10:22:20.166Z",
+      "text": "第一个情景倾向于 OCR，是把图片变成机器可读文字。第二个情景符合 NLP 自然语言处理，是从合同中识别条款，进行语言的提取理解。第三个情景符合 RPA，是按照规定的流程自动化进行转交审批。第四个是 Generative AI，是根据已经核对的数据进行报告的草拟。第五个情景倾向于 Deep Learning，使用多层神经网络训练票据识别模块。最后解释为什么第一项与第五项可以同时描述一个模块，它们的目标相同，都是识别票据上的文字，但是所用的方法不一样，OCR偏机器学习，但是第五项是用深度学习的方法，通过神经网络进行识别训练。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1280
+    },
+    "ac-m077": {
+      "id": "ac-m077",
+      "role": "assistant",
+      "timestamp": "2026-12-07T10:23:39.325Z",
+      "text": "**前五项判断都准确。最后一问抓到了“可以共同用于票据识别”，但两者的层次需要调整。**\n\n不是“OCR 用一种方法，Deep Learning 用另一种方法”，而是：\n\n| 术语 | 描述哪个层次？ | 本题中的意思 |\n|---|---|---|\n| **OCR** | **做什么任务** | 把发票图片上的文字识别成机器可读文本。 |\n| **Deep Learning** | **用什么技术实现** | 用多层神经网络学习文字图像的模式，完成识别。 |\n\n所以，同一个模块可以这样描述：\n\n> **这是一个采用深度学习技术实现的 OCR 模块。**\n\n“OCR 偏机器学习”不够准确：OCR 可以采用传统规则、模板等方法，也可以采用机器学习；**深度学习本身又属于机器学习**。\n\n记住这条做题方法：**先判断术语是在说任务、模型技术，还是流程操作，不要默认它们互斥。**\n\n用一个小变式检验：\n\n> 某系统使用多层神经网络，根据交易的金额、日期和科目组合寻找异常记录，全程不读取图片上的文字。\n\n这个模块是否属于 **Deep Learning**？是否属于 **OCR**？请分别用“它采用什么技术、执行什么任务”来解释。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1289
+    },
+    "ac-m078": {
+      "id": "ac-m078",
+      "role": "user",
+      "timestamp": "2026-12-07T10:40:30.701Z",
+      "text": "这个模块属于 deep learning，不属于 OCR，因为 OCR 是需要识别图片来提取文字的。这个模块属于是使用深度学习的技术来寻找异常记录。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1296
+    },
+    "ac-m079": {
+      "id": "ac-m079",
+      "role": "assistant",
+      "timestamp": "2026-12-07T10:42:08.539Z",
+      "text": "**判断正确。** 这道变式中，你已经分清了“做什么任务”和“用什么技术”：模型用深度学习寻找交易异常，没有执行图片文字识别，所以不属于 OCR。\n\n接下来从“用什么技术”，走向**“为谁分析、帮助他作什么决定”**——这就是利益相关者与 Prompt 设计。\n\n**利益相关者（Stakeholders）**，可以理解为受到企业状况影响、需要利用企业信息作决定的人或机构。同一份财报，不同角色关心的事情不同。\n\n| 角色 | 两项典型关切 |\n|---|---|\n| **投资者 Investors** | 盈利能否持续；增长机会与风险 |\n| **债权人 Creditors** | 近期能否偿债；长期债务负担 |\n| **供应商 Suppliers** | 赊销货款能否按时收回；客户财务稳定、合作能否持续 |\n| **审计师 Auditors** | 重大错报风险；异常是否有可靠证据解释 |\n| **监管者 Regulators** | 是否符合题面指定要求；重要披露是否完整、一致 |\n\n做题先选**角色要作的决定**，再选资料和分析内容。不要把同一句“分析这家公司好不好”换上不同角色名。\n\n再分清 **Question** 与 **Prompt**：\n\n- **Question**：提出一个分析问题，例如“公司能否按时偿还近期债务？”\n- **Prompt**：给 AI 足够明确的工作指令，包括角色、资料、分析任务、证据要求及输出。\n\n用债权人作自拟示范：\n\n> **Act as a creditor. Using only the supplied reports, assess whether the company can repay debt due in the next 12 months. Compare available cash with near-term obligations, cite supporting evidence, and identify missing information. Present the key repayment risks.**\n\n这段指令的逻辑是：\n\n**债权人要决定是否借款 → 关注偿付能力 → 检查现金与近期义务 → 要求证据、缺口和风险。**\n\n不是只写“Act as a creditor”，就完成了角色视角。\n\n现在换角色练一道自编题：\n\n> 你是一家供应商，正在考虑让某客户先收货、三个月后付款。题设假定已提供客户近两年的年度报告，你要让 AI 协助分析。\n\n请完成三项：\n\n**①** 写出你最关心的两件事。  \n**②** 写一个与供应商决定相关的简洁 **Question**。  \n**③** 写一段 **Prompt**，说明基于什么资料、分析什么、需要什么证据或输出。\n\n先把意思表达清楚；能用英文就用英文，卡住的部分可先用中文。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1307
+    },
+    "ac-m080": {
+      "id": "ac-m080",
+      "role": "user",
+      "timestamp": "2026-12-07T11:16:09.796Z",
+      "text": "我是供应商，我最关心我的的赊销货款能否按时收回，以及客户的财务状况是否稳定。\n客户的近期财务状况是否良好？\n作为一名供应商，只使用客户近两年的年度报告，分析客户是否能在三个月后支付货款。分析现金，近期债务以及义务履行情况，引用使用具体的财务数据，同时标明缺失信息，呈现客观判断和潜在风险。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1315
+    },
+    "ac-m081": {
+      "id": "ac-m081",
+      "role": "assistant",
+      "timestamp": "2026-12-07T11:19:15.419Z",
+      "text": "**两项关切准确，Prompt 也已经写出了资料、期限、分析内容、证据和风险。**\n\n需要改进的是 **Question 的具体程度**：“近期财务状况是否良好”范围较宽，可以直接对准供应商的决定：\n\n> **Can the customer pay for this purchase in full in three months?**  \n> 客户能否在三个月后足额支付本次货款？\n\n你的 Prompt 已能支持这个问题。再补上“**引用报告位置，并标出资料可能过时之处**”会更稳妥：两年的年报能提供历史依据，但未必足以确定未来三个月的支付能力，缺少的最新资金和到期安排应明确列出。\n\n接下来把**角色的关切**进一步接到**分析模型**。这里的模型是分析企业的角度，不是前面监督、无监督等机器学习类别。\n\n先练两个常用模型：\n\n| 模型 | 核心逻辑 | 适合回答什么？ |\n|---|---|---|\n| **比率分析（Ratio Analysis）** | 把有业务联系的两个财务数量放在一起比较。 | 近期可用资产相对近期义务如何？利润相对收入如何？ |\n| **趋势分析（Trend Analysis）** | 比较同一指标在不同期间怎样变化。 | 收入、利润或债务负担这些年怎样变化？ |\n\n例如，你刚才关注“三个月后能否付款”，可以用比率分析辅助检查**近期可用资产与近期义务的关系**。但还要看资产质量——存货难出售、应收款难收回时，单看一个比率可能过于乐观。\n\n若关注“客户的偿付能力是否逐年恶化”，则可以再做趋势分析。\n\n所以二者**可以结合**：既可以计算某个比率，也可以观察这个比率连续几年的趋势。要看题目要求你重点分析什么。\n\n老师要求至少熟悉三至四个已讲模型，我们会给其余模型建立识别入口；先把这两个练到能提出具体问题。\n\n以下是两道自编短题。每题写：**最直接适用的模型＋一个具体 Question**，暂时不用写长 Prompt。\n\n**①** 债权人想比较某公司目前的流动资产与流动负债，了解近期偿付能力。\n\n**②** 长期投资者想了解某公司过去三年的营业收入和营业利润怎样变化，判断增长表现。\n\n问题里要体现**具体对象和分析内容**，不要只写“公司的情况好不好”。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1336
+    },
+    "ac-m082": {
+      "id": "ac-m082",
+      "role": "user",
+      "timestamp": "2026-12-07T13:54:28.506Z",
+      "text": "第一题适合用比率分析模型。债权人想了解公司的流动资产与流动负债以及近期偿付能力。流动资产和流动负债都可以用比率计算，使用共同比分析计算出流动资产与流动负债在总资产中的占比，可以得出一个比率用于比较得出债权人关注的信息。同时近期偿付能力也可以通过近期可用资产及近期义务进行比较。分析公司的偿付能力。第二题可以使用趋势分析模型。可以关注公司过去三年的营业收入变化和营业利润的变化，判断公司的收入和利润是持续增长还是有所下降。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1343
+    },
+    "ac-m083": {
+      "id": "ac-m083",
+      "role": "assistant",
+      "timestamp": "2026-12-07T13:56:26.550Z",
+      "text": "**两个模型都选对了，分析方向也正确。** 第一题有一个值得理清的地方：共同比可以辅助分析，但更直接的偿债比较是**流动比率（Current Ratio）**：\n\n$$\n\\text{流动比率}=\\frac{\\text{流动资产}}{\\text{流动负债}}\n$$\n\n你的方法并非不可行：如果把“流动资产占总资产的比例”再除以“流动负债占总资产的比例”，共同的总资产分母会抵消，也能得到流动比率。但**仅列出两个占比，还没有直接表达偿付覆盖倍数**。\n\n例如：流动资产 80、流动负债 40、总资产 200。两个共同比是 40% 和 20%；流动比率则是 **2 倍**，表示每 1 元流动负债对应 2 元流动资产。资产能否及时变现，仍要另外判断。\n\n另外，题目要求 **Question** 时，要把分析意图压成明确问句。你这两题可整理成：\n\n- **比率**：What is the company’s current ratio, and what does it indicate about its short-term repayment capacity?\n- **趋势**：How have revenue and operating profit changed over the past three years?\n\n接下来加入另外两个模型，把方法地图扩展一下：\n\n| 模型 | 它主要问什么？ |\n|---|---|\n| **情景分析（Scenario Analysis）** | **如果条件改变，会产生什么后果？** 例如原料成本上涨、售价不变，利润和现金需求可能怎样变化。 |\n| **波特五力（Porter’s Five Forces）** | **竞争环境为什么给企业带来压力？** 从供应商、客户、同行、新进入者和替代品等角度分析。 |\n\n情景分析要明确**哪些条件改变、哪些保持不变**，不能把假设写成已经发生的事实。\n\n五力分析则要说明压力的来源。例如：\n\n**供应商很集中＋更换供应商困难 → 供应商议价能力较强 → 企业可能面对采购成本压力。**\n\n这里不直接保证利润一定下降，因为企业能否调整售价或改用其他材料，还需要证据。本课不要求把五力全部默写，先会围绕一个力量提出具体问题。\n\n现在做两道自编短题，仍写**模型名称＋一个真正的问句**：\n\n**①** 公司想研究：假设原料成本上涨 10%，产品售价保持不变，会怎样影响利润和现金需求。\n\n**②** 公司依赖少数关键供应商，更换供应商的成本较高，想分析这种供应结构可能给企业带来什么压力。\n\n这次只需各写一个具体 Question，不用写长段分析步骤。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1358
+    },
+    "ac-m084": {
+      "id": "ac-m084",
+      "role": "user",
+      "timestamp": "2026-12-07T13:57:42.221Z",
+      "text": "这个流动比率你之前没教我吧？\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1365
+    },
+    "ac-m085": {
+      "id": "ac-m085",
+      "role": "assistant",
+      "timestamp": "2026-12-07T13:58:53.333Z",
+      "text": "**对，之前没有把“流动比率”完整教过。** 我只提到比较流动资产与流动负债，没有先讲清这个指标的定义和算法。这一步是我衔接漏了。\n\n上一题只要求选分析模型、提出问题。你选“比率分析”是正确的，基于已学的共同比来思考也合理；**流动比率应当作为新知识补充，不能当成你本来就该会的前置。**\n\n先把它讲清楚：\n\n- **流动资产**：前面学过的现金、短期应收款、正常营业周期内的存货等。\n- **流动负债**：近期需要偿还或履行的义务，例如近期应付的货款。\n- 债权人想比较：**近期可周转的资源，相对于近期义务有多少？** 所以用：\n\n$$\n\\text{流动比率}=\\frac{\\text{流动资产}}{\\text{流动负债}}\n$$\n\n假设流动资产为 80 万元、流动负债为 40 万元，流动比率就是 **2 倍**：账面上，每 1 元流动负债对应 2 元流动资产。\n\n但这不保证一定能及时还款，因为存货未必好卖、应收款未必能按时收回。\n\n这里与共同比的区别是：**共同比问某项目占整体多少；流动比率问两类项目之间的覆盖关系。** 本次 Ratio 补充讲义不要求手算，我们不因此新增整套比率公式的背算任务。\n\n刚才的情景分析和五力题先暂停；后续用到新概念，我会先讲定义、逻辑和示范，再让你应用。",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1376
+    },
+    "ac-m086": {
+      "id": "ac-m086",
+      "role": "user",
+      "timestamp": "2026-12-07T14:05:38.442Z",
+      "text": "第一道题应该选情景分析模型。 假设原料成本上涨百分之十，产品售价不变，公司近期的利润和现金需求会受到怎样的影响？第二题应该选波特五力模型，假设供应商抬高原料价格会对企业的利润造成什么影响？\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1383
+    },
+    "ac-m087": {
+      "id": "ac-m087",
+      "role": "assistant",
+      "timestamp": "2026-12-07T14:07:01.025Z",
+      "text": "**第一题完全匹配情景分析**：你给出了改变的条件、保持不变的条件，以及要观察的后果。\n\n**第二题模型选对，问题方向也相关，但还没充分体现五力分析的特点。** “假设供应商涨价，利润会怎样”主要在问给定变化的后果，单独看更接近情景分析。\n\n五力分析要进一步追问：**供应商为什么有能力给企业施压？**\n\n本题的逻辑是：\n\n**供应商少＋更换供应商成本高 → 企业替代选择少 → 供应商议价能力较强 → 可能在价格或付款条件上施压。**\n\n所以，第二问可以改成：\n\n> **供应商集中及较高的切换成本，会如何增强供应商的议价能力，并影响企业的采购成本和利润空间？**\n\n两种模型可以结合：**先用五力分析解释压力来源，再用情景分析考察“若价格上涨 10%，后果怎样”。** 不是看到“假设”两个字就只能选情景分析，关键看分析焦点。\n\n现在用一个小变式检验这条逻辑：\n\n> 市场上出现了多家品质、供货能力相当的替代供应商，而且企业更换供应商的成本很低。\n\n原供应商的议价能力可能**增强还是减弱**？为什么？",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1394
+    },
+    "ac-m088": {
+      "id": "ac-m088",
+      "role": "user",
+      "timestamp": "2026-12-07T14:14:08.827Z",
+      "text": "这样子的情况，员工供应商的议价能力可能是减弱，因为企业更换供应商的成本相较之前变低了，那么企业的议价能力就会相对变高，供应商的议价能力会相对减弱。\n",
+      "rollout_file": "rollout-2026-11-23T17-52-55-01a207d2-a534-76d0-9074-cbf504af8cec.jsonl",
+      "rollout_line": 1401
+    },
+    "ac-m089": {
+      "id": "ac-m089",
+      "role": "user",
+      "timestamp": "2026-12-07T14:14:19.494Z",
+      "text": "这样子的情况，供应商的议价能力可能是减弱，因为企业更换供应商的成本相较之前变低了，那么企业的议价能力就会相对变高，供应商的议价能力会相对减弱。",
+      "rollout_file": "rollout-2026-12-07T22-14-17-01a207d2-a534-76d0-9074-cbf504af8cec_01a250da-f74d-77e3-98c6-cb9acdf4a0e3.jsonl",
+      "rollout_line": 6
+    },
+    "ac-m091": {
+      "id": "ac-m091",
+      "role": "assistant",
+      "timestamp": "2026-12-07T14:17:03.629Z",
+      "text": "**判断正确。** 两个条件共同支持这个结论：替代供应商更多，企业又能以较低成本切换，因此原供应商的议价能力可能减弱。但这不等于采购价格一定下降，实际条款还要另看。\n\n我们已经练过**比率、趋势、情景、五力**。现在给另外四个已讲模型建立识别入口，重点仍是：**它解决什么问题，怎样提出相关 Question。**\n\n**1．杜邦分析（DuPont Analysis）：追问股东回报来自哪里。**\n\n先认识股东权益回报率 **ROE（Return on Equity）**：它衡量企业相对于股东权益赚取了多少利润。\n\n杜邦分析把回报来源拆开看：\n- 每元销售能赚多少利润；\n- 同样的资产能带来多少销售；\n- 资产相对股东权益的规模，即融资杠杆。\n\n所以，**ROE 上升不自动等于经营能力变好**，还要看是哪部分在推动。本轮理解来源，不要求展开公式手算。\n\n**2．SWOT：按“内部／外部”和“有利／不利”整理情况。**\n\n|  | 有利 | 不利 |\n|---|---|---|\n| **企业内部** | Strengths 优势 | Weaknesses 劣势 |\n| **企业外部** | Opportunities 机会 | Threats 威胁 |\n\n例如，题面给定“研发团队能力强”，可归内部优势；“外部市场需求增长”则是机会。**先看来源在企业内还是企业外，再看影响方向。**\n\n**3．Altman Z-score：综合财务指标，识别财务困境风险。**\n\n这里指财务困境预警模型，不是统计学中的标准化 Z 分数。它需要适用的模型版本和输入，**分数不等于破产概率，也不能保证企业一定会或不会破产**。\n\n**4．财务报表预测（Financial Statement Forecasting）：把假设连接到未来财务结果。**\n\n根据历史资料及明确假设，推演未来收入、费用、利润和资金需求。预测可以建立一个基准，再结合情景分析改变假设、检查结果。\n\n选模型时，抓住任务：\n\n**分解回报来源 → 杜邦；整理内外条件 → SWOT；困境预警 → Z-score；推演未来财务结果 → 财报预测。**\n\n现在做一组自编识别题：\n\n**①** 企业 ROE 提高，分析员想区分它主要来自销售更赚钱、资产使用效率提高，还是融资杠杆变化。\n\n**②** 分析员整理企业的研发优势、高生产成本，以及外部新市场需求与竞争威胁。\n\n**③** 分析员准备采用适用的模型，将多个财务指标合成一个财务困境预警分值。\n\n**④** 企业依据明年的预计销量、售价和成本，规划未来收入、利润与现金需求。\n\n请分别配对模型，**再任选一项写一个具体 Question**。不用写长 Prompt，也不需要计算。",
+      "rollout_file": "rollout-2026-12-07T22-14-17-01a207d2-a534-76d0-9074-cbf504af8cec_01a250da-f74d-77e3-98c6-cb9acdf4a0e3.jsonl",
+      "rollout_line": 30
+    },
+    "ac-m092": {
+      "id": "ac-m092",
+      "role": "user",
+      "timestamp": "2026-12-07T15:11:58.330Z",
+      "text": "第一题是杜邦分析。因为它想区分回报来源。可以写一个具体的问题， 每一元的权益支撑了多少资产？怎么样从这里反映财务杠杆？\n",
+      "rollout_file": "rollout-2026-12-07T22-14-17-01a207d2-a534-76d0-9074-cbf504af8cec_01a250da-f74d-77e3-98c6-cb9acdf4a0e3.jsonl",
+      "rollout_line": 37
+    },
+    "ac-m093": {
+      "id": "ac-m093",
+      "role": "user",
+      "timestamp": "2026-12-07T15:15:28.271Z",
+      "text": "第一题是杜邦分析。因为它想区分回报来源。可以写一个具体的问题， 每一元的权益支撑了多少资产？怎么样从这里反映财务杠杆？\n第二题是 SWOT。想要分析企业的内部以及外部的优势和不利。可以分析外部竞争给企业带来了什么威胁？\n第三题是 Z-score，也就是财务风险困境计算。 目前计算出来的 Z-score落入的分区是什么？\n第四题是 financial statement forecasting。可以提出一个问题。根据历史的销量以及明确一个市场环境，预计明年的销量如何？",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 8
+    },
+    "ac-m094": {
+      "id": "ac-m094",
+      "role": "assistant",
+      "timestamp": "2026-12-07T15:17:48.757Z",
+      "text": "**四个模型都配对正确。①②③的问题也确实对应模型的分析内容。**\n\n- **① 杜邦**：你问的是杠杆分量——“每元权益支撑多少资产”通常称为**权益乘数（Equity Multiplier）**。这是合理的相关问题。\n- **② SWOT**：外部竞争带来的威胁，属于 **Threats**。\n- **③ Z-score**：询问风险分区是相关问题；解释时仍要对应适用的模型版本，不能把分区当成确定的破产结论。\n- **④ 财报预测**：预测销量是起点，但还要向**财务结果**推进一步。\n\n第④题可以改成：\n\n> **在明确销量、售价、成本及收付款假设后，公司明年的收入、利润和现金需求预计如何变化？**\n\n逻辑是：**销量与售价影响收入，成本费用影响利润，收付款安排影响现金需求。** 这样才把业务预测接到了财务报表预测。\n\n接下来练：**把分析任务交给 AI 后，怎样判断它的回答靠不靠谱？**\n\n**AI 幻觉（Hallucination）**指模型生成错误、虚构或缺乏事实支持的内容，却可能表达得很流畅、很有把握。会计分析中常见的是：\n\n- 编造或写错财务数字；\n- 引用不存在或不能支持结论的资料；\n- 把材料没有确认的事情写成确定结论。\n\n例如，模型说“审计报告已经确认舞弊”，而所给报告没有这个结论，不能因为语言专业就采信。\n\n核验时抓三件事：\n\n1. **回原资料**：数字、引文和结论能否在原文找到支持？\n2. **核口径与计算**：公司、年度、币种、单位是否一致，关键计算能否复核？\n3. **保留缺口**：没有证据就说明缺失，不能用合理猜测补成事实。\n\n提示 AI“不要编造”可以帮助约束任务，但不能代替这些核验。\n\n现在做一道自编应用题：\n\n> 所给年报明确列示某年度收入为 **1,000 万元**。AI 在同一公司、年度及口径下回答收入为 **1,200 万元**，并引用第 88 页；你检查后发现第 88 页与收入无关。另一个 AI 工具也回答 1,200 万元。\n\n**①** 这份回答有哪两处明确的可靠性问题？  \n**②** 两个工具答案一致，是否足以证明正确？为什么？  \n**③** 写出两项具体的核验或缓解措施。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 27
+    },
+    "ac-m095": {
+      "id": "ac-m095",
+      "role": "user",
+      "timestamp": "2026-12-07T15:22:05.629Z",
+      "text": "这份回答有明确的财务数字以及引用不能支持结论的可靠性问题。 两个工具答案一致，不能足以证明正确。因为没有明确给出口径计算核查结果。首先可以回原资料检查数字引用是否真实存在。其次检查公司年度币种单位是否一致。关键计算能不能复核。而且应该在面对数据缺失的时候明确说出缺失，不能猜测或者不说明数据缺失\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 36
+    },
+    "ac-m096": {
+      "id": "ac-m096",
+      "role": "assistant",
+      "timestamp": "2026-12-07T15:25:03.915Z",
+      "text": "**回答正确，核验措施也具体。** 第②题的理由可以更直接：**两个工具可能重复同一种错误，答案一致不等于得到了独立的事实证据。** 本题已有年报原文，应该回到原文核对，而不是让工具之间“互相证明”。\n\n接下来从“内容是否真实”，进入**偏见与公平（Bias and Fairness）**：即使历史数据都是真实记录，模型也可能学到不合理的旧判断。\n\n我们用你已有的 **AI Bias 附件中的虚构招聘案例**理解：\n\n> 公司用过去的招聘记录训练模型，输入是简历，标签是“过去是否录用”。但过去录用的人，并不必然就是所有候选人中最胜任的人。\n\n关键问题是：**模型可能学会复制历史录用偏好，而不是识别岗位能力。**\n\n- **偏见（Bias）**：模型对某些群体产生系统性不利或不准确的结果，不只是一次随机出错。\n- **公平（Fairness）**：检查这些差异是否有合理、与任务相关的依据；不能仅凭整体准确率高，就认定各群体都受到合理对待。\n\n案例中有两条路径：\n\n| 路径 | 怎样发生？ |\n|---|---|\n| **直接偏差（Direct Bias）** | 模型因为简历中出现与性别有关的字词而压低评分。 |\n| **间接偏差（Indirect Bias）** | 即使删除性别，学校名称等特征仍可能间接传递性别信息，成为**代理变量（Proxy）**。 |\n\n所以，**删除性别字段，不保证与性别相关的信息已经消失。**\n\n如果筛选结果又被加入下一轮训练，还可能形成循环：\n\n**有偏历史决定 → 模型学到偏好 → 某群体被筛除更多 → 新录用数据继续偏向原群体 → 再用于训练。**\n\n控制也要针对原因：\n- 检查历史标签是否真的代表岗位能力；\n- 检查直接特征和代理特征的影响；\n- 分群体评价错误与不合理拒绝；\n- 人工复核也要检查部分被拒者，不能只看模型已经筛选出来的人。\n\n现在用附件机制改编一道题：\n\n> 公司删除了简历中的性别字段，但保留毕业学校。系统只让评分最高的 20% 进入人工复核，其余自动拒绝；后续又把实际录用结果加入训练数据。\n\n**①** 为什么删除性别字段仍不能保证消除偏差？  \n**②** 只人工复核前 20%，能否发现所有不合理拒绝？为什么？  \n**③** 不断加入后续录用结果，可能产生什么风险？再提出两项针对性的改进措施。\n\n重点写清楚**原因怎样导致结果、措施解决哪一步**，不用判断这家虚构公司是否违法。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 59
+    },
+    "ac-m097": {
+      "id": "ac-m097",
+      "role": "user",
+      "timestamp": "2026-12-07T15:29:03.465Z",
+      "text": "话说这不是跟5113的相关内容很相近吗。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 68
+    },
+    "ac-m098": {
+      "id": "ac-m098",
+      "role": "assistant",
+      "timestamp": "2026-12-07T15:29:55.695Z",
+      "text": "**是的，这一块和 IS5113 的 AI 公平、偏见与监督内容直接相通。** 可以共用一套理解，不必当成全新的知识重学。\n\n共同的逻辑是：\n\n**数据或标签有什么问题 → 模型怎样学到偏差 → 哪些人受到影响 → 在哪里采取控制。**\n\n区别主要在**题目要求怎样使用这些知识**：\n\n- **AC6761 当前这类题**：重点解释具体应用中的偏差机制、业务影响和缓解措施。例如，为什么删除性别字段后，招聘模型仍可能有偏差。\n- **IS5113**：如果题目要求伦理理论、规范或法规分析，还需要进一步说明依据什么标准评价、涉及哪些责任；具体按题面要求展开。\n\n所以，刚才的 **代理变量、反馈循环、人工复核盲区**，都可以迁移到另一门课。我们在 AC6761 这里会压缩重复定义，重点练成这种答题链：\n\n**引用题面事实 → 解释为什么会产生偏差 → 说明后果 → 提出针对性的改进。**",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 77
+    },
+    "ac-m099": {
+      "id": "ac-m099",
+      "role": "user",
+      "timestamp": "2026-12-07T15:44:12.830Z",
+      "text": "删除性别字段不能保证小组偏差。即使消除了性别这个字段，但是学校名称等特征仍有可能保留和间接传递性别信息，成为代理特征。 只人工复合前百分之二十不能发现所有的不合理拒绝。因为被拒者部分也有可能存在偏差。 不断加入后续录用结果，会让模型学到偏好，可能会导致某些群体被筛除得更多，新的录用数据则会继续偏向于原群体再用于训练。 首先可以检查我们的训练目标是否真正代表了岗位的能力。其次要检查我们要排除的特征与其他特征是否有代理特征的影响。还有是检查分群体评价的错误，还有不合理拒绝的案例。人工复查也要检查部分被拒者，不能只看模型已经筛选出来的人。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 84
+    },
+    "ac-m100": {
+      "id": "ac-m100",
+      "role": "assistant",
+      "timestamp": "2026-12-07T15:47:09.165Z",
+      "text": "**三问都答对了，改进措施也与原因对应。** 第②问可以再明确一层：人工只看到模型放行的人，就看不到一开始被错误拒绝的人，因而难以纠正这部分错误。你说的“检查训练目标”，也可更精确地写成：**检查“历史是否录用”这个标签，是否真的能代表岗位能力。**\n\n我们进入第一轮**跨知识点混合练习**：先做财报判断与 SQL，再串联业务模型和 AI，之后根据表现补弱、进入模拟。下面是自编阶段检测，不是教师原卷；先不提示各题该用哪条规则。\n\n**① 金额与占比**\n\n某公司的数据如下，单位均为万元：\n\n| 项目 | 上一年末 | 本年末 |\n|---|---:|---:|\n| 总资产 | 1,000 | 1,600 |\n| 存货 | 200 | 240 |\n\n计算两年的存货共同比百分比，并解释：**存货金额增加了，是否意味着存货占比也提高了？占比变化了多少个百分点？**\n\n**② 判断信息的影响**\n\n某公司本年营业收入为 10,000 万元，原报净利润为 20 万元。后来确认漏记本期费用 30 万元，其他项目不变。\n\n经理说：“这个金额占收入的比例很小，不值得关注。”\n\n你是否同意？请用题面数字和对使用者判断的影响说明理由。\n\n**③ 写出查询结果**\n\n另有一张独立练习表 **CashReceipt**，金额单位为元：\n\n| ReceiptID | CustomerID | Amount |\n|---|---|---:|\n| R1 | C-1 | 8,000 |\n| R2 | C-2 | 12,000 |\n| R3 | C-1 | 12,000 |\n| R4 | C-3 | NULL |\n| R5 | C-2 | 0 |\n\n```sql\nSELECT CustomerID, Amount\nFROM CashReceipt\nWHERE CustomerID = 'C-1' OR Amount >= 10000;\n```\n\n请写出**结果列名与全部结果行**，并简要解释 R4 是否保留。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 105
+    },
+    "ac-m101": {
+      "id": "ac-m101",
+      "role": "user",
+      "timestamp": "2026-12-08T03:26:45.904Z",
+      "text": "第一题：\n\n存货金额增加了存货占比不一定提高，上一年末存货占比200/1000=20%，今年末存货占比240/1600=15%，存货占比反而降低了，变化了-5pp。\n\n第二题：\n\n不同意。原本计为盈利20万的事项其实真实是亏损10万元，这个跟金额大小没有关系，根据materiality约束，关键是是否盈利以及公司的财报是否准确会影响读者对公司财务状况的理解。\n\n第三题：\n```sql\nCustomerID, Amount\n```\n\nC-1 8,000\n\nC-1 12,000\n\nC-2 12,000\n\nR4不保留，NULL不符合筛选条件。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 117
+    },
+    "ac-m102": {
+      "id": "ac-m102",
+      "role": "assistant",
+      "timestamp": "2026-12-08T03:29:23.462Z",
+      "text": "**这一组的计算、判断结论和 SQL 结果都正确。** 之前练过的“按 SELECT 输出列”和“OR 不漏掉其他客户的大额记录”，这次也都做对了。\n\n有两处理由再收紧一下：\n\n- **第②题不是“与金额大小无关”**，而是不能只看金额占收入的比例。你判断它重要时，恰恰用到了“漏记 30 万元，相对于原报利润 20 万元，足以改变盈亏”这个影响。金额、性质和具体情境都要结合。\n- **R4 不保留的结论正确。** 更精确地说：客户条件为 False，金额比较为 Unknown，整体 OR 结果仍为 Unknown，因此不保留。不是任何含 NULL 的行都删除；如果客户条件已经为 True，OR 就可以成立。\n\n接下来做第二组混合练习，把 **REA、关系表和机器学习**串起来。\n\n**① 企业视角与经济事件——自编题**\n\n餐厅向供应商收下 5 箱咖啡豆，采购员小周负责收货，约定下周由出纳小王付款。**站在餐厅的视角：**\n\n- 哪种经济事件已经发生，哪种尚未发生？\n- 外部参与者是谁？\n- 在采购核心模型中，这两种交换事件之间的关联叫什么？它是否要求收货与付款同时发生？\n\n**② 判断重复事实——按课堂 Case 4 思路改编**\n\nCustomer 表如下：\n\n| CustomerID | Name | Age |\n|---|---|---:|\n| C01 | 李明 | 21 |\n| C02 | 李明 | 21 |\n\n经理说：“姓名和年龄完全相同，所以这一定是同一个客户被重复保存，违反 One Fact, One Place。”\n\n**仅凭这张表，能否支持这个判断？为什么？**\n\n**③ 学习方式、技术与任务——自编题**\n\n某模块使用 10,000 条**已由会计确认费用科目**的历史记录训练。输入为已经录入的供应商名称、金额和用途文本，模型采用**多层神经网络**，任务是预测新记录的费用科目；该模块不读取图片文字。\n\n- 按训练反馈分类，属于哪种学习方式？\n- 按模型技术，是否属于 Deep Learning？\n- 这个模块是否属于 OCR？分别说明依据。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 136
+    },
+    "ac-m103": {
+      "id": "ac-m103",
+      "role": "user",
+      "timestamp": "2026-12-08T03:29:42.999Z",
+      "text": "等一下，我觉得你给我的回答没有符合最新的这个复习原则，你先去看一下。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 143
+    },
+    "ac-m105": {
+      "id": "ac-m105",
+      "role": "assistant",
+      "timestamp": "2026-12-08T03:31:11.870Z",
+      "text": "已读最新的[统一带学细则 §2.2](D:/Knowledge-Base/01-CityU-Courses/_meta/final-review-2026/TEACHING-PROTOCOL.md:42)。你指出得对，我没有完整落实 **12 月 7 日新增的“严格判答与题型答法”**。\n\n最明显的问题是：我上一轮先笼统说整组正确，再把关键错误说成“措辞收紧”。按新规则，应当**先判定正确／部分正确／错误，再明确对、错、漏，并教清答法和给出参考作答**。\n\n上一组应重新判为：\n\n| 题目 | 判定 | 具体依据 |\n|---|---|---|\n| ① 共同比 | **正确** | 20%、15%，变化 −5 个百分点；金额增加与占比下降的解释成立。 |\n| ② 重要性 | **部分正确** | 盈利转亏损的计算和不同意经理的结论正确；但“跟金额大小没有关系”是概念上的过度概括，不能只当表达问题。 |\n| ③ SQL | **正确** | 结果列与三条记录均正确，行序未指定，不应扣错。R4 的理由简略，可以补全逻辑，但不能据此认定你把所有 NULL 都当成应删除。 |\n\n第②题是**案例应用题**，应按：\n\n**直接判断 → 引用关键数字 → 解释对使用者决定的影响 → 保留判断边界。**\n\n自拟参考作答可以是：\n\n> 不同意。更正漏记费用后，原报盈利 20 万元变为亏损 10 万元，可能改变使用者对盈利能力的评价。因此，不能仅因它占收入比例较小就忽略。重要性要结合金额、性质与具体情境判断。\n\n对应的简短英文表达：\n\n> The omitted expense changes reported profit into a loss, which may affect users’ assessment of profitability. It can therefore be material despite its small proportion of revenue.\n\n这是我自拟的参考答案，不是教师官方答案。\n\n**后续我会按这个标准明确判答，不用“方向对了”掩盖关键错误，也不会为了严格而虚构错误。** 新题型先讲答法；普通练习答后给参考。刚才那组未答的综合题先保持暂停，不继续往下推。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 169
+    },
+    "ac-m106": {
+      "id": "ac-m106",
+      "role": "user",
+      "timestamp": "2026-12-08T03:36:19.025Z",
+      "text": "而且新规则明确说明不论回答错误与否都要给出参考答案\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 176
+    },
+    "ac-m107": {
+      "id": "ac-m107",
+      "role": "assistant",
+      "timestamp": "2026-12-08T03:37:23.264Z",
+      "text": "**对。判答和参考答案是两个独立环节，答对也必须给参考答案。** 我上一条只补了第二题，仍没有把整组参考答案给齐。现在补齐，以下均为**自拟参考作答，非教师官方答案**。\n\n**① 共同比**\n\n上一年末：\n\n$$\n200÷1000×100\\%=20\\%\n$$\n\n本年末：\n\n$$\n240÷1600×100\\%=15\\%\n$$\n\n存货金额由 200 万元增至 240 万元，但总资产增长更快，因此存货占比由 20% 降至 15%，**下降 5 个百分点**。金额增加不代表占比提高。\n\n**② 重要性判断**\n\n不同意经理的判断。更正漏记费用后：\n\n$$\n20-30=-10\\text{ 万元}\n$$\n\n企业由盈利变为亏损，可能影响使用者对盈利能力的评价。因此，不能仅凭漏记金额占收入比例较小就忽略。**重要性应结合金额、性质及具体情境判断。**\n\n**③ SQL 结果**\n\n| CustomerID | Amount |\n|---|---:|\n| C-1 | 8,000 |\n| C-2 | 12,000 |\n| C-1 | 12,000 |\n\nR4 的客户条件为 **False**，金额条件因 NULL 为 **Unknown**；`False OR Unknown` 仍为 Unknown。WHERE 只保留条件为 True 的行，因此 R4 不保留。未指定排序，结果行顺序不要求固定。\n\n以后普通练习讲评都包含：**明确判定 → 对错漏及原因 → 本题答法 → 简洁完整的参考答案**，不再因你答对而跳过参考答案。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 185
+    },
+    "ac-m108": {
+      "id": "ac-m108",
+      "role": "user",
+      "timestamp": "2026-12-08T03:47:01.361Z",
+      "text": "第一题：购买已经发生，但是付款还未发生。外部参与者是供应商。在采购核心模型中，这两种交换事件之间的关联叫 stock flow，资源流动关联，连接事件和资源。它不要求收货与付款同时发生。\n第二题：仅凭这张表不能支持这个判断。因为有可能这两个是不同的客户，但是同名。One fact, one place，这个原则是指同一个事实不能重复记录。但在这张表上不能判断 customer C01和 C02就是同一人。\n第三题：按训练反馈分类， 这是属于有监督的学习方式，按模型技术来说属于 Deep Learning。这个模块不属于 OCR，因为 OCR 指的是从图片中提取文字的一种技术，但是该模块不读取图片文字。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 192
+    },
+    "ac-m109": {
+      "id": "ac-m109",
+      "role": "assistant",
+      "timestamp": "2026-12-08T03:49:08.191Z",
+      "text": "**整组判定：部分正确。** 第①题有关联选择错误；第②题正确；第③题三个分类结论正确，但两项依据漏写。\n\n| 题目 | 判定 | 对／错／漏 |\n|---|---|---|\n| ① 采购模型 | **部分正确** | 事件是否发生、外部参与者及不必同时发生均正确；**两个交换事件之间应填 Duality，不是 Stockflow**。 |\n| ② 重复事实 | **正确** | 同名同龄不足以证明是同一客户，不能据此认定重复记录同一事实。 |\n| ③ 学习方式与技术 | **部分正确** | 三个结论都正确；OCR 的理由已写，但监督学习与 Deep Learning 的题面依据没有明确写出。原题要求分别说明依据。 |\n\n第①题是当前必须改正的地方：**你对 Stockflow 的定义没错，错在把它用于两个事件之间。**\n\n| 连线两端 | 两端类别 | 应用关联 |\n|---|---|---|\n| Purchase—Inventory | 事件—资源 | **Stockflow** |\n| Cash Disbursement—Cash | 事件—资源 | **Stockflow** |\n| Purchase—Cash Disbursement | 交换事件—交换事件 | **Duality** |\n\n遇到这种题，答题顺序应是：**看清连线两端 → 判断对象类别 → 选关联 → 解释业务作用**。\n\n以下为三题的**自拟参考作答，非官方答案**：\n\n**① 采购模型**\n\n采购收货事件（Purchase）已经发生，现金支付事件（Cash Disbursement）尚未发生。供应商是外部参与者。两个事件之间的关联是 **Duality**，因为取得存货与付出现金对应同一笔经济交换，不要求同时发生。\n\n关键英文句：\n> Duality links the purchase and cash disbursement as the two sides of an economic exchange.\n\n**② 重复事实**\n\n仅凭该表不能认定违反 One Fact, One Place。C01 与 C02 可能代表不同的同名同龄客户；现有资料不足以证明同一客户事实被重复保存。\n\n**③ 学习方式与技术**\n\n- **Supervised Learning**：历史记录已经包含会计确认的费用科目标签，模型学习输入与目标科目的对应关系。\n- **Deep Learning**：题面明确说明模型采用多层神经网络。\n- **不属于 OCR**：该模块直接对已录入的字段进行费用分类，没有执行图片文字识别。\n\n这一类分类题需要写成 **“结论＋决定该结论的题面事实”**，不能只报名称。\n\n先只改第①题的关键一句：**采购与现金支付之间是什么关联，为什么不是 Stockflow？** 不用重写整组。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 209
+    },
+    "ac-m110": {
+      "id": "ac-m110",
+      "role": "user",
+      "timestamp": "2026-12-08T04:01:49.538Z",
+      "text": "因为采购收货事件已经发生。现金支付事件尚未发生。两者的关联是 duality，因为取得存货与付出现金是对应同一笔经济交换，但是不要求同时发生。其实我不是很懂这个如何判断年线两端以及判断对象类别，因为从你的题干来说是餐厅向供应商收下五箱咖啡豆。那这就是采购。然后题干说还未付款。那么我会自然地理解成这是一个资源和事件，也就是他买了五箱咖啡豆，我就会联想到说这是purchase到 inventory的 stock flow。但是为什么你这里是说 purchase和 cash disbursement呢？我不是很明白这个如何去看清连线两端，如何从题干里面看清。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 216
+    },
+    "ac-m111": {
+      "id": "ac-m111",
+      "role": "assistant",
+      "timestamp": "2026-12-08T04:04:10.446Z",
+      "text": "**你这次改写的 Duality 答案是正确的。你想到的 Purchase—Inventory 是 Stockflow，也完全正确。** 同一个采购情境里，本来就同时存在多条关系。我之前没有把“怎样从问句确定要回答哪一条线”示范清楚。\n\n关键是：**不要从整段故事中任选两个对象，而要先看这一小问指定连接谁和谁。**\n\n同一段故事可以画出这三条线：\n\n```mermaid\nflowchart LR\n    I[\"咖啡豆库存 Inventory<br/>资源\"] ---|Stockflow| P[\"采购收货 Purchase<br/>事件\"]\n    P ---|Duality| D[\"支付货款 Cash Disbursement<br/>事件\"]\n    D ---|Stockflow| C[\"现金 Cash<br/>资源\"]\n```\n\n你想到的是**左边那条线**，而原题最后一小问问的是**中间那条线**。\n\n具体怎样从文字找出来？我们按原题走一次：\n\n1. **先读问句的限定词。**  \n   原问是：“**这两种交换事件之间**的关联叫什么？”  \n   它已经限定：要连接的是**两个事件**。\n\n2. **回前一小问，找“这两种”指谁。**  \n   前一问让你识别“哪种事件已经发生、哪种尚未发生”。你其实已经找对了：\n   - 收下咖啡豆这次活动 → **Purchase**\n   - 下周支付货款这次活动 → **Cash Disbursement**\n\n3. **把问题先改写成两个明确名称。**  \n   本问实际就是：  \n   **Purchase ——什么关联—— Cash Disbursement？**  \n   两端都是事件，并对应取得存货与付出现金的交换，所以选 **Duality**。\n\n如果我换一种问法：\n\n> “采购收货事件与收到的五箱咖啡豆之间，是什么关联？”\n\n那两端就是 **Purchase—Inventory**，你回答 **Stockflow** 就对了。\n\n另外，**“付款尚未发生”不会把付款活动变成资源**。付款是活动，现金才是资源。核心模型可以描述付款这一类事件及其关系，但这不表示本笔业务已经有付款记录。\n\n所以，这类题的答法是：\n\n**先找问句指定的两个对象 → 写出名称 → 判断各自类别 → 再选关联。**\n\n本题参考表达（自拟）是：\n\n> Purchase 与 Cash Disbursement 都是经济事件，分别表示取得存货与付出现金，对应同一笔交换，因此二者通过 Duality 关联，不要求同时发生。\n\n我们先只练你卡住的“定位两端”：\n\n> **“支付货款的活动，与银行账户中的现金之间，是什么关联？”**\n\n先不急着写关联名称：**这一问的两端分别是谁，各属于事件还是资源？**",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 235
+    },
+    "ac-m112": {
+      "id": "ac-m112",
+      "role": "user",
+      "timestamp": "2026-12-08T04:16:30.323Z",
+      "text": "支付货款的活动与银行账户中的现金应该是stock flow的关联，一端是事件，一端是资源。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 242
+    },
+    "ac-m113": {
+      "id": "ac-m113",
+      "role": "assistant",
+      "timestamp": "2026-12-08T04:19:20.300Z",
+      "text": "**判定：正确。** 你已经找对了两个端点及其类别。\n\n**自拟参考答案：**现金支付（Cash Disbursement）是事件，现金（Cash）是资源；付款使现金流出，因此两者通过 Stockflow 关联。\n\n> Cash disbursement is an event, while cash is a resource. Stockflow links them because the payment decreases cash.\n\n以后先把本问写成 **“A—？—B”**。图题直接看线接着哪两个框；文字题先找问句指定的两个对象，再判断类别。不要从整段业务中另选一条合理、但不是本问所问的关系。\n\n现在回到综合练习，进入第三组：**同一份资料，不同角色怎样分析，以及怎样核验 AI 回答。**\n\n以下为自编案例，金额单位均为万元：\n\n| 项目 | 上一年度 | 本年度 |\n|---|---:|---:|\n| 营业收入 | 1,000 | 1,300 |\n| 净利润 | 100 | 80 |\n| 应收账款 | 100 | 260 |\n\n本题只提供这些数据，不假定另有未展示的资料。\n\n**① 投资者的关切与问题**\n\n从长期投资者视角：\n- 写出两项具体关切；\n- 提出一个适合 **Trend Analysis** 的 Question。\n\n至少把一项关切与表中变化联系起来。答法是：**关心什么 → 哪项数据引起关注 → 想进一步问什么。**\n\n**② 评价 AI 的三个判断**\n\n分别判断以下说法是“有数据支持”“错误”还是“缺乏足够依据”，并说明原因：\n\n- A：“营业收入比上一年度增加了。”\n- B：“净利润也与收入同步增加了。”\n- C：“应收账款大幅增加，证明企业存在虚构销售。”\n\n这里要分清：**数据有没有说对，以及数据是否足以支持那个结论。**\n\n**③ 债权人的 Prompt**\n\n债权人希望判断近期偿付能力。请写一段 Prompt，要求 AI：\n- 只使用当前表；\n- 明确说明哪些信息可以判断、哪些尚不能判断；\n- 列出至少两项具体缺失资料，不编造数据。\n\n可以先用中文完成，关键英文术语保留即可。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 263
+    },
+    "ac-m114": {
+      "id": "ac-m114",
+      "role": "user",
+      "timestamp": "2026-12-08T04:20:06.205Z",
+      "text": "你刚刚剩下两题还没给我标准答案呢。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 270
+    },
+    "ac-m115": {
+      "id": "ac-m115",
+      "role": "assistant",
+      "timestamp": "2026-12-08T04:21:00.611Z",
+      "text": "我刚才针对第①题补讲后就转到了新题，应该先把**上一组第②、第③题的参考答案集中列清楚**。第三组先暂停。\n\n以下是本组自编题的参考答案，非教师官方答案。\n\n**② 同名客户是否违反 One Fact, One Place**\n\n**判定：你的原答正确。**\n\n仅凭姓名和年龄相同，不能认定 C01、C02 是同一个实际客户；它们可能代表不同的同名同龄客户。因此，现有资料不足以证明同一事实被重复保存，不能断言违反 One Fact, One Place。\n\n英文参考：\n\n> The table alone does not establish a violation of One Fact, One Place. C01 and C02 may identify different customers with the same name and age.\n\n**③ 学习方式、模型技术与 OCR**\n\n**判定：部分正确。** 三个结论都正确，但监督学习和 Deep Learning 两项的题面依据没有明确写出；OCR 的理由已答出。\n\n完整参考答案：\n\n- **Supervised Learning**：历史训练记录已经有会计确认的费用科目标签，模型学习输入与目标科目的对应关系。\n- **Deep Learning**：题目明确说明模型采用多层神经网络。\n- **不属于 OCR**：该模块直接处理已录入的供应商名称、金额和用途文本，任务是预测费用科目，没有执行图片文字识别。\n\n英文参考：\n\n> This is supervised learning because the training records contain expense-category labels. It uses deep learning because the model is a multilayer neural network. It is not OCR because it classifies already-entered data rather than recognizing text in images.\n\n本模块可以**同时属于监督学习和深度学习**：前者描述训练反馈，后者描述模型技术；是否属于 OCR，还要看实际任务。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 279
+    },
+    "ac-m116": {
+      "id": "ac-m116",
+      "role": "user",
+      "timestamp": "2026-12-08T07:12:09.843Z",
+      "text": "第一题：企业近两年盈利能力如何？以及企业近两年的义务压力如何？ 企业的营业收入相较于上一年度有所增加，但是净利润却下降。同时发现应收账款增加。可以进一步询问企业 为什么隐秘的收入增加却净利润减少？是哪里的成本增加了。\n第二题，营业收入比上一年度增加了，这是对的，数据上是增加了300万元，净利润减少了，所以B是错的，净利润减少了20万元，应收账款大幅增加是对的，增加了160万元，同比增长160%。但是不能证明企业存在虚构销售，没有充分证据能证明这一点。\n第三题，公司是否能在近期偿还流动负债？请作为债权人的角色，仅使用当前表。分析公司是否能在三个月内偿还流动债务，分析公司两年的营业收入和应收账款，给出引用具体的数字，并标出缺失的信息以及具体依据。目前的具体缺失资料有近期的负债情况以及近期的应付账款。\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 286
+    },
+    "ac-m117": {
+      "id": "ac-m117",
+      "role": "assistant",
+      "timestamp": "2026-12-08T07:15:54.472Z",
+      "text": "**整组判定：部分正确。①正确，②正确，③部分正确。** 第③题还缺少对“当前不能判断什么”的明确限制，资料缺口也需要写得更具体。\n\n以下参考作答均为**自拟，非教师官方答案**。\n\n**① 投资者视角：正确**\n\n你关注盈利能力与财务风险，合理；也用收入上升、净利润下降支持了分析。投资者同样可以关注义务压力，但表中没有负债资料，目前不能评价压力大小。\n\n“哪里的成本增加了”可作为待核方向，但别先认定原因一定是成本增加，也可能涉及其他费用或损益变化。\n\n**参考作答：**\n- 关切一：收入增长能否转化为持续盈利。收入由 1,000 增至 1,300，净利润却由 100 降至 80。\n- 关切二：增长是否伴随回款风险。应收账款由 100 增至 260，值得进一步检查回收情况，但不能直接认定无法收回。\n- Trend Question：\n\n> How have revenue, net profit and receivables changed over the two years, and what further evidence is needed to assess the quality of growth?\n\n**② AI 判断：正确**\n\n你正确区分了“数据变化”和“对变化的过度推论”。\n\n| 说法 | 参考判定及依据 |\n|---|---|\n| A：营业收入增加 | **有数据支持**。1,300−1,000＝300 万元。 |\n| B：净利润同步增加 | **错误**。净利润实际减少 20 万元。 |\n| C：应收增加证明虚构销售 | **缺乏足够依据**。应收增加 160 万元、增长 160% 是事实，但不能仅凭它证明虚构销售，还需核查交易与回款证据。 |\n\n关键英文表达：\n\n> The increase in receivables warrants further investigation, but it does not prove fictitious sales.\n\n**③ 债权人 Prompt：部分正确**\n\n你已写出角色、资料限制、分析任务、引用与缺失处理，这些正确。\n\n关键遗漏是：**必须明确告诉 AI，仅凭这张表不能判断未来三个月能否偿债。** 只要求“标出缺失信息”，还不等于限制它作出无依据的结论。\n\n你列出的负债与应付账款信息有用，但应具体到**金额、到期时间**；两者范围也有重叠，可以再从资金来源侧提出资料需求。\n\n**参考 Prompt：**\n\n> 请以债权人视角，仅根据当前表，归纳两年营业收入、净利润和应收账款的变化，并引用数值。明确说明本表不足以判断未来三个月能否偿付。列出还需要的可动用现金、三个月内到期义务的金额及日期、应收账款预计回收时间等资料。将已有事实与待核风险分开，不编造缺失数据，不给无依据的偿付结论。\n\n关键英文句：\n\n> The supplied table alone is insufficient to determine whether obligations due in the next three months can be paid.\n\n这类 Prompt 设计题，资料不足时要写齐：**能观察什么 → 不能判断什么 → 还缺什么。**\n\n先只修第③题：用一两句话补上**不能作出的结论＋两项具体资料缺口**。①②不用重写。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 313
+    },
+    "ac-m118": {
+      "id": "ac-m118",
+      "role": "user",
+      "timestamp": "2026-12-08T07:24:10.419Z",
+      "text": "不能判断公司近期三个月内是否有偿还能力。主要还缺现有流动资金具体金额以及近期的应付账款的金额和到期日期\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 320
+    },
+    "ac-m119": {
+      "id": "ac-m119",
+      "role": "assistant",
+      "timestamp": "2026-12-08T07:29:00.624Z",
+      "text": "**判定：正确。** 你补齐了不能作出的结论，以及两类具体资料缺口。“流动资金”可以更精确地写成**当前可动用现金及已确认可使用的短期资金**，避免与存货、尚未收回的应收款混淆。\n\n**自拟参考答案：**\n> 仅凭当前表，不能判断公司未来三个月的偿付能力。还需当前可动用现金，以及三个月内到期的应付账款等义务的金额和支付日期。\n\n这处补答已完成。现在进入**自编模拟第一部分**，建议用 15–20 分钟独立完成。题量与时间是教学安排，不代表教师原卷。本部分交齐后统一讲评，先不逐题提示。\n\n**第一题：案例判断**\n\n某公司营业收入为 20,000 万元，原报净利润为 8 万元，后来确认漏记本期费用 12 万元，其他项目不变。\n\n经理说：“漏记金额不到收入的 0.1%，不会影响使用者决定。”\n\n你是否同意？写出更正后的利润，并用适用的判断标准解释。\n\n**第二题：计算与解释**\n\n同一公司、相同口径的期末数据如下，单位为万元：\n\n| 项目 | 上一年末 | 本年末 |\n|---|---:|---:|\n| 总资产 | 3,000 | 4,000 |\n| 存货 | 600 | 1,000 |\n| PP&E 净额 | 1,800 | 1,800 |\n\n1. 计算两年的存货共同比百分比，说明变化了多少个百分点。\n2. 计算两年的 PP&E 共同比百分比。\n3. PP&E 占比的变化，是否说明其净额减少？用数据解释。\n\n**第三题：SQL 输出**\n\nCash 表如下，金额单位为元：\n\n| ReceiptID | CustomerID | Amount |\n|---|---|---:|\n| P1 | C-1 | 5,000 |\n| P2 | C-2 | 15,000 |\n| P3 | C-1 | NULL |\n| P4 | C-3 | 0 |\n| P5 | C-2 | 5,000 |\n| P6 | C-3 | 22,000 |\n\n分别写出两条查询的结果列名与全部结果行，并解释 **P3** 在各查询中是否保留。\n\n**A**\n```sql\nSELECT CustomerID, Amount\nFROM Cash\nWHERE CustomerID = 'C-1' OR Amount >= 15000;\n```\n\n**B**\n```sql\nSELECT ReceiptID\nFROM Cash\nWHERE NOT (Amount >= 15000);\n```\n\n可以分消息提交；最后写“本部分交卷”，我再按正确／部分正确／错误逐问讲评，并给齐参考答案。",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 357
+    },
+    "ac-m120": {
+      "id": "ac-m120",
+      "role": "user",
+      "timestamp": "2026-12-08T07:48:31.587Z",
+      "text": "第一题：我不同意。更正后的利润应该是负四万元。 漏记的费用变化可能会影响读者对企业盈利状况的评估，即使是很小一部分的金额占收入的占比也不能因此隐瞒。\n\n第二题：600/3000=20%，1000/4000=25%。变化了5pp。1800/3000=60%，1800/4000=45%。PP&E的占比变化不代表着其净额减少，是因为总资产作为分母变大了，所以占比变小了。\n\n第三题：\n```sql\nCustomerID, Amount\n```\n",
+      "rollout_file": "rollout-2026-12-07T23-15-25-01a207d2-a534-76d0-9074-cbf504af8cec_01a25112-f29e-71b3-adc0-57c40dd993d5.jsonl",
+      "rollout_line": 364
+    },
+    "ac-m121": {
+      "id": "ac-m121",
+      "role": "user",
+      "timestamp": "2026-12-08T07:53:03.561Z",
+      "text": "第一题：我不同意。更正后的利润应该是负四万元。 漏记的费用变化可能会影响读者对企业盈利状况的评估，即使是很小一部分的金额占收入的占比也不能因此隐瞒。\n\n第二题：600/3000=20%，1000/4000=25%。变化了5pp。1800/3000=60%，1800/4000=45%。PP&E的占比变化不代表着其净额减少，是因为总资产作为分母变大了，所以占比变小了。\n\n第三题：\n```sql\nCustomerID, Amount\n```\n\n| C-1 5,000<br>C-1 NULL<br>C-2 15,000<br>C-3 22,000<br>P3保留，WHERE的条件里面有取CustomerID是C-1的，P3的CustomerID符合WHERE的条件 |   |\n| ------------------------------------------------------------------------------------------------------------- | - |\n```sql\nReceiptID\n```\n\nP1\n\nP4\n\nP5\n\nP3不保留，因为P3的金额是NULL，而WHERE的条件要取的金额数有固定阈值，NULL不符合WHERE的条件。",
+      "rollout_file": "rollout-2026-12-08T15-52-56-01a207d2-a534-76d0-9074-cbf504af8cec_01a254a4-315c-7e11-8f3f-7cc902ae099a.jsonl",
+      "rollout_line": 10
+    },
+    "ac-m122": {
+      "id": "ac-m122",
+      "role": "assistant",
+      "timestamp": "2026-12-08T07:57:01.578Z",
+      "text": "**整体判定：部分正确。所有计算和 SQL 输出均正确；第三题 B 的解释还缺少 NOT 对未知值的作用。** 不需要重算，重点是补完整这一步推理。\n\n以下均为**自拟参考作答，非教师官方答案**。\n\n**第一题：正确**\n\n更正后的净利润：\n\n$$\n8-12=-4\\text{ 万元}\n$$\n\n不同意经理的判断。漏记费用虽然只占收入的 **0.06%**，但更正会使企业由盈利变为亏损，可能影响使用者对盈利能力的评价。因此，不能仅凭占收入比例小就认定不重要，应结合金额、性质及具体情境判断。\n\n经理的比例描述没有错，**从低占比推出“不影响决定”才是问题**。\n\n英文关键表达：\n> The omission is material in this context because correcting it turns a reported profit into a loss.\n\n**第二题：三个小问均正确**\n\n| 项目 | 上一年末 | 本年末 | 占比变化 |\n|---|---:|---:|---:|\n| 存货 | 600÷3,000＝20% | 1,000÷4,000＝25% | 上升 **5 个百分点** |\n| PP&E | 1,800÷3,000＝60% | 1,800÷4,000＝45% | 下降 **15 个百分点** |\n\nPP&E 净额两年都是 **1,800 万元**，没有减少。占比下降是因为总资产这个分母增大，不能把占比下降直接解释为净额下降。\n\n**第三题 A：正确**\n\n| CustomerID | Amount |\n|---|---:|\n| C-1 | 5,000 |\n| C-2 | 15,000 |\n| C-1 | NULL |\n| C-3 | 22,000 |\n\nP3 的客户条件为 **True**，金额比较为 **Unknown**：\n\n$$\n\\text{True OR Unknown}=\\text{True}\n$$\n\n因此 P3 保留。没有指定排序，你采用的行序也可以。\n\n**第三题 B：输出正确，解释不完整**\n\n正确结果：\n\n| ReceiptID |\n|---|\n| P1 |\n| P4 |\n| P5 |\n\n你指出了 NULL，但“有固定阈值，所以不符合”没有明确解释取反这一步。完整推理应是：\n\n1. P3 的 `Amount >= 15000` 为 **Unknown**。\n2. `NOT Unknown` **仍是 Unknown**，不会变成 True。\n3. WHERE 只保留 True，所以 P3 不保留。\n\n英文参考：\n> For P3, the comparison is unknown because Amount is NULL. NOT leaves it unknown, so the row is excluded.\n\n这一部分需要加强的是**把决定结果的逻辑写出来**；你的结果计算、输出列选择、OR 补漏和端点判断都已做对。下一部分转入 REA、数据库与 AI 应用。",
+      "rollout_file": "rollout-2026-12-08T15-52-56-01a207d2-a534-76d0-9074-cbf504af8cec_01a254a4-315c-7e11-8f3f-7cc902ae099a.jsonl",
+      "rollout_line": 36
+    }
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "title": "最后复习课：考点、排除范围与英文作答",
+      "path": "review/final-2026/last-class-review.md",
+      "kind": "本学期材料的既有整理",
+      "year_term": "2026/27 Semester A",
+      "status": "verified_local_record",
+      "read_scope": "定向核对假设约束、报表、REA、SQL、技术、角色、模型、偏见及考试边界；未重审全部原件",
+      "bytes": 143492,
+      "sha256": "020fcd14472901b7fca48b9fabb19fe154b806664355018b72f7ea34f95f0cf6"
+    },
+    {
+      "id": "S02",
+      "title": "当前考试依据与重点",
+      "path": "review/final-2026/exam-guide.md",
+      "kind": "本学期考务与范围索引",
+      "year_term": "2026/27 Semester A",
+      "status": "verified_local_record",
+      "read_scope": "完整读取；记录依据截至 2026-11-27，本轮未重新登录 Canvas/AIMS",
+      "bytes": 5730,
+      "sha256": "8bfc753e4daf4ba0703a104de998b5b67635b25718d2ce26a742858f20116a90"
+    },
+    {
+      "id": "S03",
+      "title": "完整 17 单元复习框架",
+      "path": "review/final-2026/framework.md",
+      "kind": "既有课程框架",
+      "year_term": "2026/27 Semester A",
+      "status": "verified_local_record",
+      "read_scope": "读取主干与单元标题，保留原单元 ID，不重建框架",
+      "bytes": 28150,
+      "sha256": "2e4bd7227f8f2637ef6d6a8c33e8923ecd7a0b0b14ce4f63ba7e9e5cd55b4efc"
+    },
+    {
+      "id": "S04",
+      "title": "12 月 2 日补充材料适用性分类",
+      "path": "review/references/received-20261202/applicability.md",
+      "kind": "未核学年的外部参考材料处理记录",
+      "year_term": "学年未确定",
+      "status": "verified_local_record",
+      "read_scope": "读取既有分类：ZIP 非当期教师 mock；旧题与 Case/Quiz 重合且范围不全；原件仍仅本地",
+      "bytes": 4908,
+      "sha256": "2dd040894dde1025373b486299e48261a149c48b73c0e295abf92d73524f6914"
+    },
+    {
+      "id": "S05",
+      "title": "复习资料准备状态",
+      "path": "review/final-2026/preparation.md",
+      "kind": "既有来源状态",
+      "year_term": "2026/27 Semester A",
+      "status": "verified_local_record",
+      "read_scope": "读取已取得与待核范围；未新增官方卷",
+      "bytes": 4487,
+      "sha256": "a9422698eb4286a1a8cb1884ac8d8957bae6c313422bbaf2d5062d26ac557129"
+    },
+    {
+      "id": "S10",
+      "title": "M01-会计与商业",
+      "path": "notes/M01-会计与商业.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "695de3e7391813e64a4180581b7a02ff173be6cdb5cbe6add68bc6195ee2e408"
+    },
+    {
+      "id": "S11",
+      "title": "M02-交易的会计处理",
+      "path": "notes/M02-交易的会计处理.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "2a27c80df6cb5904ee5932a1f1bae5cd2e5d4f02c2b5a825124d44c5d89da9cc"
+    },
+    {
+      "id": "S12",
+      "title": "M03-年报分析",
+      "path": "notes/M03-年报分析.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "1bed50ae5649a7dc8bebe85ec1820afc83a73e241fe0e533591dbe42f2ee0368"
+    },
+    {
+      "id": "S13",
+      "title": "M04-REA会计模型",
+      "path": "notes/M04-REA会计模型.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "3e7e6d85b02c8b8128c59e599ba1e5199789e39493cf80eaf2470b7fa97d4ffd"
+    },
+    {
+      "id": "S14",
+      "title": "M05-REA业务流程建模",
+      "path": "notes/M05-REA业务流程建模.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "64b5d4d9bed3e86986ba600e1d83d5a232ab09321712294a22d293a27bce6721"
+    },
+    {
+      "id": "S15",
+      "title": "M06-ACCESS数据库构建与查询",
+      "path": "notes/M06-ACCESS数据库构建与查询.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "36ff26d03980954ab0e8c1d8b988f077e2af56b2b7b67bbb33ea1b01ec703fc2"
+    },
+    {
+      "id": "S16",
+      "title": "M08-AI基础与会计技术",
+      "path": "notes/M08-AI基础与会计技术.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "366ba106b2b3f2405eba5ab7d48c3450ceb36a8bb35d7060693dee0395f0adf5"
+    },
+    {
+      "id": "S17",
+      "title": "M09-AI财报分析与利益相关者",
+      "path": "notes/M09-AI财报分析与利益相关者.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "3135eeb4de977e71085291f5cbee3cbe972db3606f8404d41a5e0c25d9a00ba8"
+    },
+    {
+      "id": "S18",
+      "title": "M10-AI财务分析与比率核验",
+      "path": "notes/M10-AI财务分析与比率核验.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "817fcc30b767d84fe1435e44a816c94ed72c019f87c982f11c51164e86a108e4"
+    },
+    {
+      "id": "S19",
+      "title": "M11-财务预测实作与AI伦理",
+      "path": "notes/M11-财务预测实作与AI伦理.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "cc353afcfb367c8fc0cd5fa2c92a839c932d5e5f400316646ed205367ef683aa"
+    },
+    {
+      "id": "S20",
+      "title": "T01-股价OLS回归实操",
+      "path": "notes/T01-股价OLS回归实操.md",
+      "kind": "既有课堂笔记导航",
+      "year_term": "2026/27 Semester A",
+      "status": "indexed_not_reaudited",
+      "read_scope": "本次只登记实体文件与标题；相关核心解释以 S01 及原始会话为主，不称重审本笔记",
+      "sha256": "1cfaa39fa6818f877cc4830013323fbf4cd18cd95977c1662f491ec43ad60632"
+    },
+    {
+      "id": "S-CHAT",
+      "title": "AC6761 主复习会话原始问答选录",
+      "path": "sources/chat.md",
+      "kind": "本人真实复习问答",
+      "year_term": "2026/27 Semester A",
+      "status": "verified_against_local_rollouts",
+      "thread_id": "01a207d2-a534-76d0-9074-cbf504af8cec",
+      "read_scope": "仅用户/助手教学消息；不含工具日志、推理、当前未答模拟第二部分"
+    },
+    {
+      "id": "S-MOCK",
+      "title": "独立教师期末 mock 与官方答案",
+      "kind": "官方当期",
+      "year_term": "2026/27 Semester A",
+      "status": "pending_not_obtained",
+      "read_scope": "当前已读本地记录未取得；不把自编模拟或旧 ZIP 冒充官方卷"
+    },
+    {
+      "id": "S-PAST",
+      "title": "可认证的 AC6761 官方往年完整卷",
+      "kind": "官方历年",
+      "year_term": "待核",
+      "status": "pending_not_authenticated",
+      "read_scope": "沿用此前检索记录；本轮未新增联网检索，未认定旧 ZIP 年份/官方身份"
+    }
+  ],
+  "exam_snapshot": {
+    "date": "2026-12-12",
+    "time": "09:30–12:30",
+    "venue": "YEUNG LT13",
+    "basis": "既有 11/26 AIMS 回读与 11/27 exam-guide；本轮未新核",
+    "format": "既有记录为闭卷纸笔；允许材料仍待核",
+    "unknown": [
+      "题数/分值/选答规则",
+      "计算器/字典/公式表等当期允许材料",
+      "独立教师 mock/官方答案"
+    ]
+  },
+  "active_stop": {
+    "state": "mock_part_2_issued_unanswered",
+    "preserved": true,
+    "notes": "主会话当前模拟第二部分尚未作答；本次没有新增作答、分数或掌握记录，也不改 progress/route。"
+  }
+}

@@ -40,6 +40,11 @@ def load(root, course):
     selected = [base / name for name in ('exam-guide.md', 'preparation.md', 'learning-map.md', 'framework.md', 'route.md', 'last-class-review.md')]
     if course == 'IS5113':
         selected += [base / 'conversation-review' / name for name in ('README.md', 'answer-techniques.md', 'IS5113-复习笔记.md')]
+    elif course == 'AC6761':
+        selected += [base / 'conversation-review' / name for name in (
+            'board-guide.md', 'answer-techniques.md', 'AC6761-复习笔记.md',
+            'knowledge-map.md', 'materials-guide.md', 'question-index.md', 'learning-evidence.md')]
+        selected += sorted((base / 'conversation-review' / 'chapters').glob('*.md'))
     selected += sorted((base / 'sessions').glob('*.md'))
     selected += sorted((base / 'mistakes').glob('*.md'))
     for file in selected:
