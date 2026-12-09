@@ -26,12 +26,15 @@ export function browserTermStorage() {
 }
 
 export function checkpointEntries(state) {
-  return [['course',state.course], ...['selected','settings','rounds'].flatMap((group) =>
-    Object.entries(state[group]).map(([key,value]) => [`${group === 'rounds' ? 'round' : group}:${key}`,value]))];
+  const base = [['course', state.course], ...['selected', 'settings', 'rounds'].flatMap((group) =>
+    Object.entries(state[group] || {}).map(([key, value]) => [`${group === 'rounds' ? 'round' : group}:${key}`, value]))];
+  const ignored = Object.entries(state.ignored || {}).map(([key, value]) => [`ignored:${key}`, value]);
+  return [...base, ...ignored];
 }
 
 export function restoreCheckpoints(state, checkpoints) {
-  const groups = {selected:state.selected, settings:state.settings, round:state.rounds};
+  if (!state.ignored) state.ignored = {};
+  const groups = {selected:state.selected, settings:state.settings, round:state.rounds, ignored:state.ignored};
   for (const [key,value] of Object.entries(checkpoints)) {
     if (key === 'course') state.course = value;
     else {

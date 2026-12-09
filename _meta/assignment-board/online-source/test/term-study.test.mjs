@@ -6,9 +6,9 @@ import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 import {createHandler} from '../server/app.mjs';
 import {parseTermStudyWrite} from '../server/term-study.mjs';
-import {courses, topics, wordExplanation} from '../src/term-study-data.mjs';
+import {courses, courseModules, topics, wordExplanation} from '../src/term-study-data.mjs';
 import {scoreSpelling} from '../src/term-study-model.mjs';
-import {termSync} from '../src/term-study-storage.mjs';
+import {checkpointEntries, restoreCheckpoints, termSync} from '../src/term-study-storage.mjs';
 
 function attempt(options = {}) {
   return {id:randomUUID(),topic:'gdpr',word:0,phase:'spell',round:randomUUID(),mode:'full',time:Date.now(),
@@ -42,16 +42,42 @@ test('IS5113 decks span the nine slide modules without remapping published answe
   assert.equal(topics['alignment-control'].words.some(([, en]) => en==='Corrigibility'),true);
 });
 
-test('every term in both courses has a concise bilingual explanation', () => {
+test('every term across all five courses has a concise bilingual explanation', () => {
+  assert.deepEqual(Object.keys(courses).sort(), ['AC6761', 'EF5560', 'IS5113', 'IS5542', 'IS6400']);
+  for (const code of Object.keys(courses)) {
+    assert.ok(courses[code].length >= 10, `${code} should have structured study groups`);
+    assert.ok(Array.isArray(courseModules[code]) && courseModules[code].length >= 7, `${code} modules`);
+  }
   for (const topic of Object.values(topics)) {
+    assert.ok(topic.words.length >= 4, `${topic.id} needs >= 4 words for multiple choice`);
     for (const [index, word] of topic.words.entries()) {
       const definition = wordExplanation(topic,index);
+      assert.ok(definition, `missing explanation for ${topic.id}: ${word[1]}`);
       assert.match(definition[0], /[\u3400-\u9fff]/u, `${topic.id}: ${word[1]}`);
       assert.match(definition[1], /[A-Za-z]/, `${topic.id}: ${word[1]}`);
       assert.ok(definition[0].length<=85 && definition[1].split(/\s+/).length<=32, `${topic.id}: ${word[1]}`);
       if (topic.course==='IS5113') assert.match(definition[2], /^M0[1-9] p\.\d+/, `${topic.id}: ${word[1]}`);
     }
   }
+});
+
+test('dismissed (ignored) word checkpoints validate, persist, and reject invalid indices', () => {
+  const stamp = Date.now();
+  const valid = {key:'ignored:is6400-m01-crisp', stamp, value:[0, 3, 5]};
+  const cleared = {key:'ignored:gdpr', stamp, value:[]};
+  assert.deepEqual(parseTermStudyWrite({checkpoints:[valid, cleared], attempts:[]}).checkpoints, [valid, cleared]);
+  assert.throws(() => parseTermStudyWrite({checkpoints:[{key:'ignored:gdpr', stamp, value:[2, 2]}], attempts:[]}), {status:400});
+  assert.throws(() => parseTermStudyWrite({checkpoints:[{key:'ignored:gdpr', stamp, value:[3, 1]}], attempts:[]}), {status:400});
+  assert.throws(() => parseTermStudyWrite({checkpoints:[{key:'ignored:gdpr', stamp, value:[99]}], attempts:[]}), {status:400});
+  assert.throws(() => parseTermStudyWrite({checkpoints:[{key:'ignored:unknown-topic', stamp, value:[0]}], attempts:[]}), {status:400});
+
+  const state = {course:'IS6400', selected:{IS6400:'is6400-m01-crisp'}, settings:{}, rounds:{}, ignored:{'is6400-m01-crisp':[1, 4]}};
+  const entries = Object.fromEntries(checkpointEntries(state));
+  assert.deepEqual(entries['ignored:is6400-m01-crisp'], [1, 4]);
+  const restored = {course:'IS5113', selected:{}, settings:{}, rounds:{}, ignored:{}};
+  restoreCheckpoints(restored, entries);
+  assert.equal(restored.course, 'IS6400');
+  assert.deepEqual(restored.ignored['is6400-m01-crisp'], [1, 4]);
 });
 
 test('checkpoint and attempt validation reject unsupported courses and malformed progress', () => {

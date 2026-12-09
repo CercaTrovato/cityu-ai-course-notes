@@ -6,18 +6,179 @@
   display: none;
 }
 .layout:has(#cityu-term-study) > .content {
-  padding: 16px clamp(10px, 2.2vw, 28px) 36px;
-}
-.term-study-entry {
-  display: flex;
-  justify-content: flex-end;
-  margin-block-end: 12px;
-}
-.term-study-entry button {
-  padding: 8px 15px;
-  font-weight: 650;
+  padding: 14px clamp(10px, 2vw, 26px) 34px;
 }
 
+/* Prominent Portal Banner in #review (期末复习) */
+.ts-portal-banner {
+  max-width: 1200px;
+  margin: 4px auto 18px;
+  padding: clamp(18px, 2.5vw, 26px) clamp(18px, 2.8vw, 30px);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #103b3e 0%, #16565c 58%, #1d6968 100%);
+  color: #f4faf9;
+  box-shadow: 0 12px 28px rgba(16, 59, 62, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 16px;
+}
+.ts-portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+.ts-portal-copy {
+  display: grid;
+  gap: 6px;
+  max-width: 720px;
+}
+.ts-portal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f6cf92;
+}
+.ts-portal-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(246, 207, 146, 0.18);
+  border: 1px solid rgba(246, 207, 146, 0.38);
+  color: #ffe2b3;
+  font-size: 11px;
+}
+.ts-portal-title {
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.ts-portal-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(240, 250, 249, 0.88);
+}
+.ts-portal-cta {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 22px;
+  min-height: 46px;
+  background: #f5b963;
+  color: #102a2d;
+  font: 750 15px/1.2 "Aptos", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 130ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+.ts-portal-cta:hover {
+  background: #ffd089;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+.ts-portal-courses {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ts-portal-chip {
+  appearance: none;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+.ts-portal-chip:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(246, 207, 146, 0.55);
+  transform: translateY(-1px);
+}
+.ts-portal-chip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 740;
+}
+.ts-portal-chip-count {
+  font-size: 11px;
+  font-weight: 650;
+  color: #ffe2b3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ts-portal-chip small {
+  font-size: 12px;
+  color: rgba(235, 248, 247, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rv-course-terms-btn {
+  appearance: none;
+  border: 1px solid #16665e;
+  background: #e6f3f0;
+  color: #104944;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.rv-course-terms-btn:hover {
+  background: #16665e;
+  color: #ffffff;
+}
+@media (max-width: 900px) {
+  .ts-portal-courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .ts-portal-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .ts-portal-courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ts-portal-chip {
+    padding: 8px 9px;
+  }
+  .ts-portal-chip-head {
+    font-size: 12.2px;
+    gap: 4px;
+  }
+  .ts-portal-chip-count {
+    font-size: 10.2px;
+  }
+}
+
+/* Main Term Study Shell */
 #cityu-term-study {
   --ts-ink: light-dark(#14262c, #ecf3f4);
   --ts-ink-soft: light-dark(#2d434b, #cde0e3);
@@ -25,7 +186,7 @@
   --ts-surface: light-dark(#f3f6f5, #121a1e);
   --ts-rail: light-dark(#ebf0ef, #162025);
   --ts-card: light-dark(#ffffff, #1b262c);
-  --ts-gloss-bg: light-dark(#f8fbfa, #172228);
+  --ts-gloss-bg: light-dark(#f9fcfb, #172228);
   --ts-track: light-dark(#e3ebeb, #233239);
   --ts-line: light-dark(#d3dfdf, #2e4048);
   --ts-line-soft: light-dark(#e4ecec, #24333a);
@@ -45,7 +206,7 @@
   background: var(--ts-surface);
   border: 1px solid var(--ts-line);
   border-radius: 20px;
-  max-width: 1240px;
+  max-width: 1360px;
   margin-inline: auto;
   font: 15px/1.55 "Aptos", "Segoe UI Variable Text", "PingFang SC", "Microsoft YaHei UI", sans-serif;
   overflow-wrap: break-word;
@@ -84,20 +245,22 @@
 #cityu-term-study input {
   font: inherit;
   min-width: 0;
-  min-height: 38px;
+  min-height: 36px;
   padding: 6px 12px;
   border-radius: 10px;
   border: 1px solid var(--ts-line);
   background: var(--ts-card);
   color: var(--ts-ink);
+  cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+#cityu-term-study input {
+  cursor: text;
+  width: 100%;
+  font-size: 16px;
 }
 #cityu-term-study button:not(:disabled):active {
   transform: translateY(0.5px);
-}
-#cityu-term-study input {
-  width: 100%;
-  font-size: 16px;
 }
 #cityu-term-study button:focus-visible,
 #cityu-term-study input:focus-visible,
@@ -131,7 +294,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  padding: 10px clamp(12px, 2.2vw, 22px);
+  padding: 10px clamp(12px, 2vw, 22px);
   border-bottom: 1px solid var(--ts-line);
   background: var(--ts-card);
   border-radius: 20px 20px 0 0;
@@ -142,15 +305,30 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 10px;
+  min-width: 0;
+}
+#cityu-term-study .ts-brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 #cityu-term-study h1 {
-  font-size: 17px;
-  font-weight: 720;
+  font-size: 17.5px;
+  font-weight: 760;
   letter-spacing: -0.02em;
-  margin-inline: 2px;
+  white-space: nowrap;
+}
+#cityu-term-study .ts-brand-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+  white-space: nowrap;
 }
 
-/* Segmented Controls */
+/* Segmented Controls & 5-Course Tabs */
 #cityu-term-study .ts-segment {
   display: inline-flex;
   align-items: center;
@@ -158,22 +336,51 @@
   gap: 2px;
   background: var(--ts-track);
   border-radius: 11px;
+  max-width: 100%;
+}
+#cityu-term-study .ts-course-tabs {
+  margin-right: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#cityu-term-study .ts-course-tabs::-webkit-scrollbar {
+  display: none;
 }
 #cityu-term-study .ts-segment button {
   min-height: 31px;
-  padding: 4px 12px;
+  padding: 4px 10px;
   border: 0;
   border-radius: 8px;
   background: transparent;
   color: var(--ts-ink-soft);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.8px;
+  font-weight: 620;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#cityu-term-study .ts-c-short {
+  font-size: 12px;
+  opacity: 0.84;
+  font-weight: 540;
 }
 #cityu-term-study .ts-segment button[aria-pressed="true"] {
   background: var(--ts-card);
   color: var(--ts-brand);
-  font-weight: 700;
+  font-weight: 720;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--ts-ink) 12%, transparent);
+}
+#cityu-term-study .ts-segment button[aria-pressed="true"] .ts-c-short {
+  opacity: 1;
+  font-weight: 660;
+}
+
+@media (max-width: 1080px) {
+  #cityu-term-study .ts-c-short,
+  #cityu-term-study .ts-brand-tag {
+    display: none;
+  }
 }
 
 /* Button Variants */
@@ -184,6 +391,9 @@
   font-size: 13px;
   padding: 5px 10px;
   min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 #cityu-term-study .ts-ghost:not(:disabled):hover,
 #cityu-term-study .ts-secondary:not(:disabled):hover {
@@ -227,6 +437,62 @@
   box-shadow: none;
 }
 
+/* Slash (斩词) Button & Inline Undo Bar */
+#cityu-term-study .ts-slash-btn {
+  min-height: 29px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 660;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-line);
+  color: var(--ts-ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#cityu-term-study .ts-slash-btn:hover {
+  background: var(--ts-bad-bg);
+  border-color: var(--ts-bad-line);
+  color: var(--ts-bad);
+}
+#cityu-term-study .ts-slash-icon {
+  font-weight: 800;
+  font-size: 11px;
+}
+#cityu-term-study .ts-slash-btn kbd {
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+#cityu-term-study .ts-undo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: var(--ts-warn-bg);
+  border: 1px solid color-mix(in srgb, var(--ts-warn) 28%, var(--ts-line));
+  color: var(--ts-warn);
+  font-size: 12.5px;
+}
+#cityu-term-study .ts-undo-btn {
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border-color: color-mix(in srgb, var(--ts-warn) 35%, var(--ts-line));
+  color: var(--ts-warn);
+  background: var(--ts-card);
+  white-space: nowrap;
+}
+#cityu-term-study .ts-undo-btn:hover {
+  background: var(--ts-warn);
+  color: #ffffff;
+}
+
 /* Sync Status */
 #cityu-term-study .ts-sync {
   display: inline-flex;
@@ -266,9 +532,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 20px;
-  height: 19px;
-  padding-inline: 6px;
+  min-width: 19px;
+  height: 18px;
+  padding-inline: 5px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
@@ -281,39 +547,83 @@
   color: var(--ts-warn);
 }
 
-/* Main 2-Column Workspace Layout */
+/* Main Workspace Layout */
 #cityu-term-study .ts-layout {
   display: grid;
-  grid-template-columns: 254px minmax(0, 1fr);
+  grid-template-columns: 262px minmax(0, 1fr);
   align-items: start;
 }
 
 /* Left Syllabus Sidebar */
 #cityu-term-study .ts-sidebar {
-  padding: 14px 12px 18px;
+  padding: 13px 12px 18px;
   border-right: 1px solid var(--ts-line);
   background: var(--ts-rail);
   border-bottom-left-radius: 20px;
   position: sticky;
-  top: 78px;
-  max-height: calc(100dvh - 92px);
+  top: 74px;
+  max-height: calc(100dvh - 88px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
+#cityu-term-study .ts-course-brief {
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line-soft);
+  display: grid;
+  gap: 5px;
+}
+#cityu-term-study .ts-brief-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+}
+#cityu-term-study .ts-exam-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#cityu-term-study .ts-brief-note {
+  font-size: 11.5px;
+  color: var(--ts-muted);
+  line-height: 1.4;
+}
+#cityu-term-study .ts-brief-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ts-track);
+  overflow: hidden;
+}
+#cityu-term-study .ts-brief-bar span {
+  display: block;
+  height: 100%;
+  background: var(--ts-ok);
+  border-radius: inherit;
+  transition: width 220ms ease;
+}
+
 #cityu-term-study .ts-views {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
+  grid-template-columns: 1.15fr 0.92fr 0.92fr;
+  gap: 3px;
   padding: 3px;
   background: var(--ts-track);
   border-radius: 11px;
 }
 #cityu-term-study .ts-views button {
-  padding: 5px 6px;
-  min-height: 33px;
-  font-size: 12.5px;
-  font-weight: 600;
+  padding: 4px 5px;
+  min-height: 32px;
+  font-size: 12px;
+  font-weight: 620;
   white-space: nowrap;
   border: 0;
   border-radius: 8px;
@@ -322,12 +632,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
 }
 #cityu-term-study .ts-views button[aria-pressed="true"] {
   background: var(--ts-card);
   color: var(--ts-brand);
-  font-weight: 700;
+  font-weight: 720;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--ts-ink) 10%, transparent);
 }
 #cityu-term-study .ts-rail-head {
@@ -339,12 +649,12 @@
 }
 #cityu-term-study .ts-rail-head label {
   font-weight: 680;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--ts-ink-soft);
 }
 #cityu-term-study #ts-search {
-  min-height: 35px;
-  font-size: 13.5px;
+  min-height: 34px;
+  font-size: 13px;
   padding: 5px 10px;
   border-radius: 9px;
 }
@@ -363,15 +673,20 @@
 #cityu-term-study .ts-nodes summary {
   list-style: none;
   display: grid;
-  grid-template-columns: 12px 30px minmax(0, 1fr) auto;
+  grid-template-columns: 12px auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px;
-  padding: 8px 6px;
+  gap: 5px;
+  padding: 7px 6px;
   border-radius: 8px;
   font-weight: 660;
-  font-size: 13px;
+  font-size: 12.8px;
   cursor: pointer;
   user-select: none;
+}
+#cityu-term-study .ts-mod-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 #cityu-term-study .ts-mod-arrow {
   font-size: 11px;
@@ -402,17 +717,17 @@
 }
 #cityu-term-study .ts-node {
   width: 100%;
-  min-height: 35px;
+  min-height: 34px;
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
   align-items: center;
   gap: 5px;
   text-align: left;
-  font-size: 13px;
+  font-size: 12.8px;
   background: transparent;
   border-color: transparent;
   border-radius: 8px;
-  padding: 5px 7px;
+  padding: 4px 7px;
 }
 #cityu-term-study .ts-node-title {
   white-space: nowrap;
@@ -433,7 +748,7 @@
 #cityu-term-study .ts-count,
 #cityu-term-study .ts-muted {
   color: var(--ts-muted);
-  font-size: 12px;
+  font-size: 11.8px;
 }
 #cityu-term-study .ts-ordinal,
 #cityu-term-study .ts-count {
@@ -447,17 +762,22 @@
   color: var(--ts-brand);
   font-weight: 650;
 }
+#cityu-term-study .ts-count[data-state="slashed"] {
+  color: var(--ts-muted);
+  text-decoration: line-through;
+  opacity: 0.78;
+}
 #cityu-term-study .ts-empty-nodes {
   padding: 14px 6px;
 }
 
 /* Main Study Stage */
 #cityu-term-study .ts-main {
-  padding: clamp(14px, 2.4vw, 26px);
+  padding: clamp(14px, 2vw, 22px);
   min-width: 0;
 }
 #cityu-term-study .ts-work {
-  max-width: 920px;
+  max-width: 1060px;
   margin-inline: auto;
   display: grid;
   gap: 12px;
@@ -497,18 +817,25 @@
   margin-bottom: 2px;
   font-variant-numeric: tabular-nums;
 }
-#cityu-term-study .ts-resume-pill {
+#cityu-term-study .ts-resume-pill,
+#cityu-term-study .ts-slashed-pill {
   display: inline-block;
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--ts-tint);
-  color: var(--ts-brand);
   font-weight: 650;
   font-size: 11px;
 }
+#cityu-term-study .ts-resume-pill {
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-slashed-pill {
+  background: var(--ts-warn-bg);
+  color: var(--ts-warn);
+}
 #cityu-term-study h2 {
-  font-size: clamp(20px, 2.5vw, 25px);
-  font-weight: 730;
+  font-size: clamp(20px, 2.3vw, 24px);
+  font-weight: 740;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -572,16 +899,16 @@
   color: var(--ts-ok);
 }
 
-/* Dual-Track Activity Stage */
+/* Dual-Column Activity + Stacked 2-Bento Right Companion */
 #cityu-term-study .ts-activity {
   display: grid;
-  gap: 10px;
-  align-items: start;
+  gap: 12px;
+  align-items: stretch;
 }
 
-@container (min-width: 660px) {
+@container (min-width: 700px) {
   #cityu-term-study .ts-activity {
-    grid-template-columns: minmax(0, 1.46fr) minmax(250px, 0.94fr);
+    grid-template-columns: minmax(0, 1.24fr) minmax(320px, 1fr);
     grid-template-rows: 1fr auto;
     column-gap: 16px;
     row-gap: 0;
@@ -589,6 +916,7 @@
   #cityu-term-study .ts-activity > .ts-card {
     grid-column: 1;
     grid-row: 1;
+    min-height: 360px;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     border-bottom: 0;
@@ -600,32 +928,35 @@
     border: 1px solid var(--ts-line);
     border-top: 1px solid var(--ts-line-soft);
     background: color-mix(in srgb, var(--ts-surface) 38%, var(--ts-card));
-    padding: 12px clamp(16px, 2.6vw, 26px);
+    padding: 12px clamp(16px, 2.4vw, 24px);
   }
-  #cityu-term-study .ts-activity > .ts-gloss {
+  #cityu-term-study .ts-activity > .ts-companion {
     grid-column: 2;
     grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
   }
 }
 
-@container (max-width: 659px) {
+@container (max-width: 699px) {
   #cityu-term-study .ts-activity > .ts-card {
     order: 1;
   }
-  #cityu-term-study .ts-activity > .ts-gloss {
-    order: 2;
-  }
-  #cityu-term-study .ts-activity > .ts-gloss-locked {
-    display: none;
+  #cityu-term-study .ts-activity > .ts-companion {
+    order: 3;
+    display: grid;
+    gap: 10px;
   }
   #cityu-term-study .ts-activity > .ts-action-dock {
-    order: 3;
+    order: 2;
     position: sticky;
     bottom: 8px;
     z-index: 8;
     border-radius: 14px;
     border: 1px solid var(--ts-line);
-    background: color-mix(in srgb, var(--ts-card) 94%, transparent);
+    background: color-mix(in srgb, var(--ts-card) 95%, transparent);
     backdrop-filter: blur(10px);
     padding: 10px 12px;
     box-shadow: 0 8px 22px color-mix(in srgb, var(--ts-ink) 13%, transparent);
@@ -640,10 +971,10 @@
   background: var(--ts-card);
   border: 1px solid var(--ts-line);
   border-radius: 18px;
-  padding: clamp(16px, 2.6vw, 26px);
+  padding: clamp(16px, 2.4vw, 24px);
   display: grid;
   align-content: start;
-  gap: 14px;
+  gap: 13px;
   box-shadow: 0 4px 14px color-mix(in srgb, var(--ts-ink) 4%, transparent);
 }
 
@@ -660,6 +991,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 #cityu-term-study .ts-phase-tag {
@@ -670,7 +1002,7 @@
 #cityu-term-study .ts-status-right {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-shrink: 0;
 }
 #cityu-term-study .ts-streak {
@@ -705,21 +1037,21 @@
 
 /* Card Typography Hierarchy */
 #cityu-term-study .ts-prompt-block {
-  padding-block: 4px 2px;
+  padding-block: 6px 2px;
 }
 #cityu-term-study .ts-word {
-  font-size: clamp(25px, 3.3vw, 35px);
-  line-height: 1.18;
-  font-weight: 740;
+  font-size: clamp(24px, 3vw, 33px);
+  line-height: 1.2;
+  font-weight: 750;
   letter-spacing: -0.022em;
   color: var(--ts-ink);
 }
 #cityu-term-study .ts-word[data-size="mid"] {
-  font-size: clamp(22px, 2.7vw, 29px);
-  line-height: 1.22;
+  font-size: clamp(21px, 2.5vw, 27px);
+  line-height: 1.24;
 }
 #cityu-term-study .ts-word[data-size="long"] {
-  font-size: clamp(19px, 2.2vw, 24.5px);
+  font-size: clamp(18.5px, 2.1vw, 23.5px);
   line-height: 1.28;
   letter-spacing: -0.015em;
 }
@@ -732,26 +1064,27 @@
   display: grid;
   align-content: center;
   gap: 12px;
-  min-height: 176px;
-  padding-block: 8px;
+  min-height: 210px;
+  padding-block: 10px;
 }
 #cityu-term-study .ts-variants {
   font-size: 13px;
   color: var(--ts-muted);
 }
 #cityu-term-study .ts-flash-divider {
-  height: 1px;
-  width: 56px;
-  background: var(--ts-line);
+  height: 2px;
+  width: 52px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ts-brand) 32%, var(--ts-line));
 }
 #cityu-term-study .ts-definition {
-  font-size: clamp(19px, 2.2vw, 23px);
-  font-weight: 640;
+  font-size: clamp(19px, 2.1vw, 23px);
+  font-weight: 650;
   color: var(--ts-ink-soft);
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
-/* Single-Column Stacked Multiple-Choice Options */
+/* Stacked Multiple-Choice Options */
 #cityu-term-study .ts-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -784,7 +1117,7 @@
   color: var(--ts-muted);
 }
 #cityu-term-study .ts-option-text {
-  font-size: 15px;
+  font-size: 14.8px;
   line-height: 1.42;
   font-weight: 530;
 }
@@ -852,7 +1185,7 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 620;
   color: var(--ts-ink-soft);
 }
@@ -991,11 +1324,11 @@
   color: var(--ts-muted);
 }
 
-/* Right Track: Bilingual Slide Notes */
+/* Upper-Right Bento: Bilingual Gloss + Memory Anchors + Battle Telemetry */
 #cityu-term-study .ts-gloss {
   display: grid;
-  gap: 11px;
-  padding: clamp(15px, 2.2vw, 22px);
+  gap: 10px;
+  padding: 15px 17px;
   background: var(--ts-gloss-bg);
   border: 1px solid var(--ts-line);
   border-radius: 18px;
@@ -1009,23 +1342,34 @@
 #cityu-term-study .ts-gloss h3 {
   color: var(--ts-brand);
   font-size: 13.5px;
-  font-weight: 720;
-  letter-spacing: 0.02em;
+  font-weight: 740;
+  letter-spacing: 0.01em;
 }
 #cityu-term-study .ts-cite {
-  font-size: 11.5px;
-  font-weight: 650;
+  font-size: 11px;
+  font-weight: 660;
   font-variant-numeric: tabular-nums;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--ts-tint);
   color: var(--ts-brand);
 }
+#cityu-term-study .ts-gloss-block {
+  display: grid;
+  gap: 3px;
+}
+#cityu-term-study .ts-gloss-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ts-muted);
+  text-transform: uppercase;
+}
 #cityu-term-study .ts-gloss-cn {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 14.5px;
+  line-height: 1.58;
   color: var(--ts-ink);
-  font-weight: 520;
+  font-weight: 540;
 }
 #cityu-term-study .ts-gloss-divider {
   height: 1px;
@@ -1033,39 +1377,417 @@
 }
 #cityu-term-study .ts-gloss-en {
   color: var(--ts-ink-soft);
-  font-size: 13.8px;
-  line-height: 1.6;
+  font-size: 13.4px;
+  line-height: 1.55;
 }
-#cityu-term-study .ts-gloss-alt {
-  font-size: 12.5px;
-  color: var(--ts-muted);
+#cityu-term-study .ts-anchor-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
   padding-top: 2px;
 }
+#cityu-term-study .ts-anchor-chip {
+  font-size: 11.2px;
+  font-weight: 640;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line-soft);
+  color: var(--ts-ink-soft);
+}
+#cityu-term-study .ts-sibling-box {
+  display: grid;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--ts-line);
+}
+#cityu-term-study .ts-sibling-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#cityu-term-study .ts-sibling-pill {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--ts-surface);
+  color: var(--ts-ink-soft);
+  border: 1px solid var(--ts-line-soft);
+}
+#cityu-term-study .ts-sibling-pill strong {
+  font-weight: 660;
+  color: var(--ts-ink);
+}
+#cityu-term-study .ts-sibling-pill em {
+  font-style: normal;
+  color: var(--ts-muted);
+}
 
-#cityu-term-study .ts-gloss-locked {
-  border-style: dashed;
-  background: color-mix(in srgb, var(--ts-surface) 60%, var(--ts-card));
+/* Answering-State Battle Telemetry Card */
+#cityu-term-study .ts-gloss-battle {
+  background: var(--ts-card);
 }
-#cityu-term-study .ts-gloss-locked h3,
-#cityu-term-study .ts-gloss-locked .ts-cite {
+#cityu-term-study .ts-battle-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+#cityu-term-study .ts-battle-tile {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-line-soft);
+  display: grid;
+  gap: 1px;
+}
+#cityu-term-study .ts-battle-tile strong {
+  font-size: 16.5px;
+  font-weight: 760;
+  color: var(--ts-brand);
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-battle-tile span {
+  font-size: 11px;
   color: var(--ts-muted);
-  background: var(--ts-track);
 }
-#cityu-term-study .ts-locked-copy {
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--ts-muted);
-}
-#cityu-term-study .ts-shortcut-list {
+#cityu-term-study .ts-clue-card {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--ts-gloss-bg);
+  border: 1px solid var(--ts-line-soft);
   display: grid;
   gap: 6px;
+}
+#cityu-term-study .ts-clue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#cityu-term-study .ts-clue-text {
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--ts-ink-soft);
+}
+#cityu-term-study .ts-hint-btn {
+  min-height: 26px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 680;
+  border-radius: 7px;
+  background: var(--ts-tint);
+  border-color: color-mix(in srgb, var(--ts-brand) 28%, var(--ts-line));
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-skeleton {
+  font: 700 15px/1.45 "Consolas", "SFMono-Regular", monospace;
+  letter-spacing: 0.08em;
+  color: var(--ts-brand);
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--ts-card);
+  border: 1px dashed color-mix(in srgb, var(--ts-brand) 40%, var(--ts-line));
+}
+#cityu-term-study .ts-shortcut-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 10px;
   padding-top: 6px;
   border-top: 1px solid var(--ts-line-soft);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ts-muted);
 }
 
-/* Completion, Mistakes & History Views */
+/* Lower-Right Bento: Interactive Word Matrix & Slash/Weak Deck */
+#cityu-term-study .ts-deck-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--ts-ink) 3%, transparent);
+}
+#cityu-term-study .ts-deck-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 5px 6px 0;
+  gap: 4px;
+  background: var(--ts-rail);
+  border-bottom: 1px solid var(--ts-line);
+}
+#cityu-term-study .ts-deck-tabs button {
+  min-height: 33px;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background: transparent;
+  color: var(--ts-muted);
+  font-size: 12px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+#cityu-term-study .ts-deck-tabs button span {
+  font-size: 10.8px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ts-ink) 8%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+#cityu-term-study .ts-deck-tabs button[aria-selected="true"] {
+  background: var(--ts-card);
+  border-color: var(--ts-line);
+  color: var(--ts-brand);
+  font-weight: 740;
+  margin-bottom: -1px;
+  padding-bottom: 6px;
+}
+#cityu-term-study .ts-deck-tabs button[aria-selected="true"] span {
+  background: var(--ts-tint);
+  color: var(--ts-brand);
+}
+#cityu-term-study .ts-deck-body {
+  padding: 12px 13px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#cityu-term-study .ts-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+#cityu-term-study .ts-matrix-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--ts-line-soft);
+  background: var(--ts-surface);
+  min-width: 0;
+}
+#cityu-term-study .ts-tile-jump {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#cityu-term-study .ts-tile-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ts-line);
+  flex-shrink: 0;
+  font-size: 9px;
+  line-height: 8px;
+  text-align: center;
+}
+#cityu-term-study .ts-tile-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+}
+#cityu-term-study .ts-tile-copy strong,
+#cityu-term-study .ts-tile-text {
+  font-size: 12px;
+  font-weight: 660;
+  color: var(--ts-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cityu-term-study .ts-tile-copy small {
+  font-size: 10.8px;
+  color: var(--ts-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cityu-term-study .ts-tile-slash {
+  min-height: 22px;
+  width: 22px;
+  padding: 0;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ts-muted);
+  font-size: 11px;
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+#cityu-term-study .ts-tile-slash:hover {
+  opacity: 1;
+  background: var(--ts-bad-bg);
+  color: var(--ts-bad);
+}
+#cityu-term-study .ts-tile-mini {
+  min-height: 22px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 660;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+#cityu-term-study .ts-matrix-tile[data-tile-state="current"] {
+  background: var(--ts-tint);
+  border-color: var(--ts-brand);
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="current"] .ts-tile-dot {
+  background: var(--ts-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-brand) 22%, transparent);
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="mastered"] {
+  background: color-mix(in srgb, var(--ts-ok-bg) 58%, var(--ts-card));
+  border-color: color-mix(in srgb, var(--ts-ok-line) 55%, var(--ts-line-soft));
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="mastered"] .ts-tile-dot {
+  background: var(--ts-ok);
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="learning"] .ts-tile-dot {
+  background: color-mix(in srgb, var(--ts-ok) 65%, var(--ts-brand));
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="weak"] {
+  background: color-mix(in srgb, var(--ts-bad-bg) 60%, var(--ts-card));
+  border-color: color-mix(in srgb, var(--ts-bad-line) 55%, var(--ts-line-soft));
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="weak"] .ts-tile-dot {
+  background: var(--ts-bad);
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="slashed"] {
+  opacity: 0.68;
+  background: var(--ts-surface);
+  border-style: dashed;
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="slashed"] .ts-tile-text {
+  text-decoration: line-through;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="slashed"] .ts-tile-dot {
+  background: transparent;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-matrix-tile[data-tile-state="masked"] .ts-tile-copy strong {
+  color: var(--ts-muted);
+  font-weight: 600;
+}
+
+#cityu-term-study .ts-matrix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--ts-line-soft);
+  font-size: 11px;
+  color: var(--ts-muted);
+}
+#cityu-term-study .ts-matrix-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#cityu-term-study .ts-matrix-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ts-line);
+}
+#cityu-term-study .ts-matrix-legend i[data-dot="current"] { background: var(--ts-brand); }
+#cityu-term-study .ts-matrix-legend i[data-dot="mastered"] { background: var(--ts-ok); }
+#cityu-term-study .ts-matrix-legend i[data-dot="weak"] { background: var(--ts-bad); }
+#cityu-term-study .ts-matrix-legend i[data-dot="slashed"] {
+  background: transparent;
+  border: 1.5px dashed var(--ts-muted);
+}
+
+#cityu-term-study .ts-deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ts-ink-soft);
+}
+#cityu-term-study .ts-mini-list {
+  display: grid;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+#cityu-term-study .ts-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-line-soft);
+}
+#cityu-term-study .ts-mini-term {
+  display: grid;
+  min-width: 0;
+}
+#cityu-term-study .ts-mini-term strong {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cityu-term-study .ts-mini-term small {
+  font-size: 11px;
+  color: var(--ts-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cityu-term-study .ts-mini-btn {
+  min-height: 27px;
+  padding: 2px 9px;
+  font-size: 11.8px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+#cityu-term-study .ts-mini-cta {
+  min-height: 29px;
+  padding: 3px 11px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+#cityu-term-study .ts-full-link {
+  width: 100%;
+  justify-content: center;
+  font-size: 12px;
+}
+#cityu-term-study .ts-deck-empty {
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--ts-muted);
+  padding: 8px 2px;
+}
+
+/* Completion, Mistakes, Slashed & History Views */
 #cityu-term-study .ts-row {
   display: flex;
   align-items: center;
@@ -1137,6 +1859,11 @@
   gap: 6px 12px;
   font-size: 14px;
 }
+#cityu-term-study .ts-record-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 #cityu-term-study .ts-record-meta,
 #cityu-term-study .ts-record-score {
   font-size: 12.5px;
@@ -1148,6 +1875,17 @@
   display: grid;
   gap: 8px;
   margin-top: 10px;
+}
+#cityu-term-study .ts-slashed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--ts-card);
+  border: 1px solid var(--ts-line-soft);
+  font-size: 13.5px;
 }
 #cityu-term-study .ts-attempt-detail {
   margin-top: 8px;
@@ -1172,7 +1910,7 @@
   color: var(--ts-muted);
 }
 
-/* Purposeful Motion: "刚答得怎么样" & "接下来做什么" */
+/* Purposeful Motion */
 @keyframes ts-card-next {
   from { opacity: 0.45; transform: translateX(10px); }
   to { opacity: 1; transform: translateX(0); }
@@ -1180,6 +1918,10 @@
 @keyframes ts-card-prev {
   from { opacity: 0.45; transform: translateX(-10px); }
   to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ts-card-slash {
+  from { opacity: 0.35; transform: translateX(14px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
 }
 @keyframes ts-phase-up {
   from { opacity: 0.35; transform: translateY(8px) scale(0.992); }
@@ -1211,6 +1953,9 @@
 #cityu-term-study .ts-activity[data-motion="card-prev"] > .ts-card {
   animation: ts-card-prev 170ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+#cityu-term-study .ts-activity[data-motion="card-slash"] > .ts-card {
+  animation: ts-card-slash 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 #cityu-term-study .ts-activity[data-motion="phase-up"] > .ts-card {
   animation: ts-phase-up 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1227,7 +1972,7 @@
 }
 
 /* Mobile & Single-Handed Thumb Adaptation */
-@media (max-width: 780px) {
+@media (max-width: 820px) {
   .layout:has(#cityu-term-study) > .content {
     padding: 8px 8px 22px;
   }
@@ -1236,22 +1981,37 @@
   }
   #cityu-term-study .ts-top {
     padding: 8px 10px;
-    gap: 6px 8px;
+    gap: 7px 8px;
     border-radius: 16px 16px 0 0;
+  }
+  #cityu-term-study .ts-course-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    margin-right: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #cityu-term-study .ts-course-tabs button {
+    justify-content: center;
+    padding: 5px 4px;
+    font-size: 12px;
+  }
+  #cityu-term-study .ts-top-right [data-view="slashed"] {
+    display: none;
   }
   #cityu-term-study h1 {
     font-size: 15.5px;
   }
-  #cityu-term-study .ts-kbd-hint {
-    display: none;
-  }
-  #cityu-term-study .ts-primary kbd {
+  #cityu-term-study .ts-kbd-hint,
+  #cityu-term-study .ts-primary kbd,
+  #cityu-term-study .ts-slash-btn kbd {
     display: none;
   }
   #cityu-term-study .ts-mobile-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 8px 10px;
     border-bottom: 1px solid var(--ts-line);
     background: var(--ts-rail);
@@ -1260,21 +2020,22 @@
     flex: 1;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     min-height: 40px;
-    padding: 6px 11px;
+    padding: 6px 10px;
     text-align: left;
     border-radius: 10px;
+    min-width: 0;
   }
   #cityu-term-study .ts-mobile-meta {
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--ts-muted);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   #cityu-term-study .ts-mobile-title {
     flex: 1;
-    font-size: 13.5px;
+    font-size: 13px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1286,11 +2047,11 @@
   #cityu-term-study .ts-mobile-mistakes {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     min-height: 40px;
-    padding: 6px 11px;
+    padding: 6px 9px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 640;
     white-space: nowrap;
   }
@@ -1342,7 +2103,7 @@
     padding: 12px 10px 16px;
   }
   #cityu-term-study .ts-flash {
-    min-height: 132px;
+    min-height: 140px;
   }
   #cityu-term-study .ts-primary {
     flex: 1;
@@ -1354,28 +2115,29 @@
   }
 }
 
-@media (max-width: 520px) {
-  #cityu-term-study h1 {
-    display: none;
-  }
+@media (max-width: 560px) {
   #cityu-term-study .ts-top {
-    flex-wrap: nowrap;
     padding: 7px 9px;
     gap: 6px;
   }
-  #cityu-term-study .ts-top-left,
+  #cityu-term-study .ts-top-left {
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 0;
+  }
   #cityu-term-study .ts-top-right {
     flex-wrap: nowrap;
-    gap: 5px;
+    gap: 4px;
   }
   #cityu-term-study .ts-back {
     padding-inline: 7px;
-    font-size: 12.5px;
+    font-size: 12.2px;
+    white-space: nowrap;
   }
-  #cityu-term-study .ts-segment button {
-    padding: 3px 9px;
-    font-size: 12.5px;
-    min-height: 29px;
+  #cityu-term-study .ts-course-tabs button {
+    padding: 4px 2px;
+    font-size: 11.8px;
+    min-height: 30px;
   }
   #cityu-term-study .ts-sync[data-sync-state="ok"] {
     font-size: 0;
@@ -1385,8 +2147,8 @@
     font-size: 11px;
   }
   #cityu-term-study .ts-top-right .ts-ghost {
-    padding-inline: 7px;
-    font-size: 12.5px;
+    padding-inline: 6px;
+    font-size: 12px;
   }
   #cityu-term-study .ts-step {
     padding: 6px 4px;
@@ -1396,7 +2158,8 @@
   #cityu-term-study .ts-step-pos {
     display: none;
   }
-  #cityu-term-study .ts-score-strip {
+  #cityu-term-study .ts-score-strip,
+  #cityu-term-study .ts-matrix-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1416,6 +2179,8 @@
 
 /* System Reduced Motion Adaptation */
 @media (prefers-reduced-motion: reduce) {
+  .ts-portal-cta,
+  .ts-portal-chip,
   #cityu-term-study *,
   #cityu-term-study *::before,
   #cityu-term-study *::after {

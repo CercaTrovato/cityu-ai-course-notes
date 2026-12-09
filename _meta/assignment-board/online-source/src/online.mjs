@@ -3,26 +3,38 @@ import {marked} from 'marked';
 import DOMPurify from 'dompurify';
 import Papa from 'papaparse';
 import {createThinkingBridge} from './thinking-bridge.mjs';
-import {createCourseSelection} from './course-selection.mjs';
 import {getDocument,GlobalWorkerOptions} from 'pdfjs-dist';
 GlobalWorkerOptions.workerSrc='/assets/pdf.worker.min.mjs';
 DOMPurify.addHook('afterSanitizeAttributes',node=>{if(node.tagName==='IMG'){const src=node.getAttribute('src');if(src)node.setAttribute('data-shared-src',src);node.removeAttribute('src');node.removeAttribute('srcset');}});
-let auth,session,me,config,release=null,cached=null,cachedAt=0,ownerCourse=null,objectUrls=[];
+let auth,me,config,release=null,cached=null,cachedAt=0,objectUrls=[];
+let viewerUserId;
 const thinkingVersions=new Map();
 const $=id=>document.getElementById(id);
 const text=(tag,content)=>{const el=document.createElement(tag);el.textContent=content;return el;};
 function screen(message){thinkingVersions.clear();$('workspace').hidden=true;$('auth-screen').hidden=false;$('auth-message').textContent=message;$('file-panel').hidden=true;clearViewer();$('detail').close();$('detail-content').replaceChildren();$('admin').close();$('admin-content').replaceChildren();}
-async function api(path,body,expectedUserId){const {data}=await auth.auth.getSession();session=data.session;if(!session){cached=null;release=null;me=null;window.resetBoard?.();screen('登录已失效，请重新登录。');$('login').hidden=false;throw Object.assign(Error('请重新登录'),{status:401});}if(expectedUserId&&expectedUserId!==session.user.id)throw Error('练习账号已切换。');const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});const result=await r.json();if(!r.ok){if(r.status===401||r.status===403){cached=null;release=null;window.resetBoard?.();screen(result.error);if(r.status===401){me=null;$('login').hidden=false;}$('auth-options').replaceChildren();if(r.status===403)$('auth-options').append(text('p','刷新页面可读取当前课程；改绑或恢复访问请联系总监督。'));}throw Object.assign(Error(result.error||'请求失败'),{status:r.status});}return result;}
+function sessionEnded(message){cached=null;release=null;me=null;viewerUserId=null;window.resetBoard?.();screen(message);$('account').replaceChildren();$('logout').hidden=true;$('login').hidden=false;}
+async function api(path,body,expectedUserId){
+ const {data:{session}}=await auth.auth.getSession();
+ if(!session){sessionEnded('登录已失效，请重新登录。');throw Error('请重新登录。');}
+ if(expectedUserId && expectedUserId !== session.user.id)throw Error('练习账号已切换。');
+ const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+ if(r.ok)return r;
+ const result=await r.json().catch(()=>({}));
+ const message=result.error||'请求失败，请刷新后重试。';
+ if(r.status===401)sessionEnded(message);
+ throw Error(message);
+}
+async function json(path,body,expectedUserId){return (await api(path,body,expectedUserId)).json();}
 function termStudy(){
- const owner=session?.user?.id;
+ const owner=viewerUserId;
  async function current(path,body){
-  if(!owner||!me)throw Error('请重新进入术语检查。');
-  return api(path,body,owner);
+  if(!owner||owner!==viewerUserId)throw Error('请重新进入术语百词斩。');
+  return json(path,body,owner);
  }
  return {kind:'account',read:(before)=>current('term-study'+(before?'?before='+encodeURIComponent(before):'')),save:(batch)=>current('term-study',batch)};
 }
 function clearViewer(){for(const u of objectUrls)URL.revokeObjectURL(u);objectUrls=[];$('file-body').replaceChildren();}
-async function download(id,version=release){const a=await api('asset?release='+version.id+'&asset='+id);const {data}=await auth.auth.getSession();const r=await fetch(a.authenticatedUrl,{headers:{Authorization:'Bearer '+data.session.access_token,apikey:config.anonKey},cache:'no-store'});if(!r.ok)throw Error('文件权限已变更或文件不可用。');return {a,blob:await r.blob()};}
+async function download(id,version=release){const r=await api('asset?release='+version.id+'&asset='+id+'&content=1');return {a:{mime:r.headers.get('Content-Type')||'application/octet-stream',sha256:id},blob:await r.blob()};}
 async function preview(id){
  clearViewer();$('file-panel').hidden=false;$('file-download').hidden=false;$('file-title').textContent='读取资料…';$('file-note').textContent='';
  try{
@@ -57,18 +69,13 @@ async function initialize(){
  auth=createClient(config.supabaseUrl,config.anonKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
  const code=new URL(location.href).searchParams.get('code');if(code){const {error}=await auth.auth.exchangeCodeForSession(code);history.replaceState({},'',location.pathname);if(error){screen('登录回调已失效，请重试。');}}
  $('login').onclick=()=>auth.auth.signInWithOAuth({provider:'github',options:{redirectTo:location.origin,scopes:'read:user user:email'}});
- $('logout').onclick=async()=>{await auth.auth.signOut();cached=null;release=null;me=null;window.resetBoard?.();clearViewer();screen('已退出登录。');$('account').replaceChildren();$('auth-options').replaceChildren();$('login').hidden=false;};
- const {data}=await auth.auth.getSession();if(!data.session){screen('使用 GitHub 登录，首次选择一门课程后即可进入。选定后课程固定，后续改绑由总监督处理。');return;}
+ $('logout').onclick=async()=>{await auth.auth.signOut();sessionEnded('已退出登录。');};
+ const {data}=await auth.auth.getSession();if(!data.session){screen('使用 GitHub 登录后即可查看所有已发布的课程内容。');return;}
  try{
-  me=await api('me');$('account').textContent=me.owner?'总监督':(me.githubLogin||'GitHub 账号已登录');$('logout').hidden=false;$('login').hidden=true;
-  if(!me.owner&&!me.membership){
-   screen('登录成功。选择你所属的一门课程，确认后立即进入，无需等待邀请或审批。');
-   $('auth-options').replaceChildren(createCourseSelection(me.courses,async course_id=>{try{await api('bind',{course_id});location.reload();}catch(error){if([403,409].includes(error.status)){const current=await api('me');if(current.membership){location.reload();return;}}throw error;}}));return;
-  }
-  if(me.membership?.disabled){screen('本账号的课程访问已停用，请联系总监督。');return;}
+  me=await json('me');viewerUserId=data.session.user.id;$('account').textContent=me.owner?'总监督':(me.githubLogin||'GitHub 账号已登录');$('logout').hidden=false;$('login').hidden=true;
   $('auth-screen').hidden=true;$('workspace').hidden=false;
   const library=text('button','课程资料库');library.className='quiet-button';library.onclick=showLibrary;$('account-actions').prepend(library);
-  if(me.owner){const button=text('button','成员与版本管理');button.className='quiet-button';button.onclick=admin;$('account-actions').prepend(button);}
+  if(me.owner){const button=text('button','版本管理');button.className='quiet-button';button.onclick=admin;$('account-actions').prepend(button);}
   window.boardRefresh?.();
  }catch(e){screen(e.message);}
 }
@@ -76,29 +83,33 @@ async function snapshots(){
  if(!auth||!me||$('workspace').hidden)return null;
  if(cached&&Date.now()-cachedAt<25000)return cached;
  const ids=me.courses.map(c=>c.id),records=[];let latest=null;
- for(const id of ids){const r=await api('snapshot?course='+encodeURIComponent(id));thinkingVersions.set(id,{value:r,at:Date.now()});if(r){records.push(...r.snapshot.assignments.map(a=>({...a,_onlineRelease:r.id,_onlinePublishedAt:r.published_at})));if(!latest||r.published_at>latest)latest=r.published_at;}}
+ const releases=await Promise.all(ids.map(id=>json('snapshot?course='+encodeURIComponent(id))));
+ for(const [index,r] of releases.entries()){thinkingVersions.set(ids[index],{value:r,at:Date.now()});if(r){records.push(...r.snapshot.assignments.map(a=>({...a,_onlineRelease:r.id,_onlinePublishedAt:r.published_at})));if(!latest||r.published_at>latest)latest=r.published_at;}}
  cached={assignments:records,errors:[],missing:[],generated_at:new Date().toISOString()};cachedAt=Date.now();
  $('sync-status').textContent=latest?'线上资料发布于 '+new Date(latest).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'}):'尚未发布课程资料';
  return cached;
 }
-async function previewSource(id,assignmentId){$('detail').close();const course=assignmentId.split('-')[0];release=await api('snapshot?course='+course);await preview(id);}
+async function previewSource(id,assignmentId){$('detail').close();const course=assignmentId.split('-')[0];release=await json('snapshot?course='+course);await preview(id);}
 async function showLibrary(){
  clearViewer();$('file-panel').hidden=false;$('file-title').textContent='课程资料库';$('file-note').textContent='仅显示最近成功同步的共享资料';$('file-download').hidden=true;
- for(const c of me.courses){const r=await api('snapshot?course='+c.id);$('file-body').append(text('h3',c.id+' · '+c.title));if(!r){$('file-body').append(text('p','该课程尚未同步资料。'));continue;}const previews=new Set(r.snapshot.files.map(f=>f.preview_id).filter(Boolean));for(const f of r.snapshot.files.filter(f=>!previews.has(f.id))){const b=text('button',f.title||f.name);b.append(text('small',f.name+(f.shared_copy?' · 共享副本':'')));b.className='library-file';b.onclick=()=>{release=r;$('file-download').hidden=false;preview(f.id);};$('file-body').append(b);}}
+ for(const c of me.courses){const r=await json('snapshot?course='+c.id);$('file-body').append(text('h3',c.id+' · '+c.title));if(!r){$('file-body').append(text('p','该课程尚未同步资料。'));continue;}const previews=new Set(r.snapshot.files.map(f=>f.preview_id).filter(Boolean));for(const f of r.snapshot.files.filter(f=>!previews.has(f.id))){const b=text('button',f.title||f.name);b.append(text('small',f.name+(f.shared_copy?' · 共享副本':'')));b.className='library-file';b.onclick=()=>{release=r;$('file-download').hidden=false;preview(f.id);};$('file-body').append(b);}}
 }
 async function admin(){
- $('admin').showModal();$('admin-content').replaceChildren(text('h2','成员与课程绑定'));
- const list=await api('admin/members'),course=document.createElement('select');
- for(const c of me.courses){const o=text('option',c.id+' · '+c.title);o.value=c.id;course.append(o);}$('admin-content').append(text('p','组员首次登录后自行选择一门课，无需邀请。你在这里处理改绑或停用；其他人不能自行更改所属课程。'));if(!list.members.length)$('admin-content').append(text('p','还没有成员完成选课。把看板链接发给组员即可，绑定后会出现在这里。'));
- for(const member of list.members){const line=document.createElement('div');line.className='member-row';const name=list.invites.find(x=>x.github_id===member.github_id)?.github_login||member.github_id;line.append(text('b',name+' · '+member.course_id+(member.disabled?'（已停用）':'')));const select=course.cloneNode(true);select.value=member.course_id;const reason=document.createElement('input');reason.placeholder='改绑原因';const rebind=text('button','由我批准改绑'),revoke=text('button','停用访问');rebind.onclick=async()=>{try{await api('admin/rebind',{github_id:member.github_id,course_id:select.value,reason:reason.value});await admin();}catch(e){alert(e.message);}};revoke.onclick=async()=>{if(confirm('停止该成员访问课程？')){await api('admin/revoke',{github_id:member.github_id});await admin();}};line.append(select,reason,rebind,revoke);$('admin-content').append(line);}
- $('admin-content').append(text('h3','版本回退'));
- const pick=course.cloneNode(true),versions=document.createElement('select'),load=text('button','读取版本'),rollback=text('button','切换到所选版本');load.onclick=async()=>{versions.replaceChildren();for(const r of await api('admin/releases?course='+pick.value)){const o=text('option',r.published_at+' · '+r.id.slice(0,8));o.value=r.id;versions.append(o);}};rollback.onclick=async()=>{if(versions.value&&confirm('把此课程切换到选定的历史版本？')){await api('admin/rollback',{course_id:pick.value,release_id:versions.value});cached=null;window.boardRefresh?.();}};$('admin-content').append(pick,load,versions,rollback);
+ $('admin').showModal();$('admin-content').replaceChildren(text('h2','版本回退'));
+ const pick=document.createElement('select');pick.setAttribute('aria-label','选择课程');
+ for(const c of me.courses){const o=text('option',c.id+' · '+c.title);o.value=c.id;pick.append(o);}
+ const versions=document.createElement('select');versions.setAttribute('aria-label','选择历史版本');
+ const load=text('button','读取版本'),rollback=text('button','切换到所选版本');
+ pick.onchange=()=>versions.replaceChildren();
+ load.onclick=async()=>{try{const course=pick.value;versions.replaceChildren();const releases=await json('admin/releases?course='+course);if(pick.value===course)for(const r of releases){const o=text('option',r.published_at+' · '+r.id.slice(0,8));o.value=r.id;versions.append(o);}}catch(e){alert(e.message);}};
+ rollback.onclick=async()=>{try{if(versions.value&&confirm('把此课程切换到选定的历史版本？')){await json('admin/rollback',{course_id:pick.value,release_id:versions.value});cached=null;window.boardRefresh?.();}}catch(e){alert(e.message);}};
+ $('admin-content').append(pick,load,versions,rollback);
 }
 const thinking=createThinkingBridge({
  async getSnapshot(course){
   if(!me?.courses.some(c=>c.id===course)||$('workspace').hidden)throw Error('请登录并确认课程权限。');
   const saved=thinkingVersions.get(course);if(saved&&Date.now()-saved.at<25000)return saved.value;
-  const value=await api('snapshot?course='+course);thinkingVersions.set(course,{value,at:Date.now()});return value;
+  const value=await json('snapshot?course='+course);thinkingVersions.set(course,{value,at:Date.now()});return value;
  },
  async readSource({release:version,source,entry,thinking:story,assignmentId}){
   const {a,blob}=await download(entry.id,version),content=await blob.text();let rows=null,html='',kind='.'+entry.name.split('.').pop().toLowerCase();

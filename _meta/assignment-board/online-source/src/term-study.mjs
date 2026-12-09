@@ -1,29 +1,44 @@
-import {courses, topics, moduleTitles, phaseLabels, modes, wordExplanation} from './term-study-data.mjs';
+import {courses, topics, courseMeta, courseModules, phaseLabels, modes, wordExplanation} from './term-study-data.mjs';
 import {scoreSpelling} from './term-study-model.mjs';
 import {browserTermStorage, checkpointEntries, restoreCheckpoints, termSync} from './term-study-storage.mjs';
 
 const phasePrompts = {
-  look: '看词 · 先熟悉词义与课件语境',
-  enCn: '英 → 中 · 选出对应的中文术语',
-  cnEn: '中 → 英 · 选出对应的英文术语',
+  look: '看词 · 先熟悉词义与英文应试表达',
+  enCn: '英 → 中 · 选出对应的中文统一译名',
+  cnEn: '中 → 英 · 选出对应的英文考场术语',
   spell: '拼写 · 按中文提示默写英文术语'
 };
 
+const courseOrder = ['AC6761', 'IS6400', 'IS5113', 'EF5560', 'IS5542'];
+
 export async function mountTermStudy(root, adapter = browserTermStorage(), requestedCourse) {
   root.id = 'cityu-term-study';
+  const escape = (text) => String(text ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+  const courseButtons = courseOrder.filter((code) => Object.hasOwn(courses, code)).map((code) => {
+    const meta = courseMeta[code] || {short: code, name: code};
+    return `<button type="button" data-course="${code}" aria-pressed="false" title="${escape(meta.name)}（考试 ${escape(meta.exam || '')}）">
+      <span class="ts-c-code">${escape(code)}</span>
+      <span class="ts-c-short">${escape(meta.short)}</span>
+    </button>`;
+  }).join('');
+
   root.innerHTML = `
   <header class="ts-top">
     <div class="ts-top-left">
       <button class="ts-ghost ts-back" type="button" data-action="back-to-board">← 期末复习</button>
-      <h1>术语检查</h1>
-      <div class="ts-segment" role="group" aria-label="课程">
-        <button type="button" data-course="AC6761">AC6761</button>
-        <button type="button" data-course="IS5113" aria-pressed="true">IS5113</button>
+      <div class="ts-brand-title">
+        <h1>术语百词斩</h1>
+        <span class="ts-brand-tag">五课应试版</span>
       </div>
+    </div>
+    <div class="ts-segment ts-course-tabs" role="group" aria-label="课程切换">
+      ${courseButtons}
     </div>
     <div class="ts-top-right">
       <span class="ts-sync" data-sync data-sync-state="ok" role="status"></span>
       <button class="ts-ghost ts-retry-sync" type="button" data-action="sync" hidden>重试保存</button>
+      <button class="ts-ghost" type="button" data-view="slashed">已斩词库 <span class="ts-pill-count" data-slashed-top>0</span></button>
       <button class="ts-ghost" type="button" data-view="history">练习历史</button>
     </div>
   </header>
@@ -37,37 +52,50 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       <span>错词</span>
       <span class="ts-pill-count" data-mobile-count>0</span>
     </button>
+    <button class="ts-mobile-mistakes" type="button" data-view="slashed" aria-label="已斩词库">
+      <span>已斩</span>
+      <span class="ts-pill-count" data-mobile-slashed>0</span>
+    </button>
   </div>
   <div class="ts-layout">
     <div class="ts-backdrop" data-action="close-menu" aria-hidden="true"></div>
     <nav class="ts-sidebar" id="ts-sidebar" aria-label="复习节点">
       <div class="ts-sheet-head">
-        <strong>选择复习节点</strong>
+        <strong>选择章节与词组</strong>
         <button type="button" class="ts-ghost ts-sheet-close" data-action="close-menu" aria-label="关闭节点列表">关闭 ✕</button>
       </div>
+      <div class="ts-course-brief" data-course-brief></div>
       <div class="ts-views" role="group" aria-label="练习入口">
-        <button type="button" data-view="study" aria-pressed="true">按节点学习</button>
-        <button type="button" data-view="mistakes">错词复习 <span class="ts-pill-count" data-count>0</span></button>
+        <button type="button" data-view="study" aria-pressed="true">按讲刷词</button>
+        <button type="button" data-view="mistakes">错词 <span class="ts-pill-count" data-count>0</span></button>
+        <button type="button" data-view="slashed">已斩 <span class="ts-pill-count" data-slashed-rail>0</span></button>
       </div>
       <div class="ts-rail-head">
-        <label for="ts-search">复习顺序</label>
+        <label for="ts-search">章节与词组</label>
         <span class="ts-muted" data-course-progress></span>
       </div>
-      <input id="ts-search" type="search" placeholder="查节点或中英术语…" aria-label="查找节点或术语">
+      <input id="ts-search" type="search" placeholder="搜章节或中英术语…" aria-label="查找章节或术语">
       <ol class="ts-nodes" data-nodes></ol>
     </nav>
     <div class="ts-main" data-workspace></div>
   </div>`;
 
-  const state = {course:'IS5113', selected:{AC6761:'statements', IS5113:'gdpr'}, settings:{}, rounds:{}, attempts:[]};
+  const defaultSelected = Object.fromEntries(Object.entries(courses).map(([code, rows]) => [code, rows[0][0]]));
+  if (topics.statements) defaultSelected.AC6761 = 'statements';
+  if (topics.gdpr) defaultSelected.IS5113 = 'gdpr';
+
+  const state = {course:'IS5113', selected:defaultSelected, settings:{}, rounds:{}, ignored:{}, attempts:[]};
   let historyCursor = null;
   let latest = [];
   let hasLoaded = false;
   let fetchingHistory = false;
   let view = 'study';
+  let sideTab = 'matrix';
   let retry = null;
   let motion = '';
   let resumedBanner = false;
+  let spellHintShown = false;
+  let undoSlash = null;
 
   const nodes = root.querySelector('[data-nodes]');
   const main = root.querySelector('[data-workspace]');
@@ -76,6 +104,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   const mobileMeta = root.querySelector('[data-mobile-meta]');
   const mobileTitle = root.querySelector('[data-mobile-title]');
   const courseProgress = root.querySelector('[data-course-progress]');
+  const courseBrief = root.querySelector('[data-course-brief]');
   const shell = root.querySelector('.ts-layout');
   const syncEl = root.querySelector('[data-sync]');
   const syncRetryBtn = root.querySelector('[data-action="sync"]');
@@ -98,25 +127,83 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       previous.set(key, serialized);
       return true;
     });
-    sync.enqueue(changes, attempt);
+    if (changes.length || attempt) sync.enqueue(changes, attempt);
   }
 
-  const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const newRound = () => ({id:crypto.randomUUID(), step:0, index:0, feedback:null, answered:0, correct:0});
-  const currentTopic = () => topics[state.selected[state.course]];
+  const currentTopic = () => {
+    const chosenId = state.selected[state.course];
+    if (chosenId && topics[chosenId]?.course === state.course) return topics[chosenId];
+    const fallback = courses[state.course][0][0];
+    state.selected[state.course] = fallback;
+    return topics[fallback];
+  };
   const currentMode = () => state.settings[currentTopic().id] || 'full';
   const roundKey = () => `${currentTopic().id}/${currentMode()}`;
   const activeRound = () => state.rounds[roundKey()] || (state.rounds[roundKey()] = newRound());
   const sizeTier = (text) => text.length > 34 ? 'long' : text.length > 20 ? 'mid' : 'short';
 
-  function pending() {
-    const seen = new Map();
-    for (const entry of [...state.attempts, ...latest].sort((a, b) => b.time - a.time)) {
-      if (topics[entry.topic]?.course !== state.course) continue;
-      const key = `${entry.topic}/${entry.word}/${entry.phase}`;
-      if (!seen.has(key)) seen.set(key, entry);
+  function ignoredList(topicId) {
+    return state.ignored[topicId] || [];
+  }
+
+  function isWordIgnored(topicId, wordIndex) {
+    return ignoredList(topicId).includes(wordIndex);
+  }
+
+  function activeIndices(topic) {
+    const skipped = new Set(ignoredList(topic.id));
+    const list = [];
+    for (let i = 0; i < topic.words.length; i++) {
+      if (!skipped.has(i)) list.push(i);
     }
-    return [...seen.values()].filter((entry) => !entry.ok);
+    return list;
+  }
+
+  function courseSlashedEntries(courseCode = state.course) {
+    const out = [];
+    for (const [id] of courses[courseCode] || []) {
+      const topic = topics[id];
+      for (const wordIndex of ignoredList(id)) {
+        if (wordIndex >= 0 && wordIndex < topic.words.length) {
+          out.push({topic, wordIndex, word: topic.words[wordIndex]});
+        }
+      }
+    }
+    return out;
+  }
+
+  function latestAttemptsByWord(courseCode = state.course) {
+    const map = new Map();
+    for (const entry of [...state.attempts, ...latest].sort((a, b) => b.time - a.time)) {
+      const t = topics[entry.topic];
+      if (!t || t.course !== courseCode) continue;
+      const phaseKey = `${entry.topic}/${entry.word}/${entry.phase}`;
+      if (!map.has(phaseKey)) map.set(phaseKey, entry);
+    }
+    return map;
+  }
+
+  function pending() {
+    const seen = latestAttemptsByWord(state.course);
+    return [...seen.values()].filter((entry) => !entry.ok && !isWordIgnored(entry.topic, entry.word));
+  }
+
+  function wordStatusMapForTopic(topic) {
+    const statusMap = new Map();
+    const seen = latestAttemptsByWord(topic.course);
+    for (let i = 0; i < topic.words.length; i++) {
+      if (isWordIgnored(topic.id, i)) {
+        statusMap.set(i, 'slashed');
+        continue;
+      }
+      const phases = ['enCn', 'cnEn', 'spell'].map((p) => seen.get(`${topic.id}/${i}/${p}`)).filter(Boolean);
+      if (!phases.length) statusMap.set(i, 'idle');
+      else if (phases.some((e) => !e.ok)) statusMap.set(i, 'weak');
+      else if (phases.length >= 2 || phases.some((e) => e.phase === 'spell' && e.ok)) statusMap.set(i, 'mastered');
+      else statusMap.set(i, 'learning');
+    }
+    return statusMap;
   }
 
   function currentStreak() {
@@ -130,14 +217,17 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   }
 
   function topicState(topic) {
-    const complete = Object.entries(state.rounds).some(([key, round]) => key.startsWith(`${topic.id}/`) && round.done);
+    const active = activeIndices(topic);
+    if (!active.length) return {kind:'slashed', label:'已全斩'};
+    const complete = Object.entries(state.rounds).some(([key, round]) => key.startsWith(`${topic.id}/`) && round.done && round.answered > 0);
     if (complete) return {kind:'done', label:'✓ 已练'};
     const mode = state.settings[topic.id] || 'full';
     const round = state.rounds[`${topic.id}/${mode}`];
     if (round && !round.done && (round.step > 0 || round.index > 0 || round.answered > 0)) {
       return {kind:'active', label:`第${round.step + 1}阶`};
     }
-    return {kind:'idle', label:`${topic.words.length} 词`};
+    const skippedCount = topic.words.length - active.length;
+    return {kind:'idle', label: skippedCount > 0 ? `${active.length}/${topic.words.length}词` : `${topic.words.length} 词`};
   }
 
   function currentQuestion() {
@@ -146,11 +236,17 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       return item ? {...item, topic:topics[item.topic], index:retry.index, total:retry.items.length, feedback:retry.feedback, id:retry.id} : null;
     }
     const topic = currentTopic();
+    const active = activeIndices(topic);
+    if (!active.length) return null;
     const round = activeRound();
-    const phase = modes[currentMode()][round.step];
+    const steps = modes[currentMode()];
+    if (round.done || round.step >= steps.length) return null;
+    const pos = Math.min(round.index, active.length - 1);
+    if (pos !== round.index) round.index = pos;
+    const phase = steps[round.step];
     if (!phase) return null;
-    const word = phase === 'cnEn' ? (round.index + 1) % topic.words.length : round.index;
-    return {topic, phase, word, index:round.index, total:topic.words.length, feedback:round.feedback, id:round.id};
+    const word = phase === 'cnEn' ? active[(pos + 1) % active.length] : active[pos];
+    return {topic, phase, word, index:pos, total:active.length, active, feedback:round.feedback, id:round.id};
   }
 
   function optionsFor(q) {
@@ -160,6 +256,85 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const position = (q.index * 3 + q.topic.questionOrder + Number(q.phase === 'cnEn') * 2) % (others.length + 1);
     others.splice(position, 0, q.word);
     return others;
+  }
+
+  function dismissWord(topicId, wordIndex) {
+    const topic = topics[topicId];
+    if (!topic || wordIndex < 0 || wordIndex >= topic.words.length) return;
+    if (isWordIgnored(topicId, wordIndex)) return;
+    resumedBanner = false;
+    spellHintShown = false;
+    const nextIgnored = [...new Set([...ignoredList(topicId), wordIndex])].sort((a, b) => a - b);
+    state.ignored[topicId] = nextIgnored;
+    const tuple = topic.words[wordIndex];
+    undoSlash = {topicId, wordIndex, zh: tuple[0], en: tuple[1]};
+
+    if (view === 'retry' && retry) {
+      const currentItem = retry.items[retry.index];
+      const beforeCount = retry.items.slice(0, retry.index).filter((it) => !(it.topic === topicId && it.word === wordIndex)).length;
+      retry.items = retry.items.filter((it, idx) => idx < retry.index ? !(it.topic === topicId && it.word === wordIndex) : !(it.topic === topicId && it.word === wordIndex));
+      retry.index = beforeCount;
+      if (currentItem && currentItem.topic === topicId && currentItem.word === wordIndex) {
+        retry.feedback = null;
+      }
+    } else if (topicId === currentTopic().id) {
+      const round = activeRound();
+      const remaining = activeIndices(topic);
+      round.feedback = null;
+      if (!remaining.length) {
+        round.index = 0;
+        round.step = modes[currentMode()].length;
+        round.done = true;
+      } else if (round.index >= remaining.length) {
+        round.index = 0;
+        round.step++;
+        round.done = round.step >= modes[currentMode()].length;
+      }
+    }
+
+    motion = 'card-slash';
+    persist();
+    render();
+    const nextQ = currentQuestion();
+    syncFocusAfterRender(nextQ?.phase === 'spell' ? 'spell' : 'card');
+  }
+
+  function restoreWord(topicId, wordIndex) {
+    const topic = topics[topicId];
+    if (!topic) return;
+    const prev = ignoredList(topicId);
+    if (!prev.includes(wordIndex)) return;
+    state.ignored[topicId] = prev.filter((idx) => idx !== wordIndex);
+    if (undoSlash && undoSlash.topicId === topicId && undoSlash.wordIndex === wordIndex) {
+      undoSlash = null;
+    }
+    if (topicId === currentTopic().id) {
+      for (const mode of Object.keys(modes)) {
+        const r = state.rounds[`${topicId}/${mode}`];
+        if (r && r.done && r.answered === 0) {
+          state.rounds[`${topicId}/${mode}`] = newRound();
+        }
+      }
+    }
+    motion = 'card-prev';
+    persist();
+    render();
+  }
+
+  function restoreAllInTopic(topicId) {
+    const topic = topics[topicId];
+    if (!topic || !ignoredList(topicId).length) return;
+    state.ignored[topicId] = [];
+    if (undoSlash?.topicId === topicId) undoSlash = null;
+    for (const mode of Object.keys(modes)) {
+      const r = state.rounds[`${topicId}/${mode}`];
+      if (r && r.done && r.answered === 0) {
+        state.rounds[`${topicId}/${mode}`] = newRound();
+      }
+    }
+    motion = 'card-prev';
+    persist();
+    render();
   }
 
   function markDiff(edits, side) {
@@ -190,13 +365,47 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     </div>`;
   }
 
+  function morphologyAnchors(enTerm, aliases = []) {
+    const words = enTerm.trim().split(/\s+/);
+    const letters = enTerm.replace(/[^A-Za-z0-9]/g, '').length;
+    const chips = [`${words.length === 1 ? '单词' : `${words.length} 词词组`} · ${letters} 字符`];
+    if (/[-]/.test(enTerm)) chips.push('含连字符（空格亦可）');
+    const doubles = [...new Set([...enTerm.matchAll(/([A-Za-z])\1/g)].map((m) => m[0].toLowerCase()))];
+    if (doubles.length) chips.push(`双写注意：${doubles.join(' / ')}`);
+    if (/^[A-Z0-9-]{3,}$/.test(enTerm)) chips.push('全大写缩写词');
+    if (aliases.length) chips.push(`兼容写法：${aliases.join(' · ')}`);
+    return chips;
+  }
+
+  function maskedSpellingSkeleton(enTerm) {
+    return enTerm.split(/(\s+|[-/])/).map((part) => {
+      if (!part || /^(\s+|[-/])$/.test(part)) return part;
+      if (part.length <= 1) return part;
+      return part[0] + '_'.repeat(Math.min(part.length - 1, 10));
+    }).join('');
+  }
+
   function renderNodes() {
     const term = search.value.trim().toLowerCase();
     const current = currentTopic().id;
     const allCourseTopics = courses[state.course].map(([id]) => topics[id]);
-    const doneCount = allCourseTopics.filter((t) => topicState(t).kind === 'done').length;
+    const doneCount = allCourseTopics.filter((t) => {
+      const st = topicState(t).kind;
+      return st === 'done' || st === 'slashed';
+    }).length;
     const totalWords = allCourseTopics.reduce((sum, t) => sum + t.words.length, 0);
-    courseProgress.textContent = `已练 ${doneCount}/${allCourseTopics.length} 组 · ${totalWords} 词`;
+    const slashedCount = courseSlashedEntries(state.course).length;
+    const activeWords = totalWords - slashedCount;
+    const meta = courseMeta[state.course] || {name: state.course, exam: '', note: ''};
+
+    courseBrief.innerHTML = `<div class="ts-brief-top">
+      <strong>${escape(meta.name)}</strong>
+      ${meta.exam ? `<span class="ts-exam-pill">考试 ${escape(meta.exam)}</span>` : ''}
+    </div>
+    <p class="ts-brief-note">${escape(meta.note)}</p>
+    <div class="ts-brief-bar" aria-hidden="true"><span style="width:${Math.round((doneCount / Math.max(allCourseTopics.length, 1)) * 100)}%"></span></div>`;
+
+    courseProgress.textContent = `已过 ${doneCount}/${allCourseTopics.length} 组 · 在背 ${activeWords}${slashedCount ? ` · 已斩 ${slashedCount}` : ''}`;
 
     const visible = allCourseTopics.filter((topic) =>
       `${topic.title} ${topic.reference} ${topic.order + 1} ${topic.words.map(([zh, en]) => `${zh} ${en}`).join(' ')}`.toLowerCase().includes(term));
@@ -211,24 +420,27 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       </button></li>`;
     };
 
-    const groups = state.course === 'IS5113' ? moduleTitles.map((title, index) => {
-      const module = index + 1;
+    const mods = courseModules[state.course] || [];
+    const groups = mods.length ? mods.map(([module, codeLabel, title]) => {
       const topicsInModule = visible.filter((topic) => topic.module === module);
       if (!topicsInModule.length) return '';
       const allInModule = allCourseTopics.filter((topic) => topic.module === module);
-      const doneInModule = allInModule.filter((topic) => topicState(topic).kind === 'done').length;
-      const opened = Boolean(term) || currentTopic().module === module || expandedModules.has(module);
+      const doneInModule = allInModule.filter((topic) => {
+        const k = topicState(topic).kind;
+        return k === 'done' || k === 'slashed';
+      }).length;
+      const opened = Boolean(term) || currentTopic().module === module || expandedModules.has(`${state.course}:${module}`);
       return `<li><details data-module="${module}" ${opened ? 'open' : ''}>
         <summary>
           <span class="ts-mod-arrow" aria-hidden="true">▸</span>
-          <span class="ts-ordinal">M${String(module).padStart(2, '0')}</span>
+          <span class="ts-ordinal">${escape(codeLabel)}</span>
           <span class="ts-mod-title">${escape(title)}</span>
           <span class="ts-mod-count">${doneInModule}/${allInModule.length}</span>
         </summary>
         <ol>${topicsInModule.map(topicRow).join('')}</ol></details></li>`;
     }).join('') : visible.map(topicRow).join('');
 
-    nodes.innerHTML = groups || '<li class="ts-empty-nodes ts-muted">没有匹配的节点或术语</li>';
+    nodes.innerHTML = groups || '<li class="ts-empty-nodes ts-muted">没有匹配的章节或术语</li>';
   }
 
   function renderHeading() {
@@ -238,16 +450,19 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const round = activeRound();
     const stepIndex = round.step;
     const totalNodes = courses[state.course].length;
+    const active = activeIndices(topic);
+    const skipped = topic.words.length - active.length;
     const resumeTag = resumedBanner && !round.done && (round.step > 0 || round.index > 0)
       ? '<span class="ts-resume-pill">已续接上次位置</span>' : '';
+    const skippedTag = skipped > 0 ? `<span class="ts-slashed-pill">已斩 ${skipped} 词</span>` : '';
     const hasProgress = !round.done && (round.step > 0 || round.index > 0 || round.answered > 0);
     return `<div class="ts-heading">
       <div class="ts-heading-main">
-        <p class="ts-eyebrow"><span>${escape(topic.reference)}</span> · <span>第 ${String(topic.order + 1).padStart(2, '0')}/${String(totalNodes).padStart(2, '0')} 组</span> · <span>${topic.words.length} 词</span>${resumeTag}</p>
+        <p class="ts-eyebrow"><span>${escape(topic.reference)}</span> · <span>第 ${String(topic.order + 1).padStart(2, '0')}/${String(totalNodes).padStart(2, '0')} 组</span> · <span>在背 ${active.length}/${topic.words.length} 词</span>${skippedTag}${resumeTag}</p>
         <h2>${escape(topic.title)}</h2>
       </div>
       <div class="ts-heading-tools">
-        ${hasProgress ? '<button type="button" class="ts-ghost ts-restart-inline" data-action="restart" title="从第 1 阶重新开始本节点">重练本组</button>' : ''}
+        ${hasProgress ? '<button type="button" class="ts-ghost ts-restart-inline" data-action="restart" title="从第 1 阶重新开始本组">重练本组</button>' : ''}
         <div class="ts-segment ts-mode" role="group" aria-label="练习模式">
           <button type="button" data-mode="full" aria-pressed="${mode === 'full'}" title="看词 → 英选中 → 中选英 → 拼写">完整模式</button>
           <button type="button" data-mode="simple" aria-pressed="${mode === 'simple'}" title="英选中 → 中选英">极简模式</button>
@@ -255,12 +470,12 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       </div>
     </div>
     <ol class="ts-steps" aria-label="练习阶段">${steps.map((phase, index) => {
-      const current = index === stepIndex;
-      const done = index < stepIndex;
+      const current = index === stepIndex && active.length > 0;
+      const done = index < stepIndex || !active.length;
       return `<li class="ts-step" ${current ? 'aria-current="step"' : done ? 'data-done' : ''}>
         <span class="ts-step-num" aria-hidden="true">${done ? '✓' : index + 1}</span>
         <span class="ts-step-label">${phaseLabels[phase]}</span>
-        ${current ? `<span class="ts-step-pos">${round.index + 1}/${topic.words.length}</span>` : ''}
+        ${current ? `<span class="ts-step-pos">${Math.min(round.index + 1, active.length)}/${active.length}</span>` : ''}
       </li>`;
     }).join('')}</ol>`;
   }
@@ -273,6 +488,188 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     return nextPhase ? `进入${phaseLabels[nextPhase]}` : '查看本组成果';
   }
 
+  function renderCompanion(q) {
+    const word = q.topic.words[q.word];
+    const result = q.feedback;
+    const showExplanation = q.phase === 'look' || Boolean(result);
+    const description = showExplanation ? wordExplanation(q.topic, q.word) : null;
+
+    // Upper Bento: Gloss + Memory Anchors OR Zero-Spoiler Battle & Clue Card
+    let upperCard = '';
+    if (description) {
+      const chips = morphologyAnchors(word[1], word[2] || []);
+      const siblings = q.topic.words
+        .map((tuple, idx) => ({tuple, idx}))
+        .filter(({idx}) => idx !== q.word && !isWordIgnored(q.topic.id, idx))
+        .slice(0, 3);
+      upperCard = `<section class="ts-gloss" aria-label="讲义双语精讲" ${motion === 'answer-ok' || motion === 'answer-bad' ? 'data-reveal' : ''}>
+        <div class="ts-gloss-head">
+          <h3>讲义双语精讲</h3>
+          ${description[2] ? `<span class="ts-cite">${escape(description[2])}</span>` : `<span class="ts-cite">${escape(q.topic.course)} 核心术语</span>`}
+        </div>
+        <div class="ts-gloss-block">
+          <span class="ts-gloss-kicker">中文核心释义</span>
+          <p class="ts-gloss-cn" lang="zh-CN">${escape(description[0])}</p>
+        </div>
+        <div class="ts-gloss-divider" aria-hidden="true"></div>
+        <div class="ts-gloss-block">
+          <span class="ts-gloss-kicker">英文应试定义 · Exam Definition</span>
+          <p class="ts-gloss-en" lang="en">${escape(description[1])}</p>
+        </div>
+        <div class="ts-anchor-strip" aria-label="拼写与记忆锚点">
+          ${chips.map((chip) => `<span class="ts-anchor-chip">${escape(chip)}</span>`).join('')}
+        </div>
+        ${siblings.length ? `<div class="ts-sibling-box">
+          <span class="ts-gloss-kicker">同组相邻概念对照</span>
+          <div class="ts-sibling-list">
+            ${siblings.map(({tuple}) => `<span class="ts-sibling-pill"><strong>${escape(tuple[0])}</strong> <em lang="en">${escape(tuple[1])}</em></span>`).join('')}
+          </div>
+        </div>` : ''}
+      </section>`;
+    } else {
+      const round = view === 'retry' ? retry : activeRound();
+      const acc = round.answered ? `${Math.round((round.correct / round.answered) * 100)}%` : '—';
+      const streak = currentStreak();
+      const enWords = word[1].trim().split(/\s+/).length;
+      const enLetters = word[1].replace(/[^A-Za-z0-9]/g, '').length;
+      const clueBody = q.phase === 'spell'
+        ? `<div class="ts-clue-card">
+            <div class="ts-clue-top">
+              <span class="ts-gloss-kicker">无剧透词形线索</span>
+              <button type="button" class="ts-hint-btn" data-action="spell-hint" aria-pressed="${spellHintShown}">${spellHintShown ? '已显示首字母骨架' : '💡 提示首字母'}</button>
+            </div>
+            <p class="ts-clue-text">目标术语共 <strong>${enWords}</strong> 个词、<strong>${enLetters}</strong> 个字母数字${/[-]/.test(word[1]) ? '（含连字符，输入空格亦算对）' : ''}。</p>
+            ${spellHintShown ? `<p class="ts-skeleton" lang="en">${escape(maskedSpellingSkeleton(word[1]))}</p>` : ''}
+          </div>`
+        : q.phase === 'cnEn'
+          ? `<div class="ts-clue-card">
+              <span class="ts-gloss-kicker">答题策略线索</span>
+              <p class="ts-clue-text">所属章节：<strong>${escape(q.topic.reference)} · ${escape(q.topic.title)}</strong>。目标英文为 <strong>${enWords}</strong> 个词，提交后即刻展开双语讲义定义。</p>
+            </div>`
+          : `<div class="ts-clue-card">
+              <span class="ts-gloss-kicker">答题策略线索</span>
+              <p class="ts-clue-text">所属章节：<strong>${escape(q.topic.reference)} · ${escape(q.topic.title)}</strong>。先抓英文词根核心动作，再排除偷换对象或分母的干扰项。</p>
+            </div>`;
+
+      upperCard = `<section class="ts-gloss ts-gloss-battle" aria-label="本轮通关态势">
+        <div class="ts-gloss-head">
+          <h3>本轮通关态势</h3>
+          <span class="ts-cite">提交后揭晓释义</span>
+        </div>
+        <div class="ts-battle-metrics">
+          <div class="ts-battle-tile"><strong>${acc}</strong><span>本轮正确率</span></div>
+          <div class="ts-battle-tile"><strong>${streak}</strong><span>当前连对</span></div>
+          <div class="ts-battle-tile"><strong>${q.index + 1}/${q.total}</strong><span>本阶进度</span></div>
+        </div>
+        ${clueBody}
+        <div class="ts-shortcut-list" aria-hidden="true">
+          ${q.phase === 'spell'
+            ? '<span><kbd>Enter</kbd> 检查拼写 / 下一题</span><span>点击卡片右上 <kbd>✕</kbd> 斩掉熟词</span>'
+            : '<span><kbd>1</kbd>–<kbd>4</kbd> 数字键秒选</span><span><kbd>Enter</kbd> 下一题 · <kbd>X</kbd> 斩掉免背</span>'}
+        </div>
+      </section>`;
+    }
+
+    // Lower-Right Bento: Interactive Word Matrix / Slashed Words / Course Mistakes
+    const topic = q.topic;
+    const statusMap = wordStatusMapForTopic(topic);
+    const activeList = activeIndices(topic);
+    const topicSlashed = ignoredList(topic.id);
+    const mistakes = pending();
+    const activeSideTab = sideTab;
+
+    let deckBody = '';
+    if (activeSideTab === 'matrix') {
+      const stepOrder = q.phase === 'cnEn' && activeList.length
+        ? activeList.map((_, pos) => activeList[(pos + 1) % activeList.length])
+        : activeList;
+      const posByWord = new Map(stepOrder.map((wIdx, pos) => [wIdx, pos]));
+
+      const tiles = topic.words.map((tuple, wIdx) => {
+        const st = statusMap.get(wIdx) || 'idle';
+        const isCurrent = wIdx === q.word;
+        if (st === 'slashed') {
+          const revealSlashed = q.phase === 'look' || Boolean(result);
+          return `<div class="ts-matrix-tile" data-tile-state="slashed">
+            <span class="ts-tile-dot" aria-hidden="true">✕</span>
+            <span class="ts-tile-text">${revealSlashed ? escape(tuple[0]) : `词卡 #${String(wIdx + 1).padStart(2, '0')}（已斩）`}</span>
+            <button type="button" class="ts-tile-mini" data-restore-topic="${topic.id}" data-restore-word="${wIdx}" title="恢复背诵此词">恢复</button>
+          </div>`;
+        }
+        const stepPos = posByWord.get(wIdx) ?? 0;
+        const canRevealName = q.phase === 'look' || stepPos < q.index || (stepPos === q.index && Boolean(result));
+        if (q.phase === 'look' && view === 'study') {
+          return `<div class="ts-matrix-tile" data-tile-state="${isCurrent ? 'current' : st}">
+            <button type="button" class="ts-tile-jump" data-jump-pos="${stepPos}" title="${escape(tuple[1])} — 点击跳到此词卡">
+              <span class="ts-tile-dot" aria-hidden="true"></span>
+              <span class="ts-tile-copy">
+                <strong>${escape(tuple[0])}</strong>
+                <small lang="en">${escape(tuple[1])}</small>
+              </span>
+            </button>
+            <button type="button" class="ts-tile-slash" data-slash-topic="${topic.id}" data-slash-word="${wIdx}" title="斩掉此词（不再背诵）" aria-label="斩掉 ${escape(tuple[0])}">✕</button>
+          </div>`;
+        }
+        return `<div class="ts-matrix-tile" data-tile-state="${isCurrent ? 'current' : canRevealName ? st : 'masked'}">
+          <span class="ts-tile-dot" aria-hidden="true"></span>
+          <span class="ts-tile-copy">
+            <strong>${canRevealName ? escape(tuple[0]) : isCurrent ? `#${String(stepPos + 1).padStart(2, '0')} 当前作答` : `#${String(stepPos + 1).padStart(2, '0')} 待答词卡`}</strong>
+            ${canRevealName ? `<small lang="en">${escape(tuple[1])}</small>` : '<small>答完揭晓词面</small>'}
+          </span>
+        </div>`;
+      }).join('');
+
+      deckBody = `<div class="ts-matrix-grid">${tiles}</div>
+      <div class="ts-matrix-legend">
+        <span><i data-dot="current"></i>当前</span>
+        <span><i data-dot="mastered"></i>已掌握</span>
+        <span><i data-dot="weak"></i>待攻克</span>
+        <span><i data-dot="slashed"></i>已斩免背</span>
+      </div>`;
+    } else if (activeSideTab === 'slashed') {
+      const courseSlashed = courseSlashedEntries(state.course);
+      deckBody = courseSlashed.length ? `
+        ${topicSlashed.length >= 2 ? `<div class="ts-deck-bar"><span>本组已斩 ${topicSlashed.length} 词</span><button type="button" class="ts-ghost ts-mini-btn" data-restore-all="${topic.id}">恢复本组全部</button></div>` : ''}
+        <div class="ts-mini-list">
+          ${courseSlashed.slice(0, 12).map(({topic: t, wordIndex, word: tuple}) => `<div class="ts-mini-row">
+            <div class="ts-mini-term"><strong>${escape(tuple[0])}</strong><small lang="en">${escape(tuple[1])} · ${escape(t.title)}</small></div>
+            <button type="button" class="ts-secondary ts-mini-btn" data-restore-topic="${t.id}" data-restore-word="${wordIndex}">↺ 恢复</button>
+          </div>`).join('')}
+        </div>
+        ${courseSlashed.length > 12 ? `<button type="button" class="ts-ghost ts-full-link" data-view="slashed">查看本课全部 ${courseSlashed.length} 个已斩术语 →</button>` : ''}`
+        : `<p class="ts-deck-empty">遇到已经滚瓜烂熟或不打算背的术语，点词卡右上角的 <strong>✕ 斩掉</strong>（或按 <kbd>X</kbd>）即可收入此处，随时可恢复。</p>`;
+    } else {
+      deckBody = mistakes.length ? `
+        <div class="ts-deck-bar">
+          <span>本课待攻克 <strong>${mistakes.length}</strong> 题</span>
+          <button type="button" class="ts-primary ts-mini-cta" data-action="retry">靶向重刷 →</button>
+        </div>
+        <div class="ts-mini-list">
+          ${mistakes.slice(0, 8).map((entry) => {
+            const t = topics[entry.topic];
+            const tuple = t.words[entry.word];
+            return `<div class="ts-mini-row">
+              <div class="ts-mini-term"><strong>${escape(tuple[0])}</strong><small>${escape(t.title)} · ${phaseLabels[entry.phase]}</small></div>
+              <button type="button" class="ts-ghost ts-mini-btn" data-slash-topic="${t.id}" data-slash-word="${entry.word}" title="斩掉此词，不再列入错词">✕ 斩掉</button>
+            </div>`;
+          }).join('')}
+        </div>`
+        : `<p class="ts-deck-empty">当前课程没有待复习错词！继续保持节奏刷下一组吧。</p>`;
+    }
+
+    const courseSlashedTotal = courseSlashedEntries(state.course).length;
+    const lowerCard = `<section class="ts-deck-panel" aria-label="本组词阵与斩词管理">
+      <div class="ts-deck-tabs" role="tablist" aria-label="右下工作台切换">
+        <button type="button" role="tab" data-side-tab="matrix" aria-selected="${activeSideTab === 'matrix'}">本组词阵 <span>${activeList.length}/${topic.words.length}</span></button>
+        <button type="button" role="tab" data-side-tab="slashed" aria-selected="${activeSideTab === 'slashed'}">已斩免背 <span>${courseSlashedTotal}</span></button>
+        <button type="button" role="tab" data-side-tab="weak" aria-selected="${activeSideTab === 'weak'}">错词舱 <span>${mistakes.length}</span></button>
+      </div>
+      <div class="ts-deck-body">${deckBody}</div>
+    </section>`;
+
+    return `<div class="ts-companion">${upperCard}${lowerCard}</div>`;
+  }
+
   function renderActivity(q) {
     const word = q.topic.words[q.word];
     const result = q.feedback;
@@ -282,12 +679,22 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const nextText = advanceLabel(q);
     const phaseArrival = motion === 'phase-up'
       ? `<div class="ts-phase-toast" role="status">进入新阶段：<strong>${phaseLabels[q.phase]}</strong></div>` : '';
+    const undoBanner = undoSlash
+      ? `<div class="ts-undo-bar" role="status">
+          <span>已斩掉「<strong>${escape(undoSlash.zh)}</strong>」不再背诵</span>
+          <button type="button" class="ts-undo-btn" data-restore-topic="${undoSlash.topicId}" data-restore-word="${undoSlash.wordIndex}">↺ 撤销斩词</button>
+        </div>` : '';
 
     const status = `<div class="ts-status">
       <span class="ts-phase-tag">${view === 'retry' ? `${escape(q.topic.title)} · ${phaseLabels[q.phase]}` : phasePrompts[q.phase]}</span>
       <div class="ts-status-right">
-        ${streak >= 2 ? `<span class="ts-streak" title="当前课程连续答对">连对 ${streak}</span>` : ''}
+        ${streak >= 2 ? `<span class="ts-streak" title="当前课程连续答对">🔥 连对 ${streak}</span>` : ''}
         <span class="ts-counter">${q.index + 1} / ${q.total}</span>
+        <button type="button" class="ts-slash-btn" data-slash-topic="${q.topic.id}" data-slash-word="${q.word}" title="已经掌握或不需背？点此斩掉跳过${q.phase === 'spell' ? '' : '（快捷键 X）'}">
+          <span class="ts-slash-icon" aria-hidden="true">✕</span>
+          <span>斩掉不背</span>
+          ${q.phase === 'spell' ? '' : '<kbd aria-hidden="true">X</kbd>'}
+        </button>
       </div>
     </div>
     <div class="ts-meter" aria-hidden="true"><span class="ts-meter-fill" style="width:${pct}%"></span></div>
@@ -298,7 +705,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     let dockKind = 'actions';
 
     if (q.phase === 'look') {
-      const variants = word[2]?.length ? `<p class="ts-variants">兼容写法：<span lang="en">${escape(word[2].join(' · '))}</span></p>` : '';
+      const variants = word[2]?.length ? `<p class="ts-variants">考场兼容写法 / 缩写：<span lang="en">${escape(word[2].join(' · '))}</span></p>` : '';
       cardBody = `<div class="ts-flash">
         <p class="ts-word" data-size="${sizeTier(word[1])}" lang="en">${escape(word[1])}</p>
         ${variants}
@@ -307,7 +714,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       </div>`;
       dockBody = `<div class="ts-dock-row">
         <button type="button" class="ts-secondary" data-action="back-card" ${q.index === 0 ? 'disabled' : ''}>← 上一张</button>
-        <span class="ts-kbd-hint" aria-hidden="true"><kbd>Space</kbd> / <kbd>Enter</kbd> 翻卡</span>
+        <span class="ts-kbd-hint" aria-hidden="true"><kbd>Space</kbd> 下一张 · <kbd>X</kbd> 斩掉免背</span>
         <button type="button" class="ts-primary" data-action="advance">${nextText} →</button>
       </div>`;
     } else if (q.phase === 'spell') {
@@ -315,7 +722,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
         <p class="ts-word" data-size="${sizeTier(word[0])}" lang="zh-CN">${escape(word[0])}</p>
       </div>
       <label class="ts-field" for="ts-spell-input">
-        <span class="ts-field-head"><span>默写完整英文术语</span><span class="ts-muted">大小写与连字符不限</span></span>
+        <span class="ts-field-head"><span>默写英文术语${word[2]?.length ? '（全称或常用缩写均可）' : ''}</span><span class="ts-muted">大小写与连字符不限</span></span>
         <input id="ts-spell-input" type="text" data-spell autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="120" placeholder="输入英文术语后按 Enter…" ${result ? `readonly value="${escape(result.answer)}" data-outcome="${result.ok ? 'ok' : 'bad'}"` : 'required'}>
       </label>
       ${readSpellingResult(q, word, result)}`;
@@ -325,7 +732,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
         dockBody = `<div class="ts-verdict-row" data-verdict="${result.ok ? 'ok' : 'bad'}">
           <div class="ts-verdict-summary">
             <span class="ts-verdict-badge">${result.ok ? '✓ 拼写正确' : `✕ ${escape(result.label)}`}</span>
-            <span class="ts-verdict-sub">${result.ok ? '可对照右侧释义巩固' : '已记入错词复习'}</span>
+            <span class="ts-verdict-sub">${result.ok ? '可对照右侧应试英文定义巩固' : '已记入错词舱，也可点右上 ✕ 斩掉免背'}</span>
           </div>
           <button type="button" class="ts-primary" data-action="advance">${nextText} → <kbd aria-hidden="true">Enter</kbd></button>
         </div>`;
@@ -362,48 +769,25 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
         dockBody = `<div class="ts-verdict-row" data-verdict="${result.ok ? 'ok' : 'bad'}" aria-live="polite">
           <div class="ts-verdict-summary">
             <span class="ts-verdict-badge">${result.ok ? '✓ 答对了' : '✕ 选错了'}</span>
-            <span class="ts-verdict-sub">${result.ok ? '右侧已展开中英讲义' : '已加入错词复习，请核对讲义'}</span>
+            <span class="ts-verdict-sub">${result.ok ? '右侧已展开讲义双语精讲' : '已加入错词舱，请核对右侧讲义'}</span>
           </div>
           <button type="button" class="ts-primary" data-action="advance">${nextText} → <kbd aria-hidden="true">Enter</kbd></button>
         </div>`;
       } else {
         dockKind = 'hint';
-        dockBody = `<div class="ts-dock-hint" aria-hidden="true">数字键 <kbd>1</kbd>–<kbd>4</kbd> 直接作答，答后按 <kbd>Enter</kbd> 或 <kbd>Space</kbd> 下一题</div>`;
+        dockBody = `<div class="ts-dock-hint" aria-hidden="true">数字键 <kbd>1</kbd>–<kbd>4</kbd> 秒选 · 答后 <kbd>Enter</kbd> 下一题 · <kbd>X</kbd> 斩掉免背</div>`;
       }
     }
 
-    const showExplanation = q.phase === 'look' || Boolean(result);
-    const description = showExplanation ? wordExplanation(q.topic, q.word) : null;
-    const gloss = description ? `<aside class="ts-gloss" aria-label="中英解释" ${motion === 'answer-ok' || motion === 'answer-bad' ? 'data-reveal' : ''}>
-      <div class="ts-gloss-head">
-        <h3>中英解释</h3>
-        ${description[2] ? `<span class="ts-cite">课件 ${escape(description[2])}</span>` : `<span class="ts-cite">${escape(q.topic.course)} 术语</span>`}
-      </div>
-      <p class="ts-gloss-cn" lang="zh-CN">${escape(description[0])}</p>
-      <div class="ts-gloss-divider" aria-hidden="true"></div>
-      <p class="ts-gloss-en" lang="en">${escape(description[1])}</p>
-      ${word[2]?.length ? `<p class="ts-gloss-alt">兼容拼写：<span lang="en">${escape(word[2].join(' / '))}</span></p>` : ''}
-    </aside>` : `<aside class="ts-gloss ts-gloss-locked" aria-hidden="true">
-      <div class="ts-gloss-head">
-        <h3>中英解释</h3>
-        <span class="ts-cite">答题后揭晓</span>
-      </div>
-      <p class="ts-locked-copy">先完成本题作答，提交后在此处原地展开双语释义与课件页码，题卡位置不会跳动。</p>
-      <div class="ts-shortcut-list">
-        ${q.phase === 'spell'
-          ? '<span><kbd>Enter</kbd> 检查拼写</span><span><kbd>Enter</kbd> 下一题</span>'
-          : '<span><kbd>1</kbd>–<kbd>4</kbd> 选择选项</span><span><kbd>Enter</kbd> / <kbd>Space</kbd> 下一题</span>'}
-      </div>
-    </aside>`;
-
     return `<div class="ts-activity" ${motion ? `data-motion="${motion}"` : ''}>
       <article class="ts-card" data-card tabindex="-1" data-phase="${q.phase}">
+        ${undoBanner}
         ${phaseArrival}
         ${status}
         ${cardBody}
       </article>
       <footer class="ts-action-dock" data-dock="${dockKind}">${dockBody}</footer>
-      ${gloss}
+      ${renderCompanion(q)}
     </div>`;
   }
 
@@ -415,35 +799,104 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
             <p class="ts-eyebrow">${escape(state.course)} · 错题靶向巩固</p>
             <h2>错词重练</h2>
           </div>
-          <button type="button" class="ts-ghost" data-view="study">返回节点学习</button>
+          <button type="button" class="ts-ghost" data-view="study">返回章节刷词</button>
         </div>`
       : renderHeading();
 
     if (q) return `${title}${renderActivity(q)}`;
 
-    const completed = view === 'retry' ? retry : activeRound();
-    const nextId = courses[state.course][currentTopic().order + 1]?.[0];
+    const topic = currentTopic();
+    const active = activeIndices(topic);
+    const nextId = courses[state.course][topic.order + 1]?.[0];
     const nextTopic = nextId ? topics[nextId] : null;
     const mistakeCount = pending().length;
+
+    if (view === 'study' && !active.length) {
+      return `${title}<article class="ts-card ts-complete-card" data-card tabindex="-1">
+        <p class="ts-eyebrow">${escape(topic.title)} · 已全部免背</p>
+        <h3>本组 ${topic.words.length} 个术语已全部斩掉</h3>
+        <p class="ts-muted">你已将本组所有词条标记为免背略过，可以直接进入下一组，或随时恢复其中任意术语重新练习。</p>
+        <div class="ts-row">
+          ${nextTopic ? `<button class="ts-primary" type="button" data-topic="${nextId}">刷下一组：${escape(nextTopic.title)} →</button>` : ''}
+          <button class="ts-secondary" type="button" data-restore-all="${topic.id}">↺ 恢复本组全部 ${topic.words.length} 词</button>
+          <button class="ts-ghost" type="button" data-view="slashed">管理本课已斩词库</button>
+        </div>
+      </article>`;
+    }
+
+    const completed = view === 'retry' ? retry : activeRound();
     const accuracy = completed.answered ? Math.round((completed.correct / completed.answered) * 100) : 100;
     return `${title}<article class="ts-card ts-complete-card" data-card tabindex="-1">
-      <p class="ts-eyebrow">${view === 'retry' ? '错词重练结算' : `${escape(currentTopic().title)} · 本轮完成`}</p>
-      <h3>${view === 'retry' ? '本轮错词重练已完成' : '本节点本轮练习完成'}</h3>
+      <p class="ts-eyebrow">${view === 'retry' ? '错词重练结算' : `${escape(topic.title)} · 本轮通关`}</p>
+      <h3>${view === 'retry' ? '本轮错词重练已完成' : '本组四步记忆闭环已完成'}</h3>
       <div class="ts-score-strip">
         <div class="ts-score-metric"><strong>${completed.correct} / ${completed.answered}</strong><span>答对题数</span></div>
         <div class="ts-score-metric"><strong>${accuracy}%</strong><span>本轮正确率</span></div>
-        <div class="ts-score-metric"><strong>${mistakeCount}</strong><span>当前待复习错词</span></div>
+        <div class="ts-score-metric"><strong>${mistakeCount}</strong><span>待攻克错词</span></div>
       </div>
       <div class="ts-row">
-        ${view === 'study' && nextTopic ? `<button class="ts-primary" type="button" data-topic="${nextId}">练下一组：${escape(nextTopic.title)} →</button>` : ''}
+        ${view === 'study' && nextTopic ? `<button class="ts-primary" type="button" data-topic="${nextId}">继续下一组：${escape(nextTopic.title)} →</button>` : ''}
         ${mistakeCount ? `<button class="${view === 'retry' || !nextTopic ? 'ts-primary' : 'ts-secondary'}" type="button" data-action="retry">立即重刷 ${mistakeCount} 道错题</button>` : ''}
-        ${view === 'study' ? '<button class="ts-secondary" type="button" data-action="restart">重练本节点</button>' : '<button class="ts-secondary" type="button" data-view="study">返回节点练习</button>'}
+        ${view === 'study' ? '<button class="ts-secondary" type="button" data-action="restart">重刷本组</button>' : '<button class="ts-secondary" type="button" data-view="study">返回章节刷词</button>'}
         <button class="ts-ghost" type="button" data-view="history">查看练习历史</button>
       </div>
     </article>`;
   }
 
+  function renderSlashedView() {
+    const entries = courseSlashedEntries(state.course);
+    const byTopic = new Map();
+    for (const item of entries) {
+      if (!byTopic.has(item.topic.id)) byTopic.set(item.topic.id, []);
+      byTopic.get(item.topic.id).push(item);
+    }
+    return `<div class="ts-heading">
+      <div class="ts-heading-main">
+        <p class="ts-eyebrow">${escape(state.course)} · 个性化免背管理</p>
+        <h2>已斩词库（免背清单）</h2>
+      </div>
+      <button type="button" class="ts-secondary" data-view="study">← 返回章节刷词</button>
+    </div>
+    <article class="ts-card ts-records-card" data-card tabindex="-1">
+      ${entries.length ? `
+        <div class="ts-mistakes-banner">
+          <div>
+            <strong>当前课程共斩掉 ${entries.length} 个免背术语</strong>
+            <p class="ts-muted">已斩术语在刷词和错词复习中都会自动略过；考前若想查漏补缺，可逐个或整组恢复。</p>
+          </div>
+        </div>
+        <div class="ts-history">
+          ${[...byTopic.entries()].map(([tid, list]) => {
+            const t = topics[tid];
+            return `<details class="ts-record-item" open>
+              <summary>
+                <span class="ts-record-term"><strong>${escape(t.title)}</strong> <span class="ts-muted">${escape(t.reference)} · 已斩 ${list.length}/${t.words.length} 词</span></span>
+                <button type="button" class="ts-ghost ts-mini-btn" data-restore-all="${t.id}">全部恢复</button>
+              </summary>
+              <div class="ts-record-children">
+                ${list.map(({wordIndex, word: tuple}) => {
+                  const desc = wordExplanation(t, wordIndex);
+                  return `<div class="ts-slashed-row">
+                    <div>
+                      <p><strong>${escape(tuple[0])}</strong> · <span lang="en">${escape(tuple[1])}</span></p>
+                      ${desc ? `<p class="ts-muted">${escape(desc[0])}</p>` : ''}
+                    </div>
+                    <button type="button" class="ts-secondary ts-mini-btn" data-restore-topic="${t.id}" data-restore-word="${wordIndex}">↺ 恢复背诵</button>
+                  </div>`;
+                }).join('')}
+              </div>
+            </details>`;
+          }).join('')}
+        </div>`
+        : `<div class="ts-empty-state">
+          <p>当前课程还没有斩掉的术语。刷词时点卡片右上角的 <strong>✕ 斩掉不背</strong>（或按键盘 <kbd>X</kbd>），即可跳过不需要背的熟词。</p>
+          <button type="button" class="ts-primary" data-view="study">返回继续刷词 →</button>
+        </div>`}
+    </article>`;
+  }
+
   function renderRecords() {
+    if (view === 'slashed') return renderSlashedView();
     const mistakes = view === 'mistakes';
     const entries = mistakes ? pending() : state.attempts.filter((entry) => topics[entry.topic]?.course === state.course);
     const groups = new Map();
@@ -463,7 +916,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
         <p><span class="ts-attempt-badge" data-ok="${entry.ok}">${entry.ok ? '✓' : '✕'} ${phaseLabels[entry.phase]} · ${escape(entry.label)}</span></p>
         <p>你的作答：<strong>${escape(entry.answer || '—')}</strong></p>
         <p>标准答案：<strong>${escape(expected)}</strong></p>
-        ${desc ? `<p class="ts-muted">${escape(desc[0])} ${desc[2] ? `（课件 ${escape(desc[2])}）` : ''}</p>` : ''}
+        ${desc ? `<p class="ts-muted">${escape(desc[0])} ${desc[2] ? `（${escape(desc[2])}）` : ''}</p>` : ''}
       </div>`;
     }
 
@@ -474,7 +927,10 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
           return `<details class="ts-record-item">
             <summary>
               <span class="ts-record-term"><strong>${escape(word[0])}</strong> <span class="ts-muted" lang="en">${escape(word[1])}</span></span>
-              <span class="ts-record-meta">${escape(topic.title)} · ${phaseLabels[entry.phase]}</span>
+              <span class="ts-record-actions">
+                <span class="ts-record-meta">${escape(topic.title)} · ${phaseLabels[entry.phase]}</span>
+                <button type="button" class="ts-ghost ts-mini-btn" data-slash-topic="${topic.id}" data-slash-word="${entry.word}" title="不需背此词？点此斩掉">✕ 斩掉</button>
+              </span>
             </summary>
             ${attemptLine(entry)}
           </details>`;
@@ -497,7 +953,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
       <div class="ts-mistakes-banner">
         <div>
           <strong>当前待攻克 ${entries.length} 道错题</strong>
-          <p class="ts-muted">分布在 ${uniqueMistakeTopics} 个节点；答对后自动移出待复习清单</p>
+          <p class="ts-muted">分布在 ${uniqueMistakeTopics} 个词组；答对自动移出，不需背的词也可直接点「✕ 斩掉」</p>
         </div>
         <button class="ts-primary" type="button" data-action="retry">立即重刷 ${entries.length} 题 →</button>
       </div>` : '';
@@ -507,11 +963,11 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
         <p class="ts-eyebrow">${escape(state.course)} · ${mistakes ? '错题靶向清单' : '作答归档记录'}</p>
         <h2>${mistakes ? '错词复习' : '练习历史'}</h2>
       </div>
-      <button type="button" class="ts-secondary" data-view="study">← 返回节点练习</button>
+      <button type="button" class="ts-secondary" data-view="study">← 返回章节刷词</button>
     </div>
     <article class="ts-card ts-records-card" data-card tabindex="-1">
       ${heroAction}
-      ${entries.length ? `<div class="ts-history">${rows.join('')}</div>` : `<div class="ts-empty-state"><p>${mistakes ? '太棒了，当前课程没有待复习的错词。' : '完成作答后，每轮练习记录会显示在这里。'}</p><button type="button" class="ts-primary" data-view="study">开始按节点刷词 →</button></div>`}
+      ${entries.length ? `<div class="ts-history">${rows.join('')}</div>` : `<div class="ts-empty-state"><p>${mistakes ? '太棒了，当前课程没有待复习的错词。' : '完成作答后，每轮练习记录会显示在这里。'}</p><button type="button" class="ts-primary" data-view="study">开始按讲刷词 →</button></div>`}
       ${!mistakes && historyCursor ? `<div class="ts-row"><button type="button" class="ts-secondary" data-action="older">查看更早的记录</button></div>` : ''}
     </article>`;
   }
@@ -551,6 +1007,8 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   function render() {
     const topic = currentTopic();
     const mistakeCount = pending().length;
+    const slashedCount = courseSlashedEntries(state.course).length;
+
     root.querySelectorAll('[data-course]').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.course === state.course));
     });
@@ -560,12 +1018,15 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     });
 
     const st = topicState(topic);
-    mobileMeta.textContent = `${String(topic.order + 1).padStart(2, '0')}/${String(courses[state.course].length).padStart(2, '0')} · ${st.label}`;
-    mobileTitle.textContent = topic.title;
+    mobileMeta.textContent = `${state.course} · ${String(topic.order + 1).padStart(2, '0')}/${String(courses[state.course].length).padStart(2, '0')}`;
+    mobileTitle.textContent = `${topic.title}（${st.label}）`;
 
     root.querySelectorAll('[data-count], [data-mobile-count]').forEach((badge) => {
       badge.textContent = String(mistakeCount);
       badge.toggleAttribute('data-alert', mistakeCount > 0);
+    });
+    root.querySelectorAll('[data-slashed-top], [data-slashed-rail], [data-mobile-slashed]').forEach((badge) => {
+      badge.textContent = String(slashedCount);
     });
 
     renderNodes();
@@ -575,6 +1036,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
 
   function record(q, feedback, answer, choice) {
     resumedBanner = false;
+    spellHintShown = false;
     const entry = {
       id:crypto.randomUUID(),
       topic:q.topic.id,
@@ -614,18 +1076,22 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
 
   function advance() {
     resumedBanner = false;
+    spellHintShown = false;
+    undoSlash = null;
     let steppedPhase = false;
     if (view === 'retry') {
       retry.index++;
       retry.feedback = null;
     } else {
+      const topic = currentTopic();
+      const active = activeIndices(topic);
       const round = activeRound();
       round.index++;
       round.feedback = null;
-      if (round.index === currentTopic().words.length) {
+      if (round.index >= active.length) {
         round.index = 0;
         round.step++;
-        round.done = round.step === modes[currentMode()].length;
+        round.done = round.step >= modes[currentMode()].length;
         steppedPhase = !round.done;
       }
     }
@@ -640,6 +1106,7 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const q = currentQuestion();
     if (view !== 'study' || !q || q.phase !== 'look' || q.index <= 0) return;
     resumedBanner = false;
+    undoSlash = null;
     activeRound().index--;
     motion = 'card-prev';
     persist();
@@ -651,6 +1118,8 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const items = pending();
     if (!items.length) return;
     resumedBanner = false;
+    spellHintShown = false;
+    undoSlash = null;
     retry = {...newRound(), items};
     view = 'retry';
     motion = 'card-next';
@@ -664,9 +1133,9 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   nodes.addEventListener('click', (event) => {
     const group = event.target.closest('summary')?.parentElement;
     if (!group?.matches('details[data-module]') || search.value.trim()) return;
-    const module = Number(group.dataset.module);
-    if (group.open) expandedModules.delete(module);
-    else expandedModules.add(module);
+    const key = `${state.course}:${group.dataset.module}`;
+    if (group.open) expandedModules.delete(key);
+    else expandedModules.add(key);
   });
 
   function onKeyDown(event) {
@@ -711,6 +1180,12 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     const isNeutralOrAdvance = !focusedControl || focusedControl.dataset.action === 'advance';
 
     if (q) {
+      if ((event.key === 'x' || event.key === 'X' || event.key === 'Delete') && !focusedControl) {
+        event.preventDefault();
+        dismissWord(q.topic.id, q.word);
+        return;
+      }
+
       if (q.phase === 'look') {
         if ((event.key === ' ' || event.key === 'Enter') && isNeutralOrAdvance) {
           event.preventDefault();
@@ -771,7 +1246,13 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     }
     const button = event.target.closest('button');
     if (!button || button.disabled) return;
-    const {action, course, topic, mode, choice, view:destination} = button.dataset;
+    if (button.closest('summary')) event.preventDefault();
+
+    const {
+      action, course, topic, mode, choice, view:destination,
+      slashTopic, slashWord, restoreTopic, restoreWord: restoreWordIdx,
+      restoreAll, sideTab: nextSideTab, jumpPos
+    } = button.dataset;
 
     if (action === 'back-to-board') {
       document.querySelector('[data-global="review"]')?.click();
@@ -784,6 +1265,49 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
 
     if (action === 'menu') {
       setMenu(!shell.hasAttribute('data-menu'));
+      return;
+    }
+    if (nextSideTab) {
+      sideTab = nextSideTab;
+      render();
+      return;
+    }
+    if (action === 'spell-hint') {
+      const input = main.querySelector('[data-spell]');
+      const currentTyped = input ? input.value : '';
+      spellHintShown = !spellHintShown;
+      render();
+      const newInput = main.querySelector('[data-spell]');
+      if (newInput) {
+        newInput.value = currentTyped;
+        newInput.focus({preventScroll:true});
+      }
+      return;
+    }
+    if (jumpPos !== undefined) {
+      const q = currentQuestion();
+      if (view === 'study' && q && q.phase === 'look') {
+        const pos = Number(jumpPos);
+        if (Number.isInteger(pos) && pos >= 0 && pos < q.total) {
+          activeRound().index = pos;
+          motion = 'card-next';
+          persist();
+          render();
+          syncFocusAfterRender('card');
+        }
+      }
+      return;
+    }
+    if (slashTopic && slashWord !== undefined) {
+      dismissWord(slashTopic, Number(slashWord));
+      return;
+    }
+    if (restoreTopic && restoreWordIdx !== undefined) {
+      restoreWord(restoreTopic, Number(restoreWordIdx));
+      return;
+    }
+    if (restoreAll) {
+      restoreAllInTopic(restoreAll);
       return;
     }
     if (choice !== undefined) {
@@ -812,13 +1336,17 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
     }
 
     resumedBanner = false;
-    if (course) {
+    spellHintShown = false;
+    undoSlash = null;
+
+    if (course && Object.hasOwn(courses, course)) {
       state.course = course;
       view = 'study';
       search.value = '';
       motion = 'card-next';
     }
-    if (topic) {
+    if (topic && topics[topic]) {
+      state.course = topics[topic].course;
       state.selected[state.course] = topic;
       view = 'study';
       motion = 'card-next';
@@ -868,16 +1396,20 @@ export async function mountTermStudy(root, adapter = browserTermStorage(), reque
   }
 
   async function load() {
-    main.innerHTML = '<div class="ts-loading" role="status">正在读取术语练习…</div>';
+    main.innerHTML = '<div class="ts-loading" role="status">正在读取五课词库与学习记录…</div>';
     try {
       const saved = await adapter.read();
       if (!root.isConnected) return;
       restoreCheckpoints(state, saved.checkpoints);
+      if (!Object.hasOwn(courses, state.course)) state.course = 'IS5113';
       latest = saved.latest;
       state.attempts = saved.attempts;
       historyCursor = saved.before;
       for (const [key, value] of checkpointEntries(state)) previous.set(key, JSON.stringify(value));
-      if (Object.hasOwn(courses, requestedCourse)) state.course = requestedCourse;
+      if (requestedCourse && Object.hasOwn(courses, requestedCourse)) {
+        state.course = requestedCourse;
+        persist();
+      }
       const initialRound = activeRound();
       resumedBanner = !initialRound.done && (initialRound.step > 0 || initialRound.index > 0);
       hasLoaded = true;

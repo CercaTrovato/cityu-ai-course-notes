@@ -16,6 +16,11 @@ function validateFeedback(feedback, topic) {
     (feedback.choice === null || (Number.isInteger(feedback.choice) && feedback.choice >= 0 && feedback.choice < topic.words.length)));
 }
 
+function validateIgnored(value, topic) {
+  return Array.isArray(value) && value.length <= topic.words.length &&
+    value.every((idx, pos) => Number.isInteger(idx) && idx >= 0 && idx < topic.words.length && (pos === 0 || idx > value[pos - 1]));
+}
+
 function validateCheckpoint({key, stamp, value}) {
   if (!boundedText(key, 70) || !validTime(stamp)) return false;
   if (key === 'course') return validCourse(value);
@@ -23,6 +28,7 @@ function validateCheckpoint({key, stamp, value}) {
   if (!loc || extra !== undefined) return false;
   if (group === 'selected') return validCourse(loc) && validTopic(value) && topics[value].course === loc;
   if (group === 'settings') return validTopic(loc) && validMode(value);
+  if (group === 'ignored') return validTopic(loc) && validateIgnored(value, topics[loc]);
   if (group !== 'round' || !isObject(value)) return false;
   const [id, mode, remainder] = loc.split('/');
   if (remainder !== undefined || !validTopic(id) || !validMode(mode)) return false;
