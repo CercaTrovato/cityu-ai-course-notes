@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {mapHotspotsMarkup,mapSourcesMarkup} from '../src/map-viewer.mjs';
 const source=fs.readFileSync(new URL('../src/review.mjs',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'');
-const context=vm.createContext({window:{},document:{getElementById:()=>null},URL,mapViewerMarkup:diagram=>`<div data-map-viewer>${diagram}</div>`});vm.runInContext(source,context);
+const is5113Map=JSON.parse(fs.readFileSync(new URL('../src/is5113-map-links.json',import.meta.url),'utf8'));
+const context=vm.createContext({window:{},document:{getElementById:()=>null},URL,is5113Map,mapHotspotsMarkup,mapSourcesMarkup,mapViewerMarkup:(diagram,links)=>`<div data-map-viewer>${diagram}${links}</div>`});vm.runInContext(source,context);
 test('knowledge route exposes its existing map without replacing unit evidence',()=>{
  context.fixture={documents:[{id:'learning-map.md'}],next:'已有学习停点',units:[]};
  assert.match(vm.runInContext('route(fixture)',context),/打开本课学习地图/);
@@ -44,4 +46,14 @@ test('IS5113 uses the current vector diagram inside the map viewer',()=>{
  assert.match(html,/data-map-viewer/);
  assert.match(html,/https:\/\/raw\.githubusercontent\.com\/.*\/appendices\/theory-overview-20261202\.drawio\.svg/);
  assert.match(html,/IS5113 知识关系总图/);
+ assert.equal([...html.matchAll(/data-map-node=/g)].length,is5113Map.nodes.length);
+ assert.match(html,/data-map-node="RAW" href="\?map=IS5113&amp;note=section-016#review"/);
+ assert.match(html,/aria-label="GDPR 法规原文"/);
+});
+
+test('IS5113 knowledge boxes select their actual section in the full reader',()=>{
+ vm.runInContext("ethicsMap.documents.push({id:is5113Notes});records=[{course:'IS5113',review:ethicsMap}];openLinkedMap('IS5113','section-016');",context);
+ assert.equal(vm.runInContext('mode',context),'reader');
+ assert.equal(vm.runInContext('docId',context),'conversation-review/IS5113-复习笔记.md');
+ assert.equal(vm.runInContext('pendingNoteHeading',context),'10.2 Rawls：先分清对象，再比较最不利者的前景');
 });

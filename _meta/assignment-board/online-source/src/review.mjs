@@ -1,12 +1,15 @@
 import {marked} from 'marked';
 import DOMPurify from 'dompurify';
 import katex from 'katex';
-import {mapViewerMarkup,mountMapViewer} from './map-viewer.mjs';
+import {mapHotspotsMarkup,mapSourcesMarkup,mapViewerMarkup,mountMapViewer} from './map-viewer.mjs';
+import is5113Map from './is5113-map-links.json';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const labels={not_started:'未登记学习',unknown:'尚未检测',explanation_seen:'已看讲解',solved_with_hint:'提示后会做',solved_with_hints:'提示后会做',independent_correct:'独立做对',independently_correct:'独立做对',solved_independently:'独立做对',retest_passed:'复测通过',in_progress:'正在学习',completed:'本轮已完成'};
 const fieldNames={user_question_verbatim:'原问题',user_answer_verbatim:'本人原作答',original_answer:'原作答',hint_used:'是否使用提示',hint_content:'提示内容',feedback:'反馈',correction_process:'纠错过程',outcome:'本轮表现',resume_point:'接续位置',next_step:'下一步',reason:'错误原因',correction:'订正',method_to_reuse:'可复用方法',retest_result:'复测结果',question_origin:'题目来源',question_id:'题号',unit_id:'知识单元',unit_ids:'知识单元',date:'日期',id:'编号',title:'标题',source_ids:'来源编号',source_id:'来源',pages:'页码',topics:'内容',question_version:'题目版本',error_type:'错误类型',session_id:'学习轮次',retest_question_id:'复测题号'};
 let renderSignature='',records=[],chosen=null,mode='exam',docId=null,filter='';
+let pendingNoteHeading='';
+const is5113Notes='conversation-review/IS5113-复习笔记.md';
 function courses(){return [...new Map(records.filter(r=>r.review).map(r=>[r.course,r.review])).values()].sort((a,b)=>a.exam.localeCompare(b.exam));}
 function evidence(u){return u.learning_evidence||u.evidence||[];}
 function learned(u){const s=u.mastery_level||u.mastery_status||u.mastery||u.status;return ['independent_correct','independently_correct','solved_independently','retest_passed'].includes(s)&&evidence(u).length>0;}
@@ -31,7 +34,8 @@ function mapReader(c){
   const folder=new URL('appendices/',d.url.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/'));
   const svg=esc(new URL('theory-overview-20261202.drawio.svg',folder).href);
   const jpg=esc(new URL('theory-overview-20261202-ultra-hd.jpg',folder).href);
-  return `<div class="rv-section-head"><h2>IS5113 知识关系总图</h2><a href="${jpg}" target="_blank" rel="noopener">打开高清 JPG ↗</a></div>${mapViewerMarkup(`<img src="${svg}" alt="IS5113 知识关系总图" draggable="false">`)}`;
+  const nodes=mapHotspotsMarkup(is5113Map,anchor=>`?map=IS5113&note=${anchor}#review`);
+  return `<div class="rv-section-head"><h2>IS5113 知识关系总图</h2><a href="${jpg}" target="_blank" rel="noopener">打开高清 JPG ↗</a></div>${mapViewerMarkup(`<img src="${svg}" alt="IS5113 知识关系总图" draggable="false">`,nodes)}${mapSourcesMarkup(is5113Map)}`;
  }
  docId=d.id;
  return '<div class="rv-reader"><nav id="rv-outline" aria-label="知识关系总图大纲"></nav><article id="rv-document"></article></div>';
@@ -46,16 +50,29 @@ function renderDoc(c){const d=c.documents.find(x=>x.id===docId),el=document.getE
  const outline=document.getElementById('rv-outline');el.querySelectorAll('h1,h2,h3').forEach((h,i)=>{h.id='rv-section-'+i;const a=document.createElement('a');a.textContent=h.textContent;a.href='#'+h.id;a.className=h.tagName.toLowerCase();outline.append(a);});
  el.querySelectorAll('a').forEach(a=>{const href=a.getAttribute('href');if(href?.startsWith('#'))return;try{const url=new URL(href,d.url);if(!['https:','http:'].includes(url.protocol)){a.removeAttribute('href');return;}a.href=url.href;a.target='_blank';a.rel='noopener';}catch{a.removeAttribute('href');}});
  el.querySelectorAll('img').forEach(img=>{const href=img.getAttribute('src');if(href&&!/^https?:/.test(href)){img.src=new URL(href,d.url.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/')).href;}img.loading='lazy';});
+ if(pendingNoteHeading&&d.id===is5113Notes){
+  const headings=[...el.querySelectorAll('h2,h3')];
+  const destination=headings.find(h=>{
+   const title=h.textContent.trim();
+   return title===pendingNoteHeading||title.replace(/^\d{2} /,'')===pendingNoteHeading;
+  });
+  pendingNoteHeading='';
+  if(destination){destination.tabIndex=-1;destination.focus({preventScroll:true});destination.scrollIntoView({block:'start'});}
+ }
  if(filter){const needle=filter.toLowerCase();const match=[...el.querySelectorAll('p,li,td,h2,h3,h4')].find(n=>n.textContent.toLowerCase().includes(needle));if(match){match.classList.add('rv-match');match.scrollIntoView({block:'center'});}}
 }
 function openMap(){mode='reader';docId='learning-map.md';filter='';paint();}
-function paint(){const host=document.getElementById('review-root');if(!host)return;const c=courses().find(x=>x.course===chosen);host.innerHTML=c?course(c):overview();host.querySelectorAll('[data-rv-course]').forEach(b=>b.onclick=()=>{chosen=b.dataset.rvCourse;mode='exam';filter='';paint();window.scrollTo({top:0});});host.querySelectorAll('[data-rv-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.rvMode;paint();});host.querySelectorAll('[data-rv-doc]').forEach(b=>b.onclick=()=>{docId=b.dataset.rvDoc;paint();});host.querySelectorAll('[data-rv-map]').forEach(b=>b.onclick=openMap);const back=host.querySelector('#rv-back');if(back)back.onclick=()=>{chosen=null;paint();};const find=host.querySelector('#rv-find');if(find)find.onchange=()=>{filter=find.value;paint();};const map=host.querySelector('[data-map-viewer]');if(map)mountMapViewer(map,4704,3374);else if(c&&(mode==='reader'||mode==='exam'||mode==='map'))renderDoc(c);}
-function openLinkedMap(courseCode){
+function paint(){const host=document.getElementById('review-root');if(!host)return;const c=courses().find(x=>x.course===chosen);host.innerHTML=c?course(c):overview();host.querySelectorAll('[data-rv-course]').forEach(b=>b.onclick=()=>{chosen=b.dataset.rvCourse;mode='exam';filter='';paint();window.scrollTo({top:0});});host.querySelectorAll('[data-rv-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.rvMode;paint();});host.querySelectorAll('[data-rv-doc]').forEach(b=>b.onclick=()=>{docId=b.dataset.rvDoc;paint();});host.querySelectorAll('[data-rv-map]').forEach(b=>b.onclick=openMap);const back=host.querySelector('#rv-back');if(back)back.onclick=()=>{chosen=null;paint();};const find=host.querySelector('#rv-find');if(find)find.onchange=()=>{filter=find.value;paint();};const map=host.querySelector('[data-map-viewer]');if(map)mountMapViewer(map,is5113Map.width,is5113Map.height);else if(c&&(mode==='reader'||mode==='exam'||mode==='map'))renderDoc(c);}
+function openLinkedMap(courseCode,noteAnchor){
  const c=courses().find(x=>x.course===courseCode);
  if(!c||!mapDocument(c))return;
  chosen=c.course;
  mode='map';
  filter='';
+ if(c.course==='IS5113'&&noteAnchor&&c.documents.some(d=>d.id===is5113Notes)){
+  const node=is5113Map.nodes.find(n=>n.anchor===noteAnchor);
+  if(node){mode='reader';docId=is5113Notes;pendingNoteHeading=node.heading;}
+ }
 }
 window.ReviewBoard={mount(host,data){
  const sig=JSON.stringify(data.filter(r=>r.review).map(r=>r.review));
@@ -64,6 +81,6 @@ window.ReviewBoard={mount(host,data){
  renderSignature=sig;
  records=data;
  if(!courses().some(c=>c.course===chosen))chosen=null;
- if(firstRender&&window.location?.search)openLinkedMap(new URLSearchParams(window.location.search).get('map'));
+ if(firstRender&&window.location?.search){const query=new URLSearchParams(window.location.search);openLinkedMap(query.get('map'),query.get('note'));}
  paint();
 },hasKnowledgeMap:c=>Boolean(mapDocument(c)),learned};

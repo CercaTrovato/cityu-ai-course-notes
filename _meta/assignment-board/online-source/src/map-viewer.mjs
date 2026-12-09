@@ -1,4 +1,19 @@
-export function mapViewerMarkup(diagram){
+const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+export function mapHotspotsMarkup(map,hrefFor){
+ return map.nodes.map(node=>{
+  const [x,y,w,h]=node.rect;
+  const style=`left:${100*x/map.width}%;top:${100*y/map.height}%;width:${100*w/map.width}%;height:${100*h/map.height}%`;
+  const label=escapeHtml(`${node.label}，打开对应复习笔记`);
+  return `<a class="km-hotspot" data-map-node="${escapeHtml(node.id)}" href="${escapeHtml(hrefFor(node.anchor))}" aria-label="${label}" title="${label}" style="${style}"></a>`;
+ }).join('');
+}
+
+export function mapSourcesMarkup(map){
+ return `<nav class="km-sources" aria-label="GDPR 法规原文"><span>GDPR 法规原文</span>${map.sources.map(source=>`<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">第 ${source.article} 条</a>`).join('')}</nav>`;
+}
+
+export function mapViewerMarkup(diagram,hotspots=''){
  return `<div class="km-viewer" data-map-viewer>
   <div class="km-toolbar" aria-label="总图缩放">
    <button type="button" data-zoom="out" aria-label="缩小">−</button>
@@ -8,9 +23,9 @@ export function mapViewerMarkup(diagram){
    <button type="button" data-zoom="actual">100%</button>
   </div>
   <div class="km-viewport" tabindex="0" role="region" aria-label="可缩放知识关系总图" aria-describedby="km-instructions">
-   <div class="km-surface"><div class="km-scene">${diagram}</div></div>
+   <div class="km-surface"><div class="km-scene">${diagram}${hotspots}</div></div>
   </div>
-  <p class="km-hint" id="km-instructions">滚轮缩放，拖动平移。双击空白处恢复全图，也可以用上方按钮缩放。</p>
+  <p class="km-hint" id="km-instructions">${hotspots?'点击知识框或框内文字，打开对应的复习笔记。':''}滚轮缩放，拖动平移，双击空白处恢复全图。</p>
  </div>`;
 }
 
